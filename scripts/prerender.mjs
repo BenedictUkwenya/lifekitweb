@@ -56,7 +56,7 @@ const faqPage = {
 }
 
 // ── Page bodies (plain semantic HTML) ────────────────────────────────────────
-const nav = `<nav><a href="/">LifeKit</a> · <a href="/#explore">${esc(t.nav.explore)}</a> · <a href="/services">Services</a> · <a href="/providers">${esc(t.nav.forProviders)}</a> · <a href="/#about">${esc(t.nav.about)}</a></nav>`
+const nav = `<nav><a href="/">LifeKit</a> · <a href="/#explore">${esc(t.nav.explore)}</a> · <a href="/services">Services</a> · <a href="/providers">${esc(t.nav.forProviders)}</a> · <a href="/plans">Plans</a> · <a href="/#about">${esc(t.nav.about)}</a></nav>`
 const footer = `<footer><p>${esc(t.footer.tagline)}</p><p>${esc(t.footer.company)} Contact: <a href="mailto:${EMAIL}">${EMAIL}</a></p><p><a href="/privacy">${esc(t.footer.link8)}</a> · <a href="/terms">${esc(t.footer.link9)}</a> · <a href="/delete-account">Delete account</a></p></footer>`
 const faqHtml = `<section id="faq"><h2>${esc(t.faq.title)}</h2>${faqPairs.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}</section>`
 const trustHtml = `<section id="trust"><h2>${esc(t.trust.title)}</h2><p>${esc(t.trust.intro)}</p>${[1, 2, 3, 4, 5].map((i) => `<h3>${esc(t.trust[`i${i}Title`])}</h3><p>${esc(t.trust[`i${i}Desc`])}</p>`).join('')}<p>${esc(t.trust.disclaimer)}</p></section>`
@@ -82,6 +82,21 @@ ${faqHtml}
 <section><h2>${esc(t.providerFinalCta.title1)} ${esc(t.providerFinalCta.title2)}</h2><p>${esc(t.providerFinalCta.subtitle)}</p><p>${esc(t.providerFinalCta.note)}</p></section>
 </main>${footer}`
 
+// Plans page: copy from src/locales/plans.en.json, numbers from the same
+// fallback the page renders first (the backend's defaults).
+const pl = JSON.parse(readFileSync(join(root, 'src/locales/plans.en.json'), 'utf8').replace(/^﻿/, ''))
+const PLAN_LIST = {
+  newcomer: [['lifekitFree', 0, null, ['join_groups', 'create_groups', 'book_helpers', 'skill_swap', 'explore_places']], ['lifekitPlus', 12, null, ['gracy_unlimited', 'settling_plan', 'unlimited_groups', 'early_events']]],
+  helper: [['helperFree', 0, 1, ['community', 'helper_profile', 'reviews']], ['helperPlus', 15, 3, ['booking_insights', 'gracy_listings']], ['helperPro', 39, 'Unlimited', ['featured_spot', 'early_tools', 'lifekit_plus_included']]],
+}
+const planHtml = (side) => PLAN_LIST[side].map(([k, price, listings, feats]) => `<h3>${esc(pl.names[k])}: ${price ? `${price} GEL / month (${price * 10} GEL / year)` : 'Free'}</h3><p>${esc(pl.tags[k])}</p>${listings ? `<p>Listings: ${listings}</p>` : ''}<ul>${feats.map((f) => `<li>${esc(pl.features[f].replace('{{count}}', '2'))}</li>`).join('')}</ul>`).join('')
+const plansBody = `${nav}<main>
+<header><h1>${esc(pl.title)}</h1><p>${esc(pl.subtitle)}</p><p>${esc(pl.comingSoon)}</p></header>
+<section id="newcomers"><h2>${esc(pl.newcomerTitle)}</h2><p>${esc(pl.newcomerSub)}</p>${planHtml('newcomer')}</section>
+<section id="helpers"><h2>${esc(pl.helperTitle)}</h2><p>${esc(pl.helperSub)}</p>${planHtml('helper')}</section>
+<section><h2>${esc(pl.alwaysFreeTitle)}</h2><ul>${Object.values(pl.alwaysFree).map((v) => `<li>${esc(v)}</li>`).join('')}</ul><p>${esc(pl.oneAccount)}</p><p>${esc(pl.feeNote.replace('{{percent}}', '5'))} ${esc(pl.bankNote.replace('{{percent}}', '3'))}</p><p>${esc(pl.commissionNote.replace('{{percent}}', '3').replace('{{days}}', '90'))}</p></section>
+</main>${footer}`
+
 const legal = (title, text) => `${nav}<main><h1>${esc(title)}</h1><p>${esc(text)}</p></main>${footer}`
 
 const pages = [
@@ -98,6 +113,13 @@ const pages = [
     description: 'Offer your services on LifeKit: list a service in minutes, get booked by people nearby, swap skills and use smart tools. 3% commission for your first 90 days.',
     body: providers,
     jsonld: [organization, faqPage],
+  },
+  {
+    path: '/plans',
+    title: 'LifeKit Plans & Pricing — Free to start, in Georgian lari',
+    description: 'LifeKit plans for newcomers and Helpers: LifeKit Free and Plus (12 GEL/month), Helper Free, Plus (15 GEL) and Pro (39 GEL). Yearly billing gets 2 months free.',
+    body: plansBody,
+    jsonld: [organization],
   },
   { path: '/privacy', title: 'Privacy Policy · LifeKit', description: 'How LifeKit (Rosclan LLC) collects, uses and protects your personal data.', body: legal('Privacy Policy', 'How LifeKit collects, uses and protects your personal data.'), jsonld: [organization] },
   { path: '/terms', title: 'Terms of Service · LifeKit', description: 'The terms that apply when you use LifeKit to find, book or offer services.', body: legal('Terms of Service', 'The terms that apply when you use LifeKit to find, book or offer services.'), jsonld: [organization] },

@@ -5,15 +5,19 @@ import LanguageDetector from 'i18next-browser-languagedetector'
 import en from './locales/en.json'
 import ka from './locales/ka.json'
 import ru from './locales/ru.json'
+// Plans page copy lives in its own files (namespace "plans" inside translation).
+import plansEn from './locales/plans.en.json'
+import plansKa from './locales/plans.ka.json'
+import plansRu from './locales/plans.ru.json'
 
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
     resources: {
-      en: { translation: en },
-      ka: { translation: ka },
-      ru: { translation: ru },
+      en: { translation: { ...en, plans: plansEn } },
+      ka: { translation: { ...ka, plans: plansKa } },
+      ru: { translation: { ...ru, plans: plansRu } },
     },
     fallbackLng: 'en',
     supportedLngs: ['en', 'ka', 'ru'],

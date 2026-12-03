@@ -244,7 +244,7 @@ function AnimatedLogo() {
 // ─────────────────────────────────────────────────────────────────────────────
 // Navbar
 // ─────────────────────────────────────────────────────────────────────────────
-function Navbar() {
+export function Navbar() {
   const { t } = useTranslation()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
@@ -267,6 +267,7 @@ function Navbar() {
     { href: '/#communities', label: t('nav.communities')  },
     { href: '/#places',      label: t('nav.places')       },
     { href: '/providers',    label: t('nav.forProviders') },
+    { href: '/plans',        label: t('plans.nav')        },
     { href: '/#about',       label: t('nav.about')        },
   ]
 
@@ -1335,7 +1336,7 @@ function FinalCta({ ns = 'finalCta', primaryHref = '#get-app', primaryIsRoute = 
 // ─────────────────────────────────────────────────────────────────────────────
 // Footer
 // ─────────────────────────────────────────────────────────────────────────────
-function Footer() {
+export function Footer() {
   const { t } = useTranslation()
 
   return (
