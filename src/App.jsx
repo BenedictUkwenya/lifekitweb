@@ -13,6 +13,7 @@ import ResetPasswordPage from './pages/ResetPasswordPage'
 import LegalPage from './pages/LegalPage'
 import DashboardPage from './pages/DashboardPage'
 import PlansPage from './pages/PlansPage'
+import GroupInvitePage from './pages/GroupInvitePage'
 import AuthHashHandler from './components/AuthHashHandler'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -64,6 +65,7 @@ function AnimatedRoutes() {
           <Route path="/" element={<LandingPage />} />
           <Route path="/providers" element={<ProvidersPage />} />
           <Route path="/plans" element={<PlansPage />} />
+          <Route path="/g/:id" element={<GroupInvitePage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />

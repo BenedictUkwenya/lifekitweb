@@ -1,0 +1,14 @@
+{
+  "invited": "You're invited to join",
+  "members_one": "{{count}} member",
+  "members_other": "{{count}} members",
+  "private": "Private group",
+  "open": "Open in LifeKit",
+  "noApp": "Don't have LifeKit yet?",
+  "getApp": "Get the app",
+  "hint": "Opening the app takes you straight to this group, where you can join.",
+  "notFound": "This group isn't available",
+  "notFoundBody": "The link may be old, or the group was removed.",
+  "home": "Go to LifeKit",
+  "loading": "Loading group…"
+}

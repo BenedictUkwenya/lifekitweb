@@ -9,15 +9,18 @@ import ru from './locales/ru.json'
 import plansEn from './locales/plans.en.json'
 import plansKa from './locales/plans.ka.json'
 import plansRu from './locales/plans.ru.json'
+import inviteEn from './locales/invite.en.json'
+import inviteKa from './locales/invite.ka.json'
+import inviteRu from './locales/invite.ru.json'
 
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
     resources: {
-      en: { translation: { ...en, plans: plansEn } },
-      ka: { translation: { ...ka, plans: plansKa } },
-      ru: { translation: { ...ru, plans: plansRu } },
+      en: { translation: { ...en, plans: plansEn, invite: inviteEn } },
+      ka: { translation: { ...ka, plans: plansKa, invite: inviteKa } },
+      ru: { translation: { ...ru, plans: plansRu, invite: inviteRu } },
     },
     fallbackLng: 'en',
     supportedLngs: ['en', 'ka', 'ru'],
