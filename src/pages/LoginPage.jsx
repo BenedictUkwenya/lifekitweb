@@ -86,6 +86,11 @@ function isUnverifiedError(err) {
 
 export default function LoginPage() {
   const navigate = useNavigate()
+  // Back to where sign-in was asked for (e.g. /plans to buy), else the dashboard.
+  const nextPath = () => {
+    const next = new URLSearchParams(window.location.search).get('next') || ''
+    return next.startsWith('/') && !next.startsWith('//') ? next : '/dashboard'
+  }
   const { t, i18n } = useTranslation()
 
   const [step, setStep] = useState('credentials')
@@ -195,7 +200,7 @@ export default function LoginPage() {
         localStorage.setItem('provider_user', JSON.stringify(data.user))
       }
 
-      navigate('/dashboard')
+      navigate(nextPath())
     } catch (err) {
       if (isUnverifiedError(err)) {
         setLoading(false)
@@ -259,7 +264,7 @@ export default function LoginPage() {
         localStorage.setItem('provider_user', JSON.stringify(data.user))
       }
 
-      navigate('/dashboard')
+      navigate(nextPath())
     } catch (err) {
       const msg = err.response?.data?.error || ''
       setError(

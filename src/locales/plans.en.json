@@ -66,5 +66,13 @@
   "oneAccount": "One account, two sides: if you're a newcomer and a Helper, you hold one plan on each side. Helper Pro includes LifeKit Plus at no extra cost.",
   "feeNote": "Customers pay a {{percent}}% service fee at checkout. It's separate from these plans and applies on every plan.",
   "bankNote": "When paying by card in the app, the bank's {{percent}}% fee is added at checkout too.",
-  "commissionNote": "Helpers pay {{percent}}% commission on bookings for their first {{days}} days, on every plan."
+  "commissionNote": "Helpers pay {{percent}}% commission on bookings for their first {{days}} days, on every plan.",
+  "payByCard": "Pay by card",
+  "checkoutSignIn": "Sign in to buy",
+  "checkoutOpening": "Opening payment…",
+  "checkoutPending": "Checking your payment…",
+  "checkoutPaid": "Payment received. Your {{name}} plan is active until {{date}}. Open the LifeKit app to use it.",
+  "checkoutDeclined": "The payment did not go through. No money was taken.",
+  "checkoutError": "Something went wrong. Please try again.",
+  "checkoutNote": "Secure card payment by Flitt (TBC). You pay for one period at a time. Nothing renews automatically; we email you before it ends."
 }

@@ -15,7 +15,6 @@ import LanguageSwitcher from '../components/LanguageSwitcher'
 const PRIMARY   = '#89273B'
 const API_BASE  = import.meta.env.VITE_API_URL
 const CURRENCY  = '₾' // prices are shown in Georgian lari
-const MAX_SERVICE_EDITS = 2 // matches the limit enforced by the API
 
 const api = axios.create({ baseURL: API_BASE })
 api.interceptors.request.use((config) => {
@@ -869,8 +868,14 @@ function EditServiceModal({ service, onClose, onSaved, onDelete }) {
   const isStandalone = (service.service_options || []).length > 0
   const isDraft = (service.status || '').toLowerCase() === 'draft'
   const isSetup = isDraft || !(Number(service.price) > 0)
-  const editsLeft = Math.max(0, MAX_SERVICE_EDITS - (service.edit_count || 0))
-  const locked = !isSetup && editsLeft === 0
+  // Edits allowed on a live listing (admin setting service_edit_limit; 0 =
+  // no limit). Price changes never count, so prices stay editable.
+  const [editLimit, setEditLimit] = useState(0)
+  useEffect(() => {
+    api.get('/settings').then(({ data }) => setEditLimit(Number(data?.settings?.service_edit_limit) || 0)).catch(() => {})
+  }, [])
+  const editsLeft = Math.max(0, editLimit - (service.edit_count || 0))
+  const locked = !isSetup && editLimit > 0 && editsLeft === 0
 
   const [title, setTitle] = useState(service.title || '')
   const [description, setDescription] = useState(service.description || '')
@@ -927,6 +932,14 @@ function EditServiceModal({ service, onClose, onSaved, onDelete }) {
       // A visibility-only change doesn't use up an edit.
       if (!detailsChanged) {
         await api.put(`/services/${service.id}`, { status: nextStatus })
+      } else if (locked) {
+        // Out of edits: only prices can change (they never count as an edit).
+        await api.put(`/services/${service.id}`, {
+          price: finalPrice,
+          pricing_type: pricingType,
+          status: nextStatus,
+          ...(isStandalone ? { service_options: nextOptions } : {}),
+        })
       } else {
         const uploaded = []
         for (const img of newImages) {
@@ -968,9 +981,9 @@ function EditServiceModal({ service, onClose, onSaved, onDelete }) {
         <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between flex-shrink-0">
           <div className="min-w-0">
             <h2 className="text-lg font-bold text-gray-900">{t('dashboard.editService')}</h2>
-            {!isSetup && (
+            {!isSetup && editLimit > 0 && (
               <p className={`text-xs mt-0.5 ${locked ? 'text-red-600' : 'text-gray-500'}`}>
-                {t('dashboard.editsLeft', { left: editsLeft, total: MAX_SERVICE_EDITS })}
+                {t('dashboard.editsLeft', { left: editsLeft, total: editLimit })}
               </p>
             )}
           </div>
@@ -991,7 +1004,7 @@ function EditServiceModal({ service, onClose, onSaved, onDelete }) {
             <label className="block text-sm font-semibold text-gray-700 mb-2">{t('wizard.pricingTypeLabel')}</label>
             <div className="flex bg-gray-100 rounded-xl p-1 gap-1">
               {['fixed', 'hourly'].map(pt => (
-                <button key={pt} type="button" disabled={locked} onClick={() => setPricingType(pt)}
+                <button key={pt} type="button" onClick={() => setPricingType(pt)}
                   className={`flex-1 py-2 rounded-lg text-sm font-semibold transition-all ${pricingType === pt ? 'bg-white shadow-sm' : 'text-gray-500'}`}
                   style={pricingType === pt ? { color: PRIMARY } : {}}>
                   {pt === 'fixed' ? t('wizard.fixedPrice') : t('wizard.hourlyRate')}
@@ -1011,7 +1024,7 @@ function EditServiceModal({ service, onClose, onSaved, onDelete }) {
                       className="flex-1 min-w-0 border border-gray-200 rounded-xl px-3 py-2.5 text-sm bg-gray-50 outline-none" />
                     <div className="relative w-28 flex-shrink-0">
                       <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">{CURRENCY}</span>
-                      <input type="number" min="0" inputMode="decimal" value={o.price} disabled={locked}
+                      <input type="number" min="0" inputMode="decimal" value={o.price}
                         onChange={e => setOptions(p => p.map((x, j) => j === i ? { ...x, price: e.target.value } : x))}
                         className="w-full border border-gray-200 rounded-xl pl-7 pr-2 py-2.5 text-sm bg-gray-50 outline-none" />
                     </div>
@@ -1026,7 +1039,7 @@ function EditServiceModal({ service, onClose, onSaved, onDelete }) {
               </label>
               <div className="relative">
                 <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm font-medium">{CURRENCY}</span>
-                <input type="number" min="0" step="0.01" inputMode="decimal" value={basePrice} disabled={locked}
+                <input type="number" min="0" step="0.01" inputMode="decimal" value={basePrice}
                   onChange={e => setBasePrice(e.target.value)} className={`${inputCls} pl-8`} />
               </div>
             </div>

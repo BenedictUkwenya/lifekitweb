@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Navbar, Footer } from './LandingPage'
 
@@ -67,8 +67,40 @@ function Check() {
   )
 }
 
-function PlanCard({ side, plan, previous, yearly, paidOn, index }) {
-  const { t } = useTranslation()
+/** Opens a Flitt card payment for one month / year of a plan. */
+async function startCheckout({ side, tier, yearly, lang }) {
+  const token = localStorage.getItem('provider_token')
+  if (!token) return { login: true }
+  const r = await fetch(`${API_BASE}/plans/web-checkout`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+    body: JSON.stringify({ side, tier, period: yearly ? 'year' : 'month', lang }),
+  })
+  if (r.status === 401) return { login: true }
+  const data = await r.json().catch(() => ({}))
+  if (!r.ok || !data.checkout_url) return { error: data.error || true }
+  return { url: data.checkout_url }
+}
+
+function PlanCard({ side, plan, previous, yearly, paidOn, buyOn, index }) {
+  const { t, i18n } = useTranslation()
+  const navigate = useNavigate()
+  const [busy, setBusy] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const buy = async () => {
+    setBusy(true)
+    setFailed(false)
+    try {
+      const res = await startCheckout({ side, tier: plan.id, yearly, lang: i18n.language?.slice(0, 2) })
+      if (res.login) return navigate(`/login?next=${encodeURIComponent('/plans#' + (side === 'helper' ? 'helpers' : 'newcomers'))}`)
+      if (res.url) { window.location.href = res.url; return }
+      setFailed(true)
+    } catch {
+      setFailed(true)
+    } finally {
+      setBusy(false)
+    }
+  }
   const name = t(`plans.names.${NAME_KEY[side][plan.id]}`)
   const free = !plan.monthly
   const price = yearly ? plan.yearly : plan.monthly
@@ -149,6 +181,19 @@ function PlanCard({ side, plan, previous, yearly, paidOn, index }) {
         >
           {t('plans.getApp')}
         </Link>
+      ) : buyOn ? (
+        <>
+          <button
+            type="button"
+            onClick={buy}
+            disabled={busy}
+            className="mt-8 inline-flex justify-center rounded-xl px-5 py-3.5 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+            style={{ background: P }}
+          >
+            {busy ? t('plans.checkoutOpening') : `${t('plans.payByCard')} · ${money(price)}`}
+          </button>
+          {failed && <p className="mt-2 text-xs font-semibold text-red-600 text-center">{t('plans.checkoutError')}</p>}
+        </>
       ) : (
         <span
           className={`mt-8 inline-flex justify-center rounded-xl px-5 py-3.5 text-sm font-bold ${paidOn ? 'text-white' : ''}`}
@@ -161,7 +206,7 @@ function PlanCard({ side, plan, previous, yearly, paidOn, index }) {
   )
 }
 
-function Section({ id, side, title, sub, icon, list, yearly, paidOn }) {
+function Section({ id, side, title, sub, icon, list, yearly, paidOn, buyOn }) {
   return (
     <section id={id} className="scroll-mt-24">
       <div className="flex items-center gap-3 mb-2">
@@ -173,11 +218,44 @@ function Section({ id, side, title, sub, icon, list, yearly, paidOn }) {
       <p className="text-gray-500 mb-8">{sub}</p>
       <div className={`grid gap-6 ${list.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2 max-w-4xl'}`}>
         {list.map((plan, i) => (
-          <PlanCard key={plan.id} side={side} plan={plan} previous={i > 0 ? list[i - 1] : null} yearly={yearly} paidOn={paidOn} index={i} />
+          <PlanCard key={plan.id} side={side} plan={plan} previous={i > 0 ? list[i - 1] : null} yearly={yearly} paidOn={paidOn} buyOn={buyOn} index={i} />
         ))}
       </div>
     </section>
   )
+}
+
+/** After Flitt sends the person back (?checkout=id): poll until settled. */
+function useCheckoutResult() {
+  const { t, i18n } = useTranslation()
+  const [result, setResult] = useState(null)
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('checkout')
+    const token = localStorage.getItem('provider_token')
+    if (!id || !token || !API_BASE) return
+    let alive = true
+    let tries = 0
+    setResult({ status: 'pending' })
+    const check = async () => {
+      try {
+        const r = await fetch(`${API_BASE}/plans/web-checkout/${encodeURIComponent(id)}`, {
+          headers: { Authorization: `Bearer ${token}` },
+        })
+        const d = await r.json()
+        if (!alive) return
+        if (d.status === 'paid') {
+          const name = t(`plans.names.${NAME_KEY[d.side]?.[d.tier] || 'helperPlus'}`)
+          const date = d.expires_at ? new Date(d.expires_at).toLocaleDateString(i18n.language, { day: 'numeric', month: 'long', year: 'numeric' }) : ''
+          return setResult({ status: 'paid', name, date })
+        }
+        if (['declined', 'expired', 'failed'].includes(d.status)) return setResult({ status: 'declined' })
+      } catch { /* retry below */ }
+      if (alive && ++tries < 20) setTimeout(check, 3000)
+    }
+    check()
+    return () => { alive = false }
+  }, [t, i18n.language])
+  return result
 }
 
 /** lifekithub.com/plans — newcomer and Helper plans (brief, Dec 2026). */
@@ -186,6 +264,8 @@ export default function PlansPage() {
   const plans = usePlans()
   const [yearly, setYearly] = useState(false)
   const freeMonths = 12 - (plans.yearly_months || 10)
+  const buyOn = plans.paid_plans_enabled && plans.web_checkout === true
+  const result = useCheckoutResult()
 
   useEffect(() => {
     const id = window.location.hash.slice(1)
@@ -248,6 +328,22 @@ export default function PlansPage() {
               )}
             </div>
 
+            {result && (
+              <p
+                role="status"
+                className={`mt-6 mx-auto max-w-xl rounded-2xl text-sm px-5 py-3 font-semibold ${
+                  result.status === 'paid' ? 'bg-emerald-50 text-emerald-800' : result.status === 'pending' ? 'bg-gray-100 text-gray-700' : 'bg-red-50 text-red-700'
+                }`}
+              >
+                {result.status === 'paid'
+                  ? t('plans.checkoutPaid', { name: result.name, date: result.date })
+                  : result.status === 'pending'
+                    ? t('plans.checkoutPending')
+                    : t('plans.checkoutDeclined')}
+              </p>
+            )}
+            {buyOn && <p className="mt-4 mx-auto max-w-xl text-xs text-gray-500">{t('plans.checkoutNote')}</p>}
+
             {!plans.paid_plans_enabled && (
               <p className="mt-6 mx-auto max-w-xl rounded-2xl bg-amber-50 text-amber-900 text-sm px-5 py-3">
                 {t('plans.comingSoon')}
@@ -256,8 +352,8 @@ export default function PlansPage() {
           </header>
 
           <div className="mt-16 space-y-20">
-            <Section id="newcomers" side="newcomer" icon="👋" title={t('plans.newcomerTitle')} sub={t('plans.newcomerSub')} list={plans.newcomer} yearly={yearly} paidOn={plans.paid_plans_enabled} />
-            <Section id="helpers" side="helper" icon="🛠️" title={t('plans.helperTitle')} sub={t('plans.helperSub')} list={plans.helper} yearly={yearly} paidOn={plans.paid_plans_enabled} />
+            <Section id="newcomers" side="newcomer" icon="👋" title={t('plans.newcomerTitle')} sub={t('plans.newcomerSub')} list={plans.newcomer} yearly={yearly} paidOn={plans.paid_plans_enabled} buyOn={buyOn} />
+            <Section id="helpers" side="helper" icon="🛠️" title={t('plans.helperTitle')} sub={t('plans.helperSub')} list={plans.helper} yearly={yearly} paidOn={plans.paid_plans_enabled} buyOn={buyOn} />
           </div>
 
           <section className="mt-20 rounded-3xl bg-white ring-1 ring-gray-100 p-8 text-center">
