@@ -41,6 +41,9 @@ body.lk-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,
 :where(body.lk-body) .gracy img.still{display:none;inset:auto;bottom:5.2%;left:50%;height:86.5%;width:auto;transform:translateX(-50%)}
 :where(body.lk-body) .still-mode .gracy video{display:none}
 :where(body.lk-body) .still-mode .gracy img.still{display:block;animation:lk-sway 5s ease-in-out infinite}
+:where(body.lk-body) .gracy img.anim{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+:where(body.lk-body) .still-mode .gracy.moving img.anim{display:block}
+:where(body.lk-body) .still-mode .gracy.moving img.still{visibility:hidden}
 @keyframes lk-sway{50%{transform:translateX(-50%) translateY(-1.2%)}}
 :where(body.lk-body) .disc{position:absolute;left:50%;bottom:1.5%;width:78%;aspect-ratio:3.2;transform:translateX(-50%);z-index:0;pointer-events:none}
 :where(body.lk-body) .disc::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,rgba(242,194,122,.55),rgba(176,51,81,.35) 45%,rgba(176,51,81,0) 75%)}
@@ -720,3 +723,22 @@ html[data-theme=light] body.lk-body{color-scheme:light;--bg:#fbf7f4;--bg2:#f5ece
 :where(html[data-theme=light] body.lk-body) .px{background:var(--glass)}
 :where(html[data-theme=light] body.lk-body) .dout p{background:#f6eeeb;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 :where(body.lk-body) [hidden]{display:none!important}
+
+/* phones: copy and buttons own the top, Gracy stands smaller in the corner, her bubble sits below the buttons */
+@media(max-width:600px){
+:where(body.lk-body) #hero .hero-in{z-index:4;padding-top:88px}
+:where(body.lk-body) .hero-copy .launch{font-size:12.5px}
+:where(body.lk-body) .hero-copy h1{font-size:clamp(38px,11.2vw,50px)}
+:where(body.lk-body) .hero-copy .lead{font-size:15.5px;line-height:1.55;margin:14px 0 20px;max-width:30em}
+:where(body.lk-body) #hero .hero-copy .row{flex-direction:column;align-items:flex-start;gap:10px}
+:where(body.lk-body) #hero .hero-copy .row .btn.main{padding-inline:26px}
+:where(body.lk-body) #hero .hero-copy .row .btn.ghost{background:none;box-shadow:none;padding:6px 2px;min-height:0;font-size:14.5px;text-decoration:underline;text-decoration-color:rgba(242,194,122,.55);text-underline-offset:5px;color:var(--ink)}
+:where(body.lk-body) .hero-stage{right:-10%;height:min(47svh,430px)}
+:where(body.lk-body) .hero-stage .bubble{top:auto;bottom:24%;right:60%;width:min(188px,50vw);font-size:12.5px;line-height:1.4;padding:9px 12px}
+:where(body.lk-body) .hero-stage .bubble .pv{margin-top:6px}
+:where(body.lk-body) #hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:28%;z-index:2;pointer-events:none;background:linear-gradient(transparent,rgba(18,5,11,.75))}
+}
+@media(max-width:600px) and (max-height:700px){
+:where(body.lk-body) .hero-stage{height:41svh}
+:where(body.lk-body) .hero-copy .lead{font-size:14.5px;margin:10px 0 16px}
+}

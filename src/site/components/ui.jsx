@@ -9,13 +9,14 @@ import { watchGracies } from '../lib/gracy'
 /** Material Symbols icon (decorative). */
 export const Ic = ({ n, className = '' }) => <span className={`ms ${className}`.trim()} aria-hidden="true">{n}</span>
 
-/** Gracy: idle loop, action clip and a still for Safari. `auto` plays that move when she scrolls into view. */
+/** Gracy: idle loop, action clip, a still, and an animated-WebP layer for Safari. `auto` plays that move when she scrolls into view. */
 export function Gracy({ id, auto, alt = '', eager = false }) {
   return (
     <div className="gracy" id={id} data-auto={auto}>
       <video className="idle" poster={`${A}gracy-pose.webp`} src={`${A}gracy-idle.webm`} muted playsInline loop preload={eager ? 'auto' : 'metadata'} />
       <video className="act" src={`${A}gracy-wave.webm`} muted playsInline preload={eager ? 'auto' : 'none'} />
       <img className="still" src={`${A}gracy-still.webp`} alt={alt} />
+      <img className="anim" alt="" aria-hidden="true" />
     </div>
   )
 }
