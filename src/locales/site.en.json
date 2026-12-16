@@ -131,7 +131,7 @@
     },
     "needs": {
       "title": "What do you need *today?*",
-      "lead": "Start with the essentials for settling in. Pick a category, or search for anything.",
+      "lead": "Start with the essentials for settling in. Pick a category to begin.",
       "whoLabel": "Show what's most relevant to you",
       "who": { "new": "I'm new here", "student": "I'm a student", "local": "I live here", "pro": "I offer services" },
       "whoLead": {
@@ -158,17 +158,16 @@
     },
     "gracy": {
       "title": "Meet Gracy. *Your guide to LifeKit.*",
-      "lead": "Need help finding something? Gracy helps you navigate LifeKit and discover relevant resources. Describe what you need in plain words and she points you to the right services, communities and guides.",
-      "feats": ["Plain-language requests", "ქართული, English, Русский", "Services, people and guides"],
+      "lead": "Tell Gracy what you need in plain words, in Georgian, English or Russian. She points you to the right services, communities and guides.",
       "more": "More about Gracy"
     },
     "swap": {
       "title": "Skill Swap. *Share what you know.*",
-      "lead": "Offer a skill you have and ask for one you need. Trade Georgian practice for design help, or guitar lessons for cooking, without money changing hands.",
+      "lead": "Trade a skill you have for one you need, like Georgian practice for design help. No money changes hands.",
       "feats": [
-        ["Offer one, ask for one.", "List what you can share and what you'd like in return. Gracy spots people whose wants match your offer."],
-        ["Agree the scope first.", "Decide what each session covers, where and for how long. Counter until it feels fair to you both."],
-        ["Swap safely.", "Meet in public places, follow the community rules and report anything that doesn't feel right. No money changes hands, so payment protection doesn't apply to swaps."]
+        ["Offer one, ask for one.", "Gracy finds people whose wants match your offer."],
+        ["Agree the scope.", "Decide what, where and for how long."],
+        ["Swap safely.", "Meet in public and report anything that feels wrong."]
       ],
       "offers": "Offers",
       "wants": "Wants",
@@ -499,20 +498,20 @@
     "badge": "Gracy is in preview",
     "canTitle": "What Gracy *can do.*",
     "can": [
-      ["Find the right service", "Tell her what you need and where. She suggests the categories and Helpers to look at."],
-      ["Find your people", "She points you to communities that match your language, interests and plans."],
-      ["Point you to guides", "She links you to practical guides and checklists for settling in."],
-      ["Speak your language", "Ask in Georgian, English or Russian."]
+      ["Find the right service", "Tell her what you need and where."],
+      ["Find your people", "Communities that match your language and interests."],
+      ["Point you to guides", "Practical guides for settling in."],
+      ["Speak your language", "Georgian, English or Russian."]
     ],
     "cantTitle": "What Gracy *doesn't do.*",
     "cant": [
-      "She doesn't give legal, immigration or medical advice.",
-      "She can make mistakes, so check important details with your Helper or an official source.",
-      "She's in preview. The demo on this page uses scripted answers."
+      "No legal, immigration or medical advice.",
+      "She can make mistakes, so double-check important details.",
+      "She's in preview, so this demo uses scripted answers."
     ],
     "human": "Need a person? [Contact our team](/contact).",
     "tryTitle": "Try *Gracy.*",
-    "tryLead": "Pick a question to see how Gracy answers. These are scripted examples while she's in preview."
+    "tryLead": "Pick a question to see how she answers."
   },
 
   "swapPage": {

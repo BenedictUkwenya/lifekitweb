@@ -1,12 +1,12 @@
 import { useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { finePointer, reduce } from '../lib/env'
 import { Rich, useCopy } from '../lib/copy'
 import { track } from '../lib/api'
-import { CategoryCards, SearchBar, WhoChips } from '../components/Explore'
+import { CategoryCards, WhoChips } from '../components/Explore'
 import GracyDemo from '../components/GracyDemo'
 import Phone from '../components/Phone'
 import WaitlistForm from '../components/WaitlistForm'
@@ -18,13 +18,11 @@ const More = ({ to, children, className = '' }) => (
   <Link className={`morelink rv ${className}`.trim()} to={to}>{children}<Ic n="arrow_forward" /></Link>
 )
 
-/** "What do you need today?" — categories, optional who-chips and search. */
+/** "What do you need today?" — categories with optional who-chips (search lives on /explore). */
 export function Needs() {
   const all = useCopy()
   const c = all.home.needs
-  const nav = useNavigate()
   const [who, setWho] = useState(null)
-  const search = (q, city) => { track('search_performed', { from: 'home' }); nav(`/explore?q=${encodeURIComponent(q)}&city=${encodeURIComponent(city)}`) }
   return (
     <section className="sec" id="needs">
       <div className="nglow" aria-hidden="true" />
@@ -35,9 +33,7 @@ export function Needs() {
             <p className="lead rv" style={{ marginTop: 14 }}>{who ? c.whoLead[who] : c.lead}</p>
             <WhoChips who={who} onPick={setWho} />
           </div>
-          <SearchBar onSearch={search} />
         </div>
-        <p className="snote">{c.note}</p>
         <CategoryCards who={who} />
         <p className="ncs rv"><Rich s={all.category.request} /> · <Link to="/explore">{c.all}</Link></p>
       </div>
@@ -95,7 +91,6 @@ export function MeetGracy({ more = true }) {
         <div>
           <h2 className="h2 rv"><Rich s={c.title} /></h2>
           <p className="lead rv" style={{ marginTop: 20 }}>{c.lead}</p>
-          <div className="feats rv">{['chat', 'translate', 'explore'].map((ic, i) => <span key={ic}><Ic n={ic} />{c.feats[i]}</span>)}</div>
           <GracyDemo />
           {more && <More to="/gracy">{c.more}</More>}
         </div>
