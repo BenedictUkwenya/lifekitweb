@@ -2,13 +2,34 @@
   "rewrites": [
     { "source": "/services", "destination": "https://lifekitbackend.vercel.app/public/services" },
     { "source": "/services.json", "destination": "https://lifekitbackend.vercel.app/public/services.json" },
+    { "source": "/explore", "destination": "/explore/index.html" },
+    { "source": "/explore/accommodation", "destination": "/explore/accommodation/index.html" },
+    { "source": "/explore/documentation", "destination": "/explore/documentation/index.html" },
+    { "source": "/explore/interpreters", "destination": "/explore/interpreters/index.html" },
+    { "source": "/explore/transportation", "destination": "/explore/transportation/index.html" },
+    { "source": "/explore/legal", "destination": "/explore/legal/index.html" },
+    { "source": "/explore/communities", "destination": "/explore/communities/index.html" },
+    { "source": "/how-it-works", "destination": "/how-it-works/index.html" },
+    { "source": "/gracy", "destination": "/gracy/index.html" },
+    { "source": "/skill-swap", "destination": "/skill-swap/index.html" },
+    { "source": "/georgia", "destination": "/georgia/index.html" },
+    { "source": "/trust", "destination": "/trust/index.html" },
     { "source": "/providers", "destination": "/providers/index.html" },
+    { "source": "/providers/apply", "destination": "/providers/apply/index.html" },
+    { "source": "/guides", "destination": "/guides/index.html" },
+    { "source": "/guides/georgia-arrival-checklist", "destination": "/guides/georgia-arrival-checklist/index.html" },
+    { "source": "/faq", "destination": "/faq/index.html" },
+    { "source": "/about", "destination": "/about/index.html" },
+    { "source": "/contact", "destination": "/contact/index.html" },
+    { "source": "/early-access", "destination": "/early-access/index.html" },
+    { "source": "/request", "destination": "/request/index.html" },
+    { "source": "/plans", "destination": "/plans/index.html" },
     { "source": "/privacy", "destination": "/privacy/index.html" },
     { "source": "/terms", "destination": "/terms/index.html" },
     { "source": "/delete-account", "destination": "/delete-account/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [
-    { "source": "/llms.txt", "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }] }
+    {"source": "/llms.txt", "headers": [{"key": "Content-Type", "value": "text/plain; charset=utf-8"}]}
   ]
 }

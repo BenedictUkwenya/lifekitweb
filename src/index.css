@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* The website (src/site) has its own CSS. Keep Tailwind from turning its class names
+   (ring, row, track...) or its copy into utilities. */
+@source not "./site";
+@source not "./locales/site.*.json";
+
 @theme {
   --color-primary: #89273B;
   --color-primary-dark: #6e1e2f;

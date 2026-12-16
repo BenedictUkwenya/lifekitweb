@@ -1,0 +1,46 @@
+import { A, $, $$, isSafari } from './env'
+
+// Gracy is three stacked layers: an idle loop, an "action" clip and a still
+// image (Safari and iOS can't play VP9 with alpha, so they get the still).
+
+let lifted = true // false only while the home page curtain is up
+export const setLifted = (v) => { lifted = v }
+
+/** Play one of Gracy's moves (wave, explain, point, thumbs, turn, present), then go back to idle. */
+export function act(el, name) {
+  if (!el || isSafari) return
+  const a = $('video.act', el), i = $('video.idle', el)
+  if (!a || !i) return
+  if (el._acting) { el._next = name; return } // busy: play this one straight after
+  el._acting = true
+  el._next = null
+  const src = `${A}gracy-${name}.webm`
+  if (a.getAttribute('src') !== src) a.setAttribute('src', src)
+  a.currentTime = 0
+  const p = a.play()
+  const back = () => { i.currentTime = 0; i.play().catch(() => {}); i.style.opacity = 1; a.style.opacity = 0; el._acting = false }
+  const go = () => { a.style.opacity = 1; i.style.opacity = 0; i.pause() }
+  if (p && p.then) p.then(go).catch(back)
+  else go()
+  a.onended = () => { const n = el._next; el._acting = false; el._next = null; if (n) act(el, n); else back() }
+}
+
+/** Play/pause every Gracy inside root as it scrolls in and out of view. Returns a cleanup. */
+export function watchGracies(root) {
+  if (isSafari) return () => {}
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    const el = e.target, i = $('video.idle', el), a = $('video.act', el)
+    if (!i || !a) return
+    if (e.isIntersecting) {
+      i.preload = 'auto'
+      if (el.hasAttribute('data-auto') && lifted && (!el._last || Date.now() - el._last > 9000)) {
+        el._last = Date.now()
+        act(el, el.dataset.auto || 'wave')
+      } else if (!el._acting) i.play().catch(() => {})
+    } else {
+      i.pause(); a.pause(); el._acting = false; el._next = null; a.style.opacity = 0; i.style.opacity = 1
+    }
+  }), { threshold: 0.35 })
+  $$('.gracy', root).forEach((g) => io.observe(g))
+  return () => io.disconnect()
+}
