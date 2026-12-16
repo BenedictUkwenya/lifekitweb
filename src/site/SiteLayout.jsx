@@ -4,10 +4,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Nav from './components/Nav'
 import Footer from './components/Footer'
 import Dock from './components/Dock'
+import Consent from './components/Consent'
 import { getLenis, scrollToTarget } from './lib/lenis'
 import { isSafari } from './lib/env'
 import { useCopy, useLang } from './lib/copy'
 import { sourceTag } from './lib/api'
+import { capture, setLangProp, startAnalytics } from './lib/analytics'
 import { SiteCtx } from './lib/site'
 import './styles/proto.css'
 import './styles/pages.css'
@@ -40,6 +42,27 @@ export default function SiteLayout() {
 
   // Remember ?ref= and utm_source from the landing URL for the waitlist forms.
   useEffect(() => { sourceTag() }, [])
+
+  // Analytics: start once the page is idle, keep the language property current.
+  useEffect(() => {
+    const start = () => startAnalytics(document.documentElement.lang || 'en')
+    const id = window.requestIdleCallback ? requestIdleCallback(start, { timeout: 2500 }) : setTimeout(start, 1200)
+    return () => (window.cancelIdleCallback ? cancelIdleCallback(id) : clearTimeout(id))
+  }, [])
+  useEffect(() => { setLangProp(lang) }, [lang])
+
+  // "Started a form": the first time someone types into a form on this page.
+  useEffect(() => {
+    const seen = new WeakSet()
+    const onFocus = (e) => {
+      const form = e.target.closest?.('form')
+      if (!form || seen.has(form) || !e.target.matches('input, textarea, select')) return
+      seen.add(form)
+      capture('form_started', { form: form.getAttribute('aria-label') || form.className.split(' ')[0] || 'form', path: location.pathname })
+    }
+    document.addEventListener('focusin', onFocus)
+    return () => document.removeEventListener('focusin', onFocus)
+  }, [pathname])
 
   // After a page renders: re-measure the scroll scenes, then honour #hash links.
   useEffect(() => {
@@ -79,6 +102,7 @@ export default function SiteLayout() {
         </main>
         <Footer />
         <Dock />
+        <Consent />
       </div>
     </SiteCtx.Provider>
   )

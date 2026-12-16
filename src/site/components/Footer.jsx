@@ -8,6 +8,7 @@ import { setTheme, useTheme } from '../lib/theme'
 import { CATS, CONTACT_EMAIL } from '../data'
 import { Logo, Mark } from './Logo'
 import { Ic } from './ui'
+import { openConsent } from '../lib/analytics'
 
 /** Site footer (always dark): two big calls to action, the full sitemap, city request and a giant wordmark. */
 export default function Footer() {
@@ -108,7 +109,7 @@ export default function Footer() {
 
         <div className="fbase">
           <span>{c.company}</span>
-          <span className="flegal"><Link to="/privacy">{c.privacy}</Link><Link to="/terms">{c.terms}</Link><Link to="/delete-account">{c.delete}</Link></span>
+          <span className="flegal"><Link to="/privacy">{c.privacy}</Link><Link to="/terms">{c.terms}</Link><Link to="/delete-account">{c.delete}</Link><button type="button" onClick={openConsent}>{c.cookies}</button></span>
           <span className="fcred">{c.credits}</span>
           <button type="button" className="ftop" onClick={top}>{c.top}<Ic n="arrow_upward" /></button>
         </div>

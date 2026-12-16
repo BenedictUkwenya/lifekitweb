@@ -1,7 +1,7 @@
 import { useId, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Rich, useCopy, useLang } from '../lib/copy'
-import { EMAIL_RE, postJSON, sourceTag, track } from '../lib/api'
+import { EMAIL_RE, formMeta, postJSON, sourceTag, track } from '../lib/api'
 import { CATS, INTERESTS } from '../data'
 import { Ic } from './ui'
 
@@ -18,7 +18,7 @@ function useSiteForm(kind, event) {
     const email = String(data.get('email') || '').trim()
     if (!EMAIL_RE.test(email)) { setSt({ err: f.badEmail }); form.querySelector('[name=email]')?.focus(); return }
     if (!form.checkValidity()) { form.reportValidity(); return }
-    const body = { kind, lang, source: sourceTag().source }
+    const body = { kind, lang, source: sourceTag().source, ...formMeta() }
     for (const [k, v] of data.entries()) {
       if (k === 'company') continue
       if (k === 'interests') (body.interests ||= []).push(v)

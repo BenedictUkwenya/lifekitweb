@@ -97,6 +97,7 @@
     "apply": "Apply as a provider",
     "login": "Provider log in",
     "delete": "Delete account",
+    "cookies": "Cookie settings",
     "soon": "Coming soon",
     "apps": ["iPhone app", "Android app"],
     "top": "Back to top",
@@ -793,5 +794,12 @@
     "lead": "The page you're looking for doesn't exist or has moved.",
     "home": "Back to home",
     "explore": "Explore LifeKit"
+  },
+  "consent": {
+    "text": "We use cookies to see which pages help people, so we can improve LifeKit. Without them we still count visits anonymously, without storing anything on your device.",
+    "accept": "Accept",
+    "decline": "Decline",
+    "more": "Privacy policy",
+    "label": "Cookie choice"
   }
 }

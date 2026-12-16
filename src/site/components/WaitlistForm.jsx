@@ -1,7 +1,7 @@
 import { useId, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { Rich, useCopy, useLang } from '../lib/copy'
-import { EMAIL_RE, postJSON, sourceTag, track } from '../lib/api'
+import { EMAIL_RE, formMeta, postJSON, sourceTag, track } from '../lib/api'
 import { INTERESTS, PLACES } from '../data'
 import { Ic } from './ui'
 
@@ -41,7 +41,7 @@ export default function WaitlistForm({ compact = false }) {
     setErr('')
     try {
       const { source, ref } = sourceTag()
-      const r = await postJSON('/waitlist', { email: v, role: 'customer', lang, source, ref, interests: [...picked] })
+      const r = await postJSON('/waitlist', { email: v, role: 'customer', lang, source, ref, interests: [...picked], ...formMeta() })
       track('waitlist_submitted', { source, compact })
       if (ref) track('referral_signup', { source })
       done1({ email: v, token: r.token, ref_code: r.ref_code })

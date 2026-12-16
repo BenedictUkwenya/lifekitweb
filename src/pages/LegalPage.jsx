@@ -21,7 +21,7 @@ const mail = <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#89273B] under
 
 const PRIVACY = {
   title: 'Privacy Policy',
-  updated: 'November 26, 2026',
+  updated: 'December 16, 2026',
   intro: (
     <>
       This policy explains what information {company} (“LifeKit”, “we”, “us”), collects when you use the
@@ -47,6 +47,7 @@ const PRIVACY = {
       list: [
         'Approximate or precise location, only while you use the app and only if you grant permission. It is used to show nearby places, services and events. You can turn it off at any time in your device settings.',
         'Basic technical data needed to run the Service, such as your device platform (iOS, Android or web), language preference, and server logs (IP address, request time, errors) kept for security and troubleshooting.',
+        'Website analytics: on lifekithub.com we record which pages are visited, which buttons are clicked, the site or campaign link that brought you, and your approximate location (country and city, derived from your IP address), device and browser. We use this to see which pages and campaigns help people and to improve the website. Without your consent this is done without cookies and is not linked across visits. If you accept analytics cookies, we also recognise your browser across visits and may record session replays with form inputs masked. You can change your choice at any time with the “Cookie settings” link in the website footer.',
       ],
     },
     {
@@ -86,6 +87,7 @@ const PRIVACY = {
         'Other users: information you make public (profile, services, posts, reviews) and, for a booking, the details the other party needs to complete it.',
         'Supabase — database, authentication and file storage.',
         'Vercel — hosting of our servers and website.',
+        'PostHog — website analytics (United States).',
         'Stripe — processed card top-ups for the wallet in an earlier version of LifeKit; no new payments are processed.',
         'Google (Gemini API) — processes the text you submit to AI features in order to generate a response.',
         'Resend — delivery of transactional emails.',
