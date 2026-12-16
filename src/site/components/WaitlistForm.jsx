@@ -10,6 +10,11 @@ import { Ic } from './ui'
  * Skip/Finish, then a thank-you with a share link. `compact` (home page) takes
  * the email, then continues on /early-access.
  */
+// This browser's sign-up ({ email, ref_code }), so returning visitors see that they're on the list.
+const SAVED = 'lk_wl'
+const loadSaved = () => { try { const v = JSON.parse(localStorage.getItem(SAVED)); return v?.email ? v : null } catch { return null } }
+const remember = (r) => { try { localStorage.setItem(SAVED, JSON.stringify({ email: r.email, ref_code: r.ref_code })) } catch { /* private mode */ } }
+
 export default function WaitlistForm({ compact = false }) {
   const c = useCopy().forms
   const lang = useLang()
@@ -18,11 +23,14 @@ export default function WaitlistForm({ compact = false }) {
   const id = useId()
   const resume = loc.state?.waitlist
   const pre = new URLSearchParams(loc.search).get('interest')
-  const [stage, setStage] = useState(resume ? 2 : 1)
+  const [saved] = useState(() => (resume ? null : loadSaved()))
+  const [stage, setStage] = useState(resume ? 2 : saved ? 3 : 1)
+  const [back, setBack] = useState(!!saved) // returning: show who signed up and a way out
+  const [already, setAlready] = useState(false)
   const [email, setEmail] = useState('')
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
-  const [reg, setReg] = useState(resume || null)
+  const [reg, setReg] = useState(resume || saved)
   const [picked, setPicked] = useState(() => new Set(INTERESTS.includes(pre) ? [pre] : []))
   const [copied, setCopied] = useState(false)
   const hp = useRef(null)
@@ -42,6 +50,12 @@ export default function WaitlistForm({ compact = false }) {
     try {
       const { source, ref } = sourceTag()
       const r = await postJSON('/waitlist', { email: v, role: 'customer', lang, source, ref, interests: [...picked], ...formMeta() })
+      remember({ email: v, ref_code: r.ref_code })
+      if (r.already) {
+        track('waitlist_already', { compact })
+        setReg({ email: v, ref_code: r.ref_code }); setAlready(true); setBack(true); setStage(3)
+        return
+      }
       track('waitlist_submitted', { source, compact })
       if (ref) track('referral_signup', { source })
       done1({ email: v, token: r.token, ref_code: r.ref_code })
@@ -77,6 +91,11 @@ export default function WaitlistForm({ compact = false }) {
     } catch { /* cancelled */ }
   }
 
+  const notMe = () => {
+    try { localStorage.removeItem(SAVED) } catch { /* ignore */ }
+    setReg(null); setBack(false); setAlready(false); setEmail(''); setStage(1)
+  }
+
   if (stage === 1) return (
     <form className="wl" onSubmit={submit} noValidate>
       <div className="wlrow">
@@ -93,7 +112,7 @@ export default function WaitlistForm({ compact = false }) {
 
   return (
     <div className="wl2">
-      <div className="ok"><Ic n="check_circle" /><div><b>{c.onList}</b>{stage === 2 && <small>{c.onListSub}</small>}</div></div>
+      <div className="ok"><Ic n="check_circle" /><div><b>{already ? c.already : c.onList}</b>{stage === 2 && <small>{c.onListSub}</small>}{stage === 3 && back && <small>{c.joinedAs} <b>{reg?.email}</b></small>}</div></div>
       {stage === 2 ? (
         <form onSubmit={(e) => finish(e)}>
           <div className="qrow"><label htmlFor={`${id}p`}>{c.where}</label>
@@ -120,6 +139,7 @@ export default function WaitlistForm({ compact = false }) {
           <span><Rich s={c.thanks} /></span>
           <span className="wlshare">{c.shareLead}</span>
           <button type="button" className="lnk" onClick={share}><Ic n={copied ? 'check' : 'share'} />{copied ? c.copied : c.invite}</button>
+          {back && <button type="button" className="wlnot" onClick={notMe}>{c.notYou}</button>}
         </div>
       )}
     </div>

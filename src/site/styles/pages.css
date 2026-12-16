@@ -45,6 +45,9 @@ html[data-theme=dark] body.lk-body {
   .lnk:hover { color: var(--brand); }
   main { animation: lk-pagein .5s ease-out both; }
   .wl3 .wlshare { color: var(--mute); }
+  .wl3 .wlnot { flex-basis: 100%; text-align: left; padding: 0; border: 0; background: none; font: inherit; font-size: 13px; color: var(--mute); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .wl3 .wlnot:hover { color: var(--ink); }
+  .wl2 .ok small b { display: inline; font-size: inherit; color: var(--ink); font-weight: 600; word-break: break-all; }
 
   /* ---------- page header ---------- */
   .phead { position: relative; overflow: hidden; padding: clamp(104px, 9.5vw, 138px) max(5vw, 16px) clamp(50px, 6vw, 88px);
