@@ -75,17 +75,17 @@ export const SecHead = ({ title, lead, center = false, children }) => (
   </div>
 )
 
-/** Closing call-to-action band with Gracy. */
-export function CtaBand({ title, lead, children, gracy = 'thumbs' }) {
+/** Closing call-to-action band (Gracy only when `gracy` names a move). */
+export function CtaBand({ title, lead, children, gracy }) {
   return (
     <section className="sec ctab">
-      <div className="wrap final">
+      <div className={gracy ? 'wrap final' : 'wrap final solo'}>
         <div>
           <h2 className="h2 rv"><Rich s={title} /></h2>
           {lead && <p className="lead rv" style={{ margin: '22px 0 26px' }}><Rich s={lead} /></p>}
           <div className="row rv">{children}</div>
         </div>
-        <Stage auto={gracy} />
+        {gracy && <Stage auto={gracy} />}
       </div>
     </section>
   )

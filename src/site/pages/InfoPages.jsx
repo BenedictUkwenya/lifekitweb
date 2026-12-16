@@ -182,7 +182,7 @@ export function GeorgiaPage() {
           </div>
         </div>
       </section>
-      <CtaBand title={c.cityTitle} lead={c.cityLead} gracy="point">
+      <CtaBand title={c.cityTitle} lead={c.cityLead}>
         <Link className="btn main" to="/request?type=city">{c.cityCta}</Link>
         <Link className="btn ghost" to="/early-access">{all.common.earlyAccess}</Link>
       </CtaBand>
@@ -248,7 +248,7 @@ export function FaqPage() {
       <section className="sec tight">
         <div className="wrap narrow"><FaqList items={c.items} /></div>
       </section>
-      <CtaBand title={c.more} lead={c.moreLead} gracy="explain">
+      <CtaBand title={c.more} lead={c.moreLead}>
         <Link className="btn main" to="/contact">{all.common.contactUs}</Link>
         <a className="btn ghost" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
       </CtaBand>

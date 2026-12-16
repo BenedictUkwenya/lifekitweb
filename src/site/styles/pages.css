@@ -129,6 +129,7 @@ html[data-theme=dark] body.lk-body {
   .ctab { background: linear-gradient(180deg, var(--bg), var(--bg2)); }
   .ctab .final .stage { height: min(60svh, 540px); }
   .ctab .final .h2 { font-size: clamp(36px, 5vw, 70px); }
+  .ctab .final.solo { grid-template-columns: minmax(0, 860px); }
 
   /* ---------- category pages ---------- */
   .catart { position: relative; border-radius: 30px; overflow: hidden; aspect-ratio: 5/4; box-shadow: 0 30px 80px rgba(80, 25, 40, .22); isolation: isolate; background: var(--c2, #2a0b16); }

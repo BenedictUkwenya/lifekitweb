@@ -4,7 +4,6 @@ import { Rich, useCopy } from '../lib/copy'
 import { track } from '../lib/api'
 import { getLenis } from '../lib/lenis'
 import { reduce } from '../lib/env'
-import { setTheme, useTheme } from '../lib/theme'
 import { CATS, CONTACT_EMAIL } from '../data'
 import { Logo, Mark } from './Logo'
 import { Ic } from './ui'
@@ -15,7 +14,6 @@ export default function Footer() {
   const all = useCopy()
   const c = all.footer
   const n = all.nav
-  const theme = useTheme()
   const ref = useRef(null)
 
   // The giant wordmark rises in when the footer scrolls into view; the glow follows the pointer.
@@ -75,13 +73,6 @@ export default function Footer() {
             <Link className="logo" to="/" aria-label={n.homeLabel}><Logo /></Link>
             <p>{c.tagline}</p>
             <a className="fmail" href={`mailto:${CONTACT_EMAIL}`}><Ic n="mail" />{CONTACT_EMAIL}</a>
-            <div className="fseg" role="group" aria-label={n.theme}>
-              {['light', 'dark'].map((t) => (
-                <button key={t} type="button" aria-pressed={theme === t} className={theme === t ? 'on' : undefined} onClick={(e) => { if (theme !== t) setTheme(t, e.currentTarget) }}>
-                  <Ic n={t === 'dark' ? 'dark_mode' : 'light_mode'} />{n[t]}
-                </button>
-              ))}
-            </div>
           </div>
           <nav className="fcols" aria-label="Footer">
             {cols.map((links, i) => (

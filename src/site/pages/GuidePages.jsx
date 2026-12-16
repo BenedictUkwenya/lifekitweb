@@ -120,7 +120,7 @@ export function ChecklistPage() {
           <p className="vary"><Ic n="info" />{c.vary}</p>
         </div>
       </section>
-      <CtaBand title={all.home.final.title} lead={all.home.final.lead} gracy="thumbs">
+      <CtaBand title={all.home.final.title} lead={all.home.final.lead}>
         <Link className="btn main" to="/early-access?interest=documentation">{all.common.earlyAccess}</Link>
         <Link className="btn ghost" to="/guides">{all.nav.guides}</Link>
       </CtaBand>

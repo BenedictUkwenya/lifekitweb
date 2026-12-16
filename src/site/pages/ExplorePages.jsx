@@ -156,7 +156,7 @@ export function CategoryPage() {
         </div>
       </section>
 
-      <CtaBand title={k.ctaTitle} lead={fmt(k.ctaLead, { name: t.name })} gracy="point">
+      <CtaBand title={k.ctaTitle} lead={fmt(k.ctaLead, { name: t.name })}>
         <Link className="btn main" to={early}>{cat.community ? k.joinCommunity : all.common.earlyAccess}</Link>
         <Link className="btn ghost" to="/explore">{all.nav.explore}</Link>
       </CtaBand>

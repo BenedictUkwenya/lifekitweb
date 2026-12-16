@@ -4,7 +4,7 @@ import { Page } from '../components/ui'
 import Hero from '../sections/Hero'
 import Services from '../sections/Services'
 import GeorgiaFlight from '../sections/GeorgiaFlight'
-import { FinalSection, HelpersSection, HowSection, MeetGracy, Needs, SwapSection, TrustSection } from '../sections/Sections'
+import { FinalSection, HelpersSection, HowSection, Needs, SwapSection, TrustSection } from '../sections/Sections'
 import { mountTeleport } from '../sections/teleport'
 
 /** Home: the full scroll story. Every section links out to its own page. */
@@ -20,7 +20,6 @@ export default function HomePage() {
       <Services />
       <Needs />
       <HowSection />
-      <MeetGracy />
       <SwapSection />
       <GeorgiaFlight />
       <TrustSection />

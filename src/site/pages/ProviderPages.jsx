@@ -42,7 +42,7 @@ export function ProvidersPage() {
           <FaqList items={[6, 4, 5, 7].map((i) => all.faq.items[i])} />
         </div>
       </section>
-      <CtaBand title={c.ctaTitle} lead={c.ctaLead} gracy="present">
+      <CtaBand title={c.ctaTitle} lead={c.ctaLead}>
         <Link className="btn main" to="/providers/apply" onClick={apply('providers_band')}>{all.common.founding}</Link>
         <Link className="btn ghost" to="/login">{c.loginCta}</Link>
       </CtaBand>

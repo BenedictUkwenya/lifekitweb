@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import { A, reduce } from '../lib/env'
+import { clipSrc, reduce } from '../lib/env'
 import { Rich, useCopy } from '../lib/copy'
 import { scrollToTarget } from '../lib/lenis'
 import { GEO_CLIPS } from '../data'
@@ -62,14 +62,14 @@ export default function GeorgiaFlight({ id = 'georgia' }) {
   return (
     <section id={id} className="geo" ref={ref} data-navdark="">
       <div className="film" role="img" aria-label={c.aria}>
-        {GEO_CLIPS.map((v) => <video key={v} muted playsInline preload="none" poster={`${A}${v}.jpg`} src={`${A}${v}.mp4`} />)}
+        {GEO_CLIPS.map((v) => <video key={v} muted playsInline preload="none" poster={clipSrc(v, 'jpg')} src={clipSrc(v)} />)}
       </div>
       <div className="gveil" />
       <div className="gintro"><h2 className="h2"><Rich s={c.title} /></h2><p className="lead" style={{ marginTop: 16 }}>{c.lead}</p></div>
       {c.stops.map(([ka, name, say]) => (
         <div className="gstop" key={name}>
           <div className="kn">{ka}</div><h3>{name}</h3>
-          <div className="gq"><img src={`${A}gracy-face.webp`} alt="" /><p><b>Gracy</b>{say}</p></div>
+          <p className="gsay">{say}</p>
         </div>
       ))}
       <nav className="grail" aria-label={c.rail}>{c.stops.map(([, name]) => <button type="button" key={name}><i />{name}</button>)}</nav>

@@ -2,7 +2,7 @@ import { Fragment, useMemo, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
-import { A, isSafari, reduce } from '../lib/env'
+import { A, clipSrc, isSafari, reduce } from '../lib/env'
 import { useCopy } from '../lib/copy'
 import { act, setLifted } from '../lib/gracy'
 import { track } from '../lib/api'
@@ -64,7 +64,7 @@ export default function Hero() {
     /* ---- Georgia reel: every clip, about a minute ---- */
     const rv = qa('#reel video'), segB = qa('#segs b')
     let ri = 0, rc = 0, rq = false, rs = false, heroOn = true
-    const rload = (v, i) => { if (v.dataset.i == i) return; v.dataset.i = i; v.poster = `${A}${RL[i].v}.jpg`; v.src = `${A}${RL[i].v}.mp4` }
+    const rload = (v, i) => { if (v.dataset.i == i) return; v.dataset.i = i; v.poster = clipSrc(RL[i].v, 'jpg'); v.src = clipSrc(RL[i].v) }
     const rlabel = (i) => {
       const lt = q('#lt'); lt.style.opacity = 0
       T(() => { q('#lka').textContent = RL[i].ka; q('#len').textContent = copy.current.reel[RL[i].n]; lt.style.opacity = 1 }, 350)

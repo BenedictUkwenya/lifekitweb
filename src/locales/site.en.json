@@ -1,21 +1,21 @@
 {
   "meta": {
-    "/": ["LifeKit — Your life, connected | Services and communities in Georgia", "Find services, meet people, discover opportunities and feel at home in Georgia. LifeKit is launching first in Tbilisi. Join the waitlist for early access."],
-    "/explore": ["Explore LifeKit — Accommodation, documents, interpreters and more in Georgia", "Find help for settling in Georgia: accommodation, documentation, interpreters, transportation, legal assistance and communities. Register your interest before launch."],
-    "/how-it-works": ["How LifeKit works — Discover, connect, get things done", "See how LifeKit helps you find services, people and communities in Georgia, and how providers join, in a few simple steps."],
-    "/gracy": ["Meet Gracy — your guide to LifeKit", "Gracy helps you describe what you need in plain words and points you to relevant services, communities and guides. Now in preview."],
-    "/skill-swap": ["Skill Swap on LifeKit — Share what you know", "Trade skills instead of money: offer something you can teach and ask for something you'd like to learn, safely."],
-    "/georgia": ["LifeKit in Georgia — Launching first in Tbilisi", "LifeKit is launching first in Georgia, starting with Tbilisi. Fly across Georgia and tell us where you'd like LifeKit next."],
-    "/trust": ["Trust & Safety at LifeKit — Verification, reporting and payments", "How LifeKit verifies providers, what each verification status means, how to report a concern and how payments work today."],
-    "/providers": ["Become a Founding Provider — Grow with LifeKit", "Reach people in Georgia looking for what you offer. Founding Providers pay 3% commission for their first 90 days. Register your interest."],
+    "/": ["LifeKit · Local help, people and services in Georgia", "Find trusted local help in Tbilisi: flats, documents, interpreters and more. Join the waitlist for early access."],
+    "/explore": ["Explore LifeKit · Accommodation, documents, interpreters and more", "Help with settling in Georgia: a place to live, paperwork, interpreters, transport, legal help and communities."],
+    "/how-it-works": ["How LifeKit works", "How to find help on LifeKit, how paying works and how providers join."],
+    "/gracy": ["Meet Gracy — your guide to LifeKit", "Gracy is LifeKit's assistant. Tell her what you need and she shows you where to look. In preview."],
+    "/skill-swap": ["Skill Swap on LifeKit — Share what you know", "Teach something you know, learn something you don't. No money involved."],
+    "/georgia": ["LifeKit in Georgia — Launching first in Tbilisi", "LifeKit starts in Tbilisi. Tell us where you'd like it next."],
+    "/trust": ["Trust & Safety at LifeKit · Verification, reports and protected payments", "How we check providers, how to report a problem and how protected payments work."],
+    "/providers": ["Become a Founding Provider · LifeKit", "Get found by people in Tbilisi who need what you offer. 3% commission for your first 90 days."],
     "/providers/apply": ["Register as a Founding Provider · LifeKit", "Tell us about your service. We'll invite you to set up your profile and verify your identity."],
-    "/guides": ["LifeKit Guides — Practical help for settling in Georgia", "Practical guides and checklists for moving to and living in Georgia: accommodation, documents, transport, communities and everyday services."],
-    "/guides/georgia-arrival-checklist": ["Georgia arrival checklist — before arrival, first week, first month · LifeKit", "A practical checklist for moving to Georgia: what to sort out before you arrive, in your first week and in your first month. Tick items off as you go."],
-    "/faq": ["LifeKit FAQ — Questions, answered", "Answers about LifeKit: where it's available, who it's for, how providers are verified, how payments work and how to offer a service."],
-    "/about": ["About LifeKit", "LifeKit connects you with services, people, communities and opportunities that make everyday life easier, starting in Georgia."],
-    "/contact": ["Contact LifeKit", "Send LifeKit a question, report a concern or ask about partnerships."],
-    "/early-access": ["Get early access to LifeKit · Join the waitlist", "Join the LifeKit waitlist and be the first to know when we open in Georgia. It's free."],
-    "/request": ["Request a service or LifeKit in your city · LifeKit", "Tell us which service you need or where you'd like LifeKit next. Requests help us decide which Helpers and cities to bring on first."],
+    "/guides": ["LifeKit Guides — Practical help for settling in Georgia", "Practical guides for moving to and living in Georgia."],
+    "/guides/georgia-arrival-checklist": ["Georgia arrival checklist — before arrival, first week, first month · LifeKit", "What to sort out before you arrive, in your first week and in your first month."],
+    "/faq": ["LifeKit FAQ", "Where LifeKit works, how providers are checked, how payments work and how to offer a service."],
+    "/about": ["About LifeKit", "Why we're building LifeKit, and who's behind it."],
+    "/contact": ["Contact LifeKit", "Questions, problems or partnerships: send us a message."],
+    "/early-access": ["Get early access to LifeKit · Join the waitlist", "Join the LifeKit waitlist and hear first when we open in Tbilisi. It's free."],
+    "/request": ["Request a service or LifeKit in your city · LifeKit", "Tell us what service you need, or where you'd like LifeKit next."],
     "404": ["Page not found · LifeKit", "This page doesn't exist or has moved."]
   },
 
@@ -58,7 +58,7 @@
   "dock": {
     "label": "Early access",
     "kicker": "Launching first in Tbilisi",
-    "title": "Be first to try *LifeKit.*",
+    "title": "Try *LifeKit* first.",
     "pKicker": "3% commission · first 90 days",
     "pTitle": "Offer a service? *Grow with us.*",
     "join": "Join the waitlist",
@@ -67,7 +67,7 @@
     "open": "Open early access"
   },
   "footer": {
-    "tagline": "Your life, connected. Launching first in Georgia.",
+    "tagline": "Local help, people and services. Starting in Tbilisi.",
     "about": "About",
     "contact": "Contact",
     "providers": "For Providers",
@@ -81,12 +81,12 @@
     "cityCta": "Tell us where",
     "emailUs": "Email us",
     "company": "© 2026 LifeKit · Rosclan LLC · Tbilisi, Georgia",
-    "credits": "Aerial footage from Pexels. Photos from Unsplash contributors. App screens are samples.",
+    "credits": "Drone footage from Pexels. Photos from Unsplash. App screens are samples.",
     "kicker": "Launching first in Tbilisi",
-    "ctaTitle": "Your life in Georgia, *connected.*",
-    "ctaLead": "Services, communities and people you can trust, in one app. Be among the first to try it.",
+    "ctaTitle": "Settling in Georgia? *We've got you.*",
+    "ctaLead": "Trusted local help and good people, in one app.",
     "eaTitle": "Get early access",
-    "eaSub": "Join the waitlist in a minute",
+    "eaSub": "Takes a minute",
     "fpTitle": "Become a Founding Provider",
     "fpSub": "3% commission for your first 90 days",
     "cols": ["Explore", "LifeKit", "Company", "For providers"],
@@ -109,35 +109,35 @@
       "launch": "Launching first in Georgia",
       "title": "Your life,",
       "words": ["connected.", "simplified.", "supported.", "enriched."],
-      "lead": "Find services, meet people, discover opportunities and feel at home wherever life takes you.",
+      "lead": "Find a flat, sort your papers, get an interpreter, meet people. Local help in Georgia, in one app.",
       "askIn": "Ask Gracy in",
       "you": "You",
       "scroll": "Scroll",
       "gracyAlt": "Gracy, the LifeKit assistant",
       "chips": ["Accommodation", "Documents", "Interpreters", "Communities"],
       "script": [
-        "Gamarjoba! I'm Gracy, your guide to LifeKit.",
-        "Tell me what you need in plain words. I'll point you to the right services, people and places.",
+        "Gamarjoba! I'm Gracy.",
+        "Tell me what you need and I'll show you where to look.",
         "I'm moving to Georgia. Where do I start?",
-        "Welcome! Most people start here:",
-        "Ask me in ქართული, English or Русский.",
-        "I can also help you find communities, places and people to swap skills with.",
-        "We're launching first in Georgia. Scroll down and I'll show you around."
+        "Most people start here:",
+        "Georgian, English or Russian. Your choice.",
+        "There are groups to join and skills to swap too.",
+        "We start in Tbilisi. Scroll down and have a look."
       ],
       "reel": ["Gergeti Trinity Church, Kazbegi", "Old Tbilisi", "Mount Kazbek", "Batumi", "Tbilisi from above", "Kakheti", "The Caucasus"]
     },
     "services": {
-      "title": "One platform. *More possibilities.*"
+      "title": "Everything for settling in, *in one place.*"
     },
     "needs": {
       "title": "What do you need *today?*",
-      "lead": "Start with the essentials for settling in. Pick a category to begin.",
+      "lead": "Pick a category to start.",
       "whoLabel": "Show what's most relevant to you",
       "who": { "new": "I'm new here", "student": "I'm a student", "local": "I live here", "pro": "I offer services" },
       "whoLead": {
-        "new": "Arrival essentials: a place to live, your documents, someone who speaks your language and a way to get around.",
-        "student": "For students: communities, your documents and a place to live.",
-        "local": "For locals: transport, legal help and communities near you. Everyday help, places and Skill Swap are in the app too."
+        "new": "Most newcomers need a flat, help with documents, an interpreter and a way to get around.",
+        "student": "Student groups, your documents and a place to live.",
+        "local": "Transport, legal help and groups near you."
       },
       "search": "What are you looking for?",
       "city": "City",
@@ -148,26 +148,26 @@
     },
     "how": {
       "title": "How it *works.*",
-      "lead": "Three simple steps, whether you need a service, a community or someone to swap skills with.",
+      "lead": "Same steps whether you need a service, a group or a skill swap.",
       "steps": [
-        ["Discover", "Find services, people and communities relevant to you."],
-        ["Connect", "Reach the right people and providers."],
-        ["Get things done", "Access the help and connections you need."]
+        ["Discover", "Search, or just say what you need."],
+        ["Connect", "Message Helpers and agree the details."],
+        ["Get things done", "Pay safely in the app and get it sorted."]
       ],
       "more": "More about how it works"
     },
     "gracy": {
       "title": "Meet Gracy. *Your guide to LifeKit.*",
-      "lead": "Tell Gracy what you need in plain words, in Georgian, English or Russian. She points you to the right services, communities and guides.",
+      "lead": "Say what you need, in Georgian, English or Russian. Gracy shows you where to look.",
       "more": "More about Gracy"
     },
     "swap": {
       "title": "Skill Swap. *Share what you know.*",
-      "lead": "Trade a skill you have for one you need, like Georgian practice for design help. No money changes hands.",
+      "lead": "Teach something you know, learn something you don't. Georgian practice for design help, say. No money involved.",
       "feats": [
-        ["Offer one, ask for one.", "Gracy finds people whose wants match your offer."],
-        ["Agree the scope.", "Decide what, where and for how long."],
-        ["Swap safely.", "Meet in public and report anything that feels wrong."]
+        ["Offer one, ask for one.", "We show you people who want what you offer."],
+        ["Agree the scope.", "What, where and for how long."],
+        ["Swap safely.", "Meet somewhere public. Report anything off."]
       ],
       "offers": "Offers",
       "wants": "Wants",
@@ -175,47 +175,47 @@
       "a": ["Ana", "Saburtalo", "Georgian practice", "Design help"],
       "b": ["Priya", "Vake", "Design help", "Georgian practice"],
       "people": [["Ana", "Saburtalo"], ["Priya", "Vake"], ["Luka", "Vera"], ["Mariam", "Sololaki"], ["Daniel", "Didube"], ["Nino", "Vake"], ["Sofia", "Mtatsminda"], ["Arjun", "Saburtalo"], ["Elene", "Isani"], ["Tom", "Vera"], ["Giorgi", "Avlabari"], ["Lena", "Vake"]],
-      "matching": "Gracy is matching",
+      "matching": "Finding a match",
       "agreed": "Swap agreed",
       "scope": "1 hour each · in a public place",
       "pick": "Show example",
-      "aria": "Example: two people swap skills. Each one's offer is what the other wants, so Gracy matches them.",
+      "aria": "Example: two people swap skills. Each one wants what the other offers, so they match.",
       "more": "How Skill Swap works"
     },
     "georgia": {
-      "title": "Your journey *starts in Georgia.*",
-      "lead": "We're launching first in Georgia, starting with Tbilisi, with more locations to come. Keep scrolling to fly across the country.",
+      "title": "It starts *in Georgia.*",
+      "lead": "First Tbilisi, then more cities. Keep scrolling.",
       "aria": "Aerial footage of Georgia that moves as you scroll",
       "rail": "Places in Georgia",
       "stops": [
-        ["თბილისი", "Tbilisi", "New in Tbilisi? Ask me where to find a flat, an interpreter or help with your documents."],
-        ["ყაზბეგი", "Kazbegi", "Heading up to Kazbegi? Ask me for a driver, a guide or someone to hike with."],
-        ["ბათუმი", "Batumi", "Moving to Batumi? I'll help you look for a place to live and people who speak your language."],
-        ["კახეთი", "Kakheti", "Visiting Kakheti? Ask me for a driver or a local guide for the day."],
-        ["კავკასია", "More to come", "Wherever life takes you next, LifeKit will grow with you. Want us in your city? Tell us at the bottom of the page."]
+        ["თბილისი", "Tbilisi", "Flats, interpreters, help with documents. Start here."],
+        ["ყაზბეგი", "Kazbegi", "A driver, a guide, someone to hike with."],
+        ["ბათუმი", "Batumi", "A place to live and people who speak your language."],
+        ["კახეთი", "Kakheti", "A driver or a local guide for the day."],
+        ["კავკასია", "More to come", "Want LifeKit in your city? Tell us at the bottom of the page."]
       ],
       "more": "LifeKit in Georgia"
     },
     "trust": {
-      "title": "Built around *trust.*",
+      "title": "Built on *trust.*",
       "items": [
-        ["Identity verification", "Helpers complete identity verification before their listings go live."],
-        ["Relevant credentials", "Some categories need extra checks of qualifications or licences."],
-        ["Community recommendations", "See what people in your communities recommend before you choose."],
-        ["Report concerns", "Report a listing, message or person from the app, and our team will look into it."]
+        ["Checked Helpers", "Every Helper verifies their identity before their listing goes live."],
+        ["Licences checked", "Where a job needs a qualification or licence, we check it."],
+        ["Protected payments", "Pay by card in the app. Your Helper gets paid once the job is done."],
+        ["Report a problem", "Report a listing, message or person from the app. We'll look into it."]
       ],
-      "note": "**Protected payments are planned.** For now, you pay your Helper directly. We'll publish the payment, cancellation and dispute terms before protected payments go live.",
-      "fine": "Verification helps build trust but does not guarantee service quality.",
+      "note": "**Your money is protected.** We hold your payment and release it to your Helper after the job. If something goes wrong, open a dispute in the app and we'll review it.",
+      "fine": "Verification builds trust, but it can't guarantee every job goes perfectly.",
       "more": "Read about Trust & Safety"
     },
     "helpers": {
-      "title": "Have a service to offer? *Grow with LifeKit.*",
-      "lead": "Reach people looking for what you offer, build visibility and become part of the LifeKit ecosystem.",
+      "title": "Offer a service? *Get found.*",
+      "lead": "People in Tbilisi are looking for help every day. Be there when they search.",
       "points": [
-        "Apply in minutes, as an individual or a business",
-        "Verify your identity before your listing goes live",
-        "Set your own hours and prices in GEL",
-        "Founding Providers pay 3% commission for their first 90 days. We'll show you the rate after that before you commit."
+        "Sign up as a person or a business",
+        "Quick identity check before you go live",
+        "Your own hours and prices, in GEL",
+        "3% commission for your first 90 days. We'll tell you the rate after that before it applies."
       ],
       "more": "Learn more",
       "eyebrow": "For Helpers and businesses",
@@ -235,7 +235,7 @@
       "tile": { "day": "Fri", "time": "10:00", "hours": "Your hours", "rateTop": "Commission", "rate": "3%", "rateSub": "first 90 days" },
       "verified": ["Identity verified", "Your listing is live"],
       "cal": ["Your hours", "Tue 10:00–14:00 · Thu all day"],
-      "paid": "Customers pay you directly, in GEL",
+      "paid": "Paid through the app, in GEL",
       "dash": {
         "week": "New requests this week",
         "days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
@@ -246,19 +246,19 @@
       }
     },
     "final": {
-      "title": "A more connected life *awaits.*",
-      "lead": "Join the waitlist and be the first to know when LifeKit opens. We're launching first in Georgia.",
-      "links": "Questions first? Read the [FAQ](/faq) or browse our [guides](/guides)."
+      "title": "Be first *in line.*",
+      "lead": "Join the waitlist. We'll email you when LifeKit opens in Tbilisi.",
+      "links": "Questions? Read the [FAQ](/faq) or the [guides](/guides)."
     }
   },
 
   "features": [
-    { "n": "Service Finder", "sn": "Services", "kl": "services", "tg": "Find the right help.", "d": "Search by what you need and where you are, from accommodation and documents to interpreters and everyday jobs.", "s": ["Accommodation", "Documentation", "Interpreters", "Transportation", "Legal assistance", "Everyday help"], "link": "Browse categories" },
-    { "n": "Communities", "sn": "Communities", "kl": "communities", "tg": "Find your people.", "d": "Join groups of students, newcomers and neighbours who share your language, interests or plans.", "s": ["International students", "Newcomers", "Language exchange", "Sports and outdoors", "Parents", "Food lovers"], "link": "See communities" },
-    { "n": "Places", "sn": "Places", "kl": "places", "tg": "Explore your surroundings.", "d": "Discover cafés, parks, clinics and useful spots near you.", "s": ["Cafés", "Parks", "Clinics", "Pharmacies", "Coworking", "Markets"], "link": "LifeKit in Georgia" },
-    { "n": "Skill Swap", "sn": "Skill Swap", "kl": "skill swap", "tg": "Share what you know.", "d": "Trade skills instead of money: Georgian practice for design help, or guitar lessons for cooking.", "s": ["Language practice", "Design help", "Coding", "Music lessons", "Cooking", "Fitness"], "link": "How Skill Swap works" },
-    { "n": "Helpers", "sn": "Helpers", "kl": "helpers", "tg": "Get support when you need it.", "d": "Local Helpers for cleaning, repairs, tutoring, beauty and more. They verify their identity before their listings go live.", "s": ["Cleaning", "Repairs", "Tutoring", "Beauty", "Babysitting", "Moving help"], "link": "How Helpers are verified" },
-    { "n": "Feeds", "sn": "Feeds", "kl": "feeds", "tg": "Stay connected and informed.", "d": "Follow events, tips and news from your communities and the places you care about.", "s": ["Events", "Meetups", "Local tips", "Community news", "New places", "Opportunities"], "link": "See how it works" }
+    { "n": "Service Finder", "sn": "Services", "kl": "services", "tg": "Find help.", "d": "Flats, documents, interpreters and everyday jobs, near you.", "s": ["Accommodation", "Documentation", "Interpreters", "Transportation", "Legal assistance", "Everyday help"], "link": "Browse categories" },
+    { "n": "Communities", "sn": "Communities", "kl": "communities", "tg": "Find your people.", "d": "Students, newcomers and neighbours who share your language or interests.", "s": ["International students", "Newcomers", "Language exchange", "Sports and outdoors", "Parents", "Food lovers"], "link": "See communities" },
+    { "n": "Places", "sn": "Places", "kl": "places", "tg": "Know your area.", "d": "Cafés, parks, clinics and useful spots nearby.", "s": ["Cafés", "Parks", "Clinics", "Pharmacies", "Coworking", "Markets"], "link": "LifeKit in Georgia" },
+    { "n": "Skill Swap", "sn": "Skill Swap", "kl": "skill swap", "tg": "Swap skills.", "d": "Georgian practice for design help, guitar for cooking. No money involved.", "s": ["Language practice", "Design help", "Coding", "Music lessons", "Cooking", "Fitness"], "link": "How Skill Swap works" },
+    { "n": "Helpers", "sn": "Helpers", "kl": "helpers", "tg": "Get a hand.", "d": "Cleaning, repairs, tutoring, beauty and more, from checked local Helpers.", "s": ["Cleaning", "Repairs", "Tutoring", "Beauty", "Babysitting", "Moving help"], "link": "How Helpers are verified" },
+    { "n": "Feeds", "sn": "Feeds", "kl": "feeds", "tg": "Know what's on.", "d": "Events, tips and news from your groups and neighbourhood.", "s": ["Events", "Meetups", "Local tips", "Community news", "New places", "Opportunities"], "link": "See how it works" }
   ],
 
   "cats": {
@@ -267,21 +267,21 @@
       "card": "Flats, rooms and short stays, plus help with viewings and contracts.",
       "go": "Get early access",
       "title": "Find a place *to live.*",
-      "lead": "Flats, rooms and short stays in Georgia, plus local Helpers who can join viewings, check listings and explain contracts.",
+      "lead": "Flats, rooms and short stays, plus a local who can come to viewings and explain the contract.",
       "find": ["Long-term flats and rooms", "Short stays while you search", "Someone to join your viewings", "Contracts explained and translated", "Help on moving day", "Housing and roommate groups"],
       "tip": "I'm looking for a one-bedroom flat in Vake for six months.",
-      "note": "See a place, or have someone you trust see it, before you pay a deposit. Never send money to hold a listing you haven't checked.",
+      "note": "See the place, or send someone you trust, before you pay a deposit. Never pay to hold a flat you haven't checked.",
       "meta": ["Accommodation in Georgia — flats, rooms and help with viewings · LifeKit", "Find flats, rooms and short stays in Tbilisi and across Georgia, with local help for viewings and contracts. Register your interest on LifeKit."]
     },
     "documentation": {
       "name": "Documentation",
       "card": "Residency paperwork, translations and help with official appointments.",
       "go": "Get early access",
-      "title": "Paperwork, *made clearer.*",
-      "lead": "Get help preparing documents, booking official appointments and understanding the steps for living, studying or working in Georgia.",
+      "title": "Paperwork, *made easier.*",
+      "lead": "Help with residency papers, translations and official appointments.",
       "find": ["Residence permit paperwork", "Document translation", "Notary and apostille steps", "Booking official appointments", "Someone to come with you", "Help with forms and applications"],
       "tip": "What do I need to renew my residence permit?",
-      "note": "Helpers can guide you through the process, but decisions are made by government agencies. Check current requirements with the official source before you apply.",
+      "note": "A Helper can walk you through it, but the government makes the decision. Check the current rules with the official source before you apply.",
       "meta": ["Documentation help in Georgia — residency, translations, appointments · LifeKit", "Get help with residency paperwork, document translations and official appointments in Georgia. Register your interest on LifeKit."]
     },
     "interpreters": {
@@ -289,10 +289,10 @@
       "card": "Georgian, English and Russian speakers for appointments, calls and documents.",
       "go": "Get early access",
       "title": "Someone who *speaks your language.*",
-      "lead": "Find interpreters for appointments, phone calls, viewings and everyday situations, in Georgian, English, Russian and more.",
+      "lead": "For appointments, calls, viewings and everyday things. Georgian, English, Russian and more.",
       "find": ["Bank and office appointments", "Medical visits", "Phone calls", "Flat viewings and contracts", "Written translations", "Language support for the day"],
       "tip": "I need an interpreter for a bank appointment on Friday.",
-      "note": "Some documents need a certified or notarised translation. Ask the organisation that requested the document which kind it accepts.",
+      "note": "Some documents need a certified or notarised translation. Ask whoever requested it which one they accept.",
       "meta": ["Interpreters in Georgia — Georgian, English, Russian and more · LifeKit", "Find interpreters in Tbilisi for appointments, phone calls, viewings and documents. Register your interest on LifeKit."]
     },
     "transportation": {
@@ -300,10 +300,10 @@
       "card": "Airport pickups, drivers and help moving your things across town.",
       "go": "Register interest",
       "title": "Getting around, *sorted.*",
-      "lead": "Airport pickups, drivers for the day and help moving your things across town or across Georgia.",
+      "lead": "Airport pickups, a driver for the day, or help moving your things.",
       "find": ["Airport pickups", "Drivers for the day", "Moving help and vans", "Trips outside the city", "Help with a big shop", "Regular rides"],
       "tip": "I land in Tbilisi at 3 am with two suitcases.",
-      "note": "Transportation is coming soon. Register your interest and we'll let you know when drivers can take requests.",
+      "note": "Coming soon. Register your interest and we'll tell you when drivers are on.",
       "meta": ["Transportation in Georgia — airport pickups, drivers, moving help · LifeKit", "Airport pickups, drivers and moving help in Tbilisi and across Georgia are coming soon to LifeKit. Register your interest."]
     },
     "legal": {
@@ -311,23 +311,23 @@
       "card": "Lawyers for contracts, company registration and residency cases.",
       "go": "Register interest",
       "title": "Legal help, *in plain words.*",
-      "lead": "Lawyers who can help with rental and work contracts, company registration, residency cases and other everyday legal questions.",
+      "lead": "Lawyers for rental and work contracts, company registration and residency cases.",
       "find": ["Rental and work contracts", "Company registration", "Residency cases", "Consultations", "Document review", "Representation"],
       "tip": "Can someone check my rental contract before I sign?",
-      "note": "LifeKit doesn't give legal advice. Lawyers who offer services on LifeKit are independent professionals. Legal assistance is coming soon.",
+      "note": "LifeKit doesn't give legal advice. Lawyers on LifeKit are independent. Coming soon.",
       "meta": ["Legal assistance in Georgia — contracts, company registration, residency · LifeKit", "Lawyers for contracts, company registration and residency cases in Georgia are coming soon to LifeKit. Register your interest."]
     },
     "communities": {
       "name": "Communities",
-      "card": "Not a paid service: find student groups, newcomer meetups and language exchanges.",
+      "card": "Free to join: student groups, newcomer meetups and language exchange.",
       "go": "Find your people",
       "tag": "Community · free to join",
       "tagShort": "Free to join",
       "title": "Find *your people.*",
-      "lead": "Join groups of students, newcomers and locals who share your language, interests or plans. Communities are free to join.",
+      "lead": "Groups of students, newcomers and locals who share your language or interests. Free to join.",
       "find": ["International students", "Newcomers in Tbilisi", "Language exchange", "Hiking and the outdoors", "Parents", "Food lovers"],
       "tip": "Help me find a community.",
-      "note": "Communities aren't a paid service. Joining or posting needs a LifeKit account, and private posts stay visible to members only.",
+      "note": "Communities are free. You need a LifeKit account to join or post, and private posts are for members only.",
       "meta": ["Communities in Georgia — students, newcomers, language exchange · LifeKit", "Find student groups, newcomer meetups and language exchanges in Tbilisi. Communities on LifeKit are free to join."]
     }
   },
@@ -337,17 +337,17 @@
     "find": "What you can *find.*",
     "howTitle": "How it *works.*",
     "steps": [
-      ["Tell us what you need", "Search by what you need and your city, or ask Gracy in plain words."],
-      ["Choose a Helper", "Compare Helpers, the languages they speak and their prices in GEL."],
-      ["Agree and get it done", "Send a request, agree the details and get it sorted."]
+      ["Tell us what you need", "Search by service and city, or just ask."],
+      ["Choose a Helper", "Compare Helpers, their languages and prices in GEL."],
+      ["Agree and get it done", "Send a request, agree the details, pay safely in the app."]
     ],
     "commSteps": [
       ["Find a group", "Search by language, interest or neighbourhood."],
       ["Join in", "Ask to join and say hello."],
-      ["Meet up", "Join events and conversations with people like you."]
+      ["Meet up", "Go to events and chat with people like you."]
     ],
     "askTitle": "Ask *Gracy.*",
-    "askLead": "Describe what you need in plain words and Gracy points you to the right place.",
+    "askLead": "Say what you need and Gracy shows you where to look.",
     "tryGracy": "Try the Gracy demo",
     "goodToKnow": "Good to know",
     "ctaTitle": "Be first when *it opens.*",
@@ -373,11 +373,11 @@
       ["Newcomers in Tbilisi", "Meetups · English / Русский"],
       ["Weekend hikes", "Group · English / ქართული"]
     ],
-    "note": "Gracy is in preview. She points you to services, people and guides.",
+    "note": "Gracy is in preview.",
     "today": "Today 9:41",
-    "m1": "Gamarjoba! I'm Gracy. What do you need help with today?",
+    "m1": "Gamarjoba! What do you need?",
     "m2": "I need an interpreter for a bank appointment on Friday.",
-    "m3": "Here are interpreters in Tbilisi who speak English and Georgian. Send a request to agree the time and price in GEL.",
+    "m3": "These interpreters in Tbilisi speak English and Georgian. Send one a request to agree the time and price.",
     "card": ["Interpreters · Tbilisi", "English · ქართული · Friday"],
     "qr": ["Send a request", "See all"],
     "input": "Message Gracy…",
@@ -386,11 +386,11 @@
     "ok": ["Confirmed", "Your Helper accepted your request."],
     "place": "Vake, Tbilisi",
     "park": "VAKE PARK",
-    "grp": [["Service", "Interpreter · bank"], ["When", "Fri, 10:00"], ["Payment", "To your Helper"]],
+    "grp": [["Service", "Interpreter · bank"], ["When", "Fri, 10:00"], ["Payment", "Paid in the app"]],
     "helper": "Your Helper",
     "hmsg": "See you on Friday at 10, by the bank entrance.",
     "btns": ["Message", "Directions"],
-    "toast": "Sorted. It's saved in your plans.",
+    "toast": "Done. It's in your plans.",
     "tabs": ["Explore", "Plans", "Gracy", "Messages", "Profile"]
   },
 
@@ -398,11 +398,11 @@
     "head": "Try a question",
     "pv": "Preview · scripted demo",
     "items": [
-      { "q": "I just moved to Georgia", "a": "Welcome to Georgia! Most people start with a place to live, their documents and a local SIM. Here's where to begin:", "l": ["Accommodation", "Documentation", "Arrival checklist"] },
-      { "q": "I need an interpreter", "a": "I can show you interpreters in your city. Is it for an appointment, a phone call or a document?", "l": ["Interpreters", "Document translation"] },
-      { "q": "Help me find a community", "a": "Here are groups you might like: international students, newcomers in Tbilisi and language exchange meetups.", "l": ["Communities", "Newcomer meetups"] }
+      { "q": "I just moved to Georgia", "a": "Welcome! Most people start with a place to live, their documents and a local SIM:", "l": ["Accommodation", "Documentation", "Arrival checklist"] },
+      { "q": "I need an interpreter", "a": "Sure. Is it for an appointment, a phone call or a document?", "l": ["Interpreters", "Document translation"] },
+      { "q": "Help me find a community", "a": "You might like these: international students, newcomers in Tbilisi and language exchange.", "l": ["Communities", "Newcomer meetups"] }
     ],
-    "disclaimer": "Gracy points you to services, people and guides. She doesn't give legal, immigration or medical advice."
+    "disclaimer": "Gracy shows you where to look. She doesn't give legal, immigration or medical advice."
   },
 
   "forms": {
@@ -419,7 +419,7 @@
     "already": "You're already on the list.",
     "joinedAs": "Signed up with",
     "notYou": "Not you? Use another email",
-    "onListSub": "Help us shape LifeKit with a few optional questions.",
+    "onListSub": "Got a minute? A few optional questions help us build the right thing.",
     "where": "Where are you based?",
     "places": ["Georgia · Tbilisi", "Georgia · Batumi", "Georgia · Kutaisi", "Georgia · another city", "Outside Georgia"],
     "iam": "I am",
@@ -431,8 +431,8 @@
     "optional": "Optional",
     "skip": "Skip",
     "finish": "Finish",
-    "thanks": "**Thank you!** We'll be in touch before launch.",
-    "shareLead": "Know someone who'd use LifeKit? Share your link.",
+    "thanks": "**Thanks!** We'll be in touch before launch.",
+    "shareLead": "Know someone who'd use LifeKit? Send them your link.",
     "invite": "Invite a friend",
     "copy": "Copy link",
     "copied": "Link copied",
@@ -441,21 +441,21 @@
 
   "early": {
     "title": "Get early *access.*",
-    "lead": "Join the waitlist and be the first to know when LifeKit opens in Georgia. It's free, and the questions afterwards are optional.",
+    "lead": "We'll email you when LifeKit opens in Tbilisi. It's free.",
     "perks": [
-      ["One email when we open", "Plus the occasional update before launch. No spam."],
-      ["Shape what we build", "Tell us what you need and we'll prioritise it."],
-      ["Bring your people", "Share your link with friends who could use LifeKit."]
+      ["One email when we open", "And the odd update before launch. No spam."],
+      ["Shape what we build", "Tell us what you need and we'll build that first."],
+      ["Bring your people", "Share your link with friends who need it too."]
     ],
     "provider": "Offer a service instead? [Become a Founding Provider](/providers)"
   },
 
   "explore": {
     "title": "What do you need *today?*",
-    "lead": "Start with the essentials for settling in. Pick a category, or search for anything.",
+    "lead": "Pick a category, or search for anything.",
     "resultsFor": "You searched for “{{q}}” in {{city}}",
-    "match": "That sounds like **{{cat}}**. Listings open at launch, so here's where to start and how to be first in line.",
-    "nomatch": "We don't have a category for that yet. Request it and we'll use it to decide which Helpers to bring on first.",
+    "match": "That sounds like **{{cat}}**. Listings open at launch. Here's where to start.",
+    "nomatch": "We don't have that yet. Request it and we'll look for Helpers.",
     "open": "Open {{cat}}",
     "getAccess": "Get early access",
     "requestIt": "Request this service",
@@ -463,51 +463,51 @@
     "also": "Also on *LifeKit.*",
     "alsoItems": [
       ["Skill Swap", "Trade skills instead of money."],
-      ["Gracy", "Describe what you need in plain words."],
+      ["Gracy", "Say what you need, get pointed the right way."],
       ["Guides", "Practical help for settling in Georgia."]
     ]
   },
 
   "howPage": {
     "title": "How LifeKit *works.*",
-    "lead": "Discover, connect and get things done. Here's what that looks like, whether you're looking for help or offering it.",
+    "lead": "Whether you need help or offer it, here's how it goes.",
     "forYou": "When you need *something.*",
     "you": [
-      ["Search or ask", "Search by what you need and your city, or describe it to Gracy in plain words."],
-      ["Compare", "See Helpers, the languages they speak, what they offer and their prices in GEL."],
-      ["Send a request", "Agree the time, place and price with your Helper in the app."],
-      ["Get it done", "Meet, get it sorted, and leave a review afterwards."]
+      ["Search or ask", "Search by service and city, or ask Gracy."],
+      ["Compare", "See Helpers, their languages, what they offer and their prices in GEL."],
+      ["Send a request", "Agree the time, place and price in the app."],
+      ["Get it done", "Pay in the app, get it done, leave a review."]
     ],
     "forPros": "When you *offer something.*",
     "pros": [
-      ["Register", "Tell us what you offer, as an individual or a business."],
-      ["Verify", "Complete identity verification before your listing goes live."],
-      ["List", "Set your services, hours and prices in GEL."],
-      ["Get requests", "Accept the requests that suit you."]
+      ["Register", "Tell us what you offer, as a person or a business."],
+      ["Verify", "A quick identity check before your listing goes live."],
+      ["List", "Add your services, hours and prices in GEL."],
+      ["Get requests", "Take the requests that suit you."]
     ],
     "prosCta": "For Providers",
     "payTitle": "How payments *work.*",
-    "pay": "For now, you pay your Helper directly, in the way you agree together. Protected payments are planned: we'll publish the payment, cancellation and dispute terms before they go live.",
+    "pay": "You pay by card in the app. We hold the money until the job is done, then pass it to your Helper. If something goes wrong, you can open a dispute and we'll review it. You see the full price, fees included, before you pay.",
     "payMore": "Trust & Safety",
     "faqTitle": "Common *questions.*"
   },
 
   "gracyPage": {
     "title": "Meet Gracy. *Your guide to LifeKit.*",
-    "lead": "Need help finding something? Describe what you need in plain words and Gracy points you to the right services, communities and guides.",
+    "lead": "Not sure where to start? Tell Gracy what you need and she'll show you where to look.",
     "badge": "Gracy is in preview",
     "canTitle": "What Gracy *can do.*",
     "can": [
-      ["Find the right service", "Tell her what you need and where."],
-      ["Find your people", "Communities that match your language and interests."],
+      ["Find the right service", "Say what you need and where."],
+      ["Find your people", "Groups that fit your language and interests."],
       ["Point you to guides", "Practical guides for settling in."],
       ["Speak your language", "Georgian, English or Russian."]
     ],
     "cantTitle": "What Gracy *doesn't do.*",
     "cant": [
       "No legal, immigration or medical advice.",
-      "She can make mistakes, so double-check important details.",
-      "She's in preview, so this demo uses scripted answers."
+      "She can get things wrong. Double-check anything important.",
+      "This demo uses scripted answers."
     ],
     "human": "Need a person? [Contact our team](/contact).",
     "tryTitle": "Try *Gracy.*",
@@ -516,13 +516,13 @@
 
   "swapPage": {
     "title": "Skill Swap. *Share what you know.*",
-    "lead": "Offer a skill you have and ask for one you need. No money changes hands, just knowledge between people.",
+    "lead": "Teach something you know, learn something you don't. No money involved.",
     "howTitle": "How a swap *works.*",
     "steps": [
-      ["List your skill", "Add a skill you can offer. You need one listed before you can ask for a swap."],
-      ["Find a match", "Browse swaps, or let Gracy spot people whose wants match your offer."],
-      ["Agree the scope", "Decide what each session covers, where and for how long. Counter until it's fair to you both."],
-      ["Swap", "Meet up, share what you know and learn something new."]
+      ["List your skill", "Add something you can teach. You need one before you can ask for a swap."],
+      ["Find a match", "Browse swaps, or let us suggest people who want what you offer."],
+      ["Agree the scope", "Agree what each session covers, where and for how long."],
+      ["Swap", "Meet up and learn something new."]
     ],
     "ideasTitle": "Swap *ideas.*",
     "ideas": [
@@ -540,96 +540,96 @@
       "Follow the community rules and be respectful.",
       "Report anything that doesn't feel right, from the app."
     ],
-    "noPay": "No money changes hands in a swap, so payment protection doesn't apply to swaps."
+    "noPay": "Swaps don't involve money, so payment protection doesn't cover them."
   },
 
   "georgiaPage": {
     "title": "LifeKit *in Georgia.*",
-    "lead": "We're launching first in Georgia, starting with Tbilisi. Fly across the country below, then tell us where you'd like LifeKit next.",
+    "lead": "We start in Tbilisi. Fly across the country below, then tell us where you'd like LifeKit next.",
     "start": "Start the flight",
     "citiesTitle": "Where we're *starting.*",
     "cities": [
-      ["Tbilisi", "Our first city: services, communities and guides for newcomers, students and locals.", "Launching first"],
-      ["Batumi", "Live in Batumi? Tell us what you need so we know where to grow next.", "Register interest"],
-      ["Kutaisi", "Live in Kutaisi? Tell us what you need so we know where to grow next.", "Register interest"]
+      ["Tbilisi", "Our first city. Services, groups and guides for newcomers, students and locals.", "Launching first"],
+      ["Batumi", "Live in Batumi? Tell us what you need.", "Register interest"],
+      ["Kutaisi", "Live in Kutaisi? Tell us what you need.", "Register interest"]
     ],
     "cityTitle": "Want LifeKit *in your city?*",
-    "cityLead": "Tell us where you are and what you need. We group requests by city to decide where to grow next. A request doesn't mean a launch is confirmed.",
+    "cityLead": "Tell us where you are and what you need. The cities with the most requests get LifeKit next. No promises on dates yet.",
     "cityCta": "Request LifeKit in your city"
   },
 
   "trustPage": {
     "title": "Trust *& Safety.*",
-    "lead": "How we verify providers, what each status means, how to report a concern and how payments work today.",
-    "badgesTitle": "What each status *means.*",
-    "badgesLead": "These are separate statuses. A profile only shows the checks that have actually been completed.",
+    "lead": "How we check providers, what each badge means, how to report a problem and how your payment is protected.",
+    "badgesTitle": "What each badge *means.*",
+    "badgesLead": "Each badge is a separate check. A profile only shows the checks that are actually done.",
     "badges": [
-      ["Identity verified", "The provider's identity document has been checked and matched to them."],
-      ["Business verified", "The business behind the listing, and the person representing it, have been checked."],
-      ["Credentials verified", "Qualifications or licences needed for the category have been checked."]
+      ["Identity verified", "We've checked their ID and that it belongs to them."],
+      ["Business verified", "We've checked the business and the person who represents it."],
+      ["Credentials verified", "We've checked the qualifications or licences the job needs."]
     ],
     "meansTitle": "What verification *means.*",
     "means": [
-      "Providers complete identity verification before approved listings go live.",
+      "Every provider verifies their identity before their listing goes live.",
       "Some categories need extra checks of qualifications or licences.",
-      "Verification helps build trust but does not guarantee service quality."
+      "Verification builds trust, but it can't guarantee every job goes perfectly."
     ],
     "commTitle": "Recommendations *you can trust.*",
-    "comm": "See what people in your communities recommend. Paid promotion is always labelled, and you can report a recommendation that seems misleading. Reviews can only be left after a service has actually happened.",
+    "comm": "See what people in your groups recommend. Paid promotion is always labelled. Reviews can only be left after a job actually happened.",
     "reportTitle": "Report *a concern.*",
-    "report": "You can report a listing, message or person from the app, and our team will look into it. If someone is in immediate danger, call 112.",
+    "report": "Report a listing, message or person from the app and we'll look into it. If someone is in danger right now, call 112.",
     "reportCta": "Contact us",
-    "payTitle": "Payments, *today and next.*",
+    "payTitle": "Protected *payments.*",
     "pay": [
-      "For now, you pay your Helper directly, as you agree together.",
-      "Agree the price before the service starts, and keep your conversation in the app.",
-      "Protected payments are planned. Before they go live we'll publish the payment, cancellation and dispute terms."
+      "You pay by card in the app, and see the full price, fees included, before you pay.",
+      "We hold the money until the job is done, then release it to your Helper.",
+      "Something went wrong? Open a dispute in the app and our team will review it."
     ],
     "dataTitle": "Your *data.*",
-    "data": "We never ask for passports or ID documents through public forms. Identity verification happens later, in a secure step in the app. Read our [Privacy Policy](/privacy).",
-    "swap": "Skill swaps don't involve money, so payment protection doesn't apply to them. [How to swap safely](/skill-swap)."
+    "data": "We never ask for your passport or ID through forms on this website. Identity checks happen in a secure step in the app. Read our [Privacy Policy](/privacy).",
+    "swap": "Swaps don't involve money, so payment protection doesn't cover them. [How to swap safely](/skill-swap)."
   },
 
   "providersPage": {
-    "title": "Have a service to offer? *Grow with LifeKit.*",
-    "lead": "Reach people looking for what you offer, build visibility and become part of the LifeKit ecosystem.",
+    "title": "Offer a service? *Get found.*",
+    "lead": "People in Tbilisi are looking for help every day. Be there when they search.",
     "login": "Already registered? [Log in](/login)",
     "loginCta": "Log in",
     "whyTitle": "Why join *now.*",
     "why": [
-      ["Be there from day one", "Founding Providers are listed from launch, when newcomers start searching."],
-      ["3% for your first 90 days", "Founding Providers pay 3% commission for their first 90 days. We'll show you the rate after that before you commit."],
-      ["Your prices, in GEL", "Set your own services, hours and prices."],
-      ["Requests in one place", "Chat, agree the details and keep track of requests in the app."]
+      ["Be there from day one", "Founding Providers are listed from launch, when people start searching."],
+      ["3% for your first 90 days", "3% commission for your first 90 days. We'll tell you the rate after that before it applies."],
+      ["Your prices, in GEL", "You set your services, hours and prices."],
+      ["Requests in one place", "Chat, agree details and get paid through the app."]
     ],
     "stepsTitle": "How onboarding *works.*",
     "steps": [
-      ["Register your interest", "Tell us who you are and what you offer. It takes two minutes."],
-      ["Set up your profile", "We'll invite you to create your provider account and add your services and prices."],
-      ["Verify your identity", "Complete identity verification in the app before your listing goes live."],
-      ["Get approved and get requests", "Once your listing is approved, people can find you and send requests."]
+      ["Register your interest", "Tell us who you are and what you offer. Two minutes."],
+      ["Set up your profile", "We'll invite you to create your account and add your services and prices."],
+      ["Verify your identity", "A quick identity check in the app before you go live."],
+      ["Get approved and get requests", "Once approved, people can find you and send requests."]
     ],
     "whoTitle": "Who can *join.*",
     "who": [
-      "Individuals and registered businesses offering services in Georgia.",
-      "Helpers in accommodation, documentation, interpreting, transportation, legal assistance, home help, beauty, tutoring and more.",
-      "Anyone who can verify their identity. Some categories need extra checks of qualifications or licences."
+      "People and registered businesses offering services in Georgia.",
+      "Accommodation, documents, interpreting, transport, legal help, home help, beauty, tutoring and more.",
+      "You need to verify your identity. Some jobs also need a qualification or licence check."
     ],
     "feesTitle": "Fees, *upfront.*",
     "fees": [
-      "Registering your interest and creating a profile are free.",
+      "Signing up and creating a profile are free.",
       "Founding Providers pay 3% commission for their first 90 days from approval.",
-      "We'll show you the rate after that before you commit to anything.",
+      "We'll tell you the rate after that before it applies.",
       "Optional Helper plans will add extra tools. [See plans](/plans)."
     ],
     "faqTitle": "Provider *questions.*",
     "ctaTitle": "Ready to *join?*",
-    "ctaLead": "Register your interest in two minutes. We'll guide you through the rest."
+    "ctaLead": "It takes two minutes. We'll help with the rest."
   },
 
   "apply": {
     "title": "Become a *Founding Provider.*",
-    "lead": "Tell us about your service. After you register we'll invite you to complete your profile and identity verification.",
+    "lead": "Tell us about your service. We'll then invite you to finish your profile and verify your identity.",
     "name": "Name",
     "email": "Email",
     "type": "I'm registering as",
@@ -640,41 +640,41 @@
     "cities": { "tbilisi": "Tbilisi", "batumi": "Batumi", "kutaisi": "Kutaisi", "other": "Another city" },
     "website": "Website",
     "optional": "(optional)",
-    "idNote": "Please don't send passports or ID documents here. Identity verification happens later, in a secure step.",
+    "idNote": "Please don't send your passport or ID here. Identity checks happen later, in the app.",
     "consent": "LifeKit may email me about becoming a provider. [Privacy Policy](/privacy)",
     "submit": "Register interest",
     "doneTitle": "Thanks, you're registered.",
-    "done": "We'll email you the next steps: your profile, identity verification and listing approval.",
-    "doneNow": "Want to start now? Create your provider account and set up your profile.",
+    "done": "We'll email you the next steps.",
+    "doneNow": "Want to start now? Create your provider account.",
     "create": "Create provider account",
     "side": [
-      ["Free to register", "No fees to register or set up your profile."],
+      ["Free to register", "Signing up and setting up your profile are free."],
       ["3% for 90 days", "Founding Provider commission for your first 90 days."],
-      ["Verified later", "Identity checks happen in the app, not in this form."]
+      ["Verified later", "ID checks happen in the app, not in this form."]
     ]
   },
 
   "guides": {
     "title": "LifeKit *Guides.*",
-    "lead": "Practical, reviewed guides for settling in Georgia. The first ones are on the way.",
+    "lead": "Practical guides for settling in Georgia. More are on the way.",
     "search": "Search guides",
     "all": "All",
     "topics": { "moving": "Moving & settling in", "accommodation": "Accommodation", "documents": "Documents & residency", "transport": "Transport", "community": "Community & student life", "everyday": "Everyday services" },
     "featured": "Start here",
-    "checklist": ["Georgia arrival checklist", "What to sort out before you arrive, in your first week and in your first month. Tick items off as you go."],
+    "checklist": ["Georgia arrival checklist", "Before you arrive, your first week and your first month."],
     "open": "Open the checklist",
     "list": ["Finding accommodation in Tbilisi", "How to find an interpreter", "Getting around Tbilisi", "Where to find documentation help", "Connecting with student communities", "Avoiding common rental scams"],
     "none": "No guides match “{{q}}” yet.",
     "suggest": "Is there a guide you'd like us to write? [Tell us](/contact?topic=guide).",
-    "review": "Every guide is written for people settling in Georgia, checked against official sources and dated, so you know how current it is."
+    "review": "Each guide is checked against official sources and dated, so you know how current it is."
   },
 
   "checklist": {
     "title": "Georgia *arrival checklist.*",
-    "lead": "What to sort out before you arrive, in your first week and in your first month. Tick items off as you go. Your progress is saved on this device.",
+    "lead": "Before you arrive, your first week and your first month. Your ticks are saved on this device.",
     "by": "Written by the LifeKit team",
     "updated": "Last updated 16 December 2026",
-    "vary": "Requirements depend on your nationality and circumstances, and they change. Always check the official source before you travel or apply.",
+    "vary": "Rules depend on your nationality and change over time. Check the official source before you travel or apply.",
     "progress": "{{done}} of {{total}} done",
     "reset": "Start again",
     "sections": [
@@ -714,17 +714,17 @@
 
   "faq": {
     "title": "Questions, *answered.*",
-    "lead": "Can't find your answer? Use the [Contact page](/contact) and we'll get back to you.",
+    "lead": "Didn't find your answer? [Contact us](/contact).",
     "items": [
-      ["What is LifeKit?", "LifeKit is a platform designed to connect you with services, communities, people and opportunities that make everyday life easier."],
-      ["Where is LifeKit available?", "We are starting in Georgia. Service availability will depend on your location and the providers available there. You can register your interest in other cities."],
-      ["Who can use LifeKit?", "LifeKit is designed for newcomers, international students, local residents and people who want to discover or offer services."],
-      ["How do I find a service?", "Explore service categories or search by what you need and your location. If a service is not yet available, you can register your interest."],
-      ["How are providers verified?", "Providers must complete identity verification before approved listings go live. Some service categories require additional credential checks. Verification helps build trust but does not guarantee service quality."],
-      ["How do payments work?", "Payment protection is planned for eligible bookings. We will publish the applicable payment, cancellation and dispute terms before protected payments become available."],
-      ["Can I offer a service?", "Yes. Register through our provider early-access page. We will guide you through profile setup, verification and listing approval."],
-      ["Is LifeKit free?", "Joining the early-access list is free. Any applicable service charges or platform fees will be disclosed before you commit to a paid transaction."],
-      ["How can I contact LifeKit?", "Use the Contact or Support page to send us a question or report a concern. Do not send identity documents through the general contact form."]
+      ["What is LifeKit?", "An app for finding local help, services and people in Georgia. Need a flat, an interpreter or help with documents? LifeKit is where you look."],
+      ["Where is LifeKit available?", "We start in Tbilisi. If you're somewhere else, you can ask for LifeKit in your city."],
+      ["Who can use LifeKit?", "Newcomers, international students and locals. Anyone who needs a hand, or offers one."],
+      ["How do I find a service?", "Browse the categories or search by what you need and where. If it isn't there yet, request it."],
+      ["How are providers verified?", "Every provider verifies their identity before their listing goes live. Some jobs need extra checks of qualifications or licences. Verification builds trust, but it can't guarantee every job goes perfectly."],
+      ["How do payments work?", "You pay by card in the app. We hold the money until the job is done, then pass it to the provider. If something goes wrong, you can open a dispute and we'll review it."],
+      ["Can I offer a service?", "Yes. Sign up on the provider page and we'll guide you through your profile, the identity check and approval."],
+      ["Is LifeKit free?", "Joining the waitlist is free. When you book, you see the full price, including any fees, before you pay."],
+      ["How can I contact LifeKit?", "Use the [Contact page](/contact). Please don't send ID documents through it."]
     ],
     "more": "Still have a *question?*",
     "moreLead": "Send us a message and we'll get back to you by email."
@@ -732,30 +732,30 @@
 
   "about": {
     "title": "About *LifeKit.*",
-    "lead": "LifeKit connects you with services, people, communities and opportunities that make everyday life easier, wherever life takes you.",
+    "lead": "Local help, people and services for everyday life. Starting in Georgia.",
     "storyTitle": "Why we're *building it.*",
     "story": [
-      "Moving somewhere new means a hundred small questions: where to live, who can help with the paperwork, who speaks your language, where to find your people. The answers are usually scattered across chats, groups and word of mouth.",
-      "LifeKit brings them together. Find trusted local help, join communities, discover places and swap skills, with Gracy to point you in the right direction.",
-      "We're starting in Georgia, with newcomers, international students and locals in Tbilisi, and we'll grow from there."
+      "Moving somewhere new comes with a hundred small questions. Where do I live? Who helps with the paperwork? Who speaks my language? The answers are usually scattered across group chats and word of mouth.",
+      "LifeKit puts them in one place: checked local help, groups to join, places to know and skills to swap.",
+      "We're starting in Tbilisi, with newcomers, students and locals, and we'll grow from there."
     ],
     "valuesTitle": "What we *care about.*",
     "values": [
-      ["Trust first", "Clear verification, honest labels and no invented reviews."],
-      ["Everyone belongs", "Built for newcomers and locals alike, in their own languages."],
-      ["Practical help", "Real services and real people, not endless lists."],
-      ["Local roots", "We start in Georgia and grow with the communities we serve."]
+      ["Trust first", "Real checks, honest labels and no fake reviews."],
+      ["Everyone belongs", "For newcomers and locals alike, in their own language."],
+      ["Practical help", "Real people who can actually help."],
+      ["Local roots", "We start in Georgia and grow with the people we serve."]
     ],
     "companyTitle": "The *company.*",
     "company": "LifeKit is built by Rosclan LLC in Tbilisi, Georgia.",
     "partnerTitle": "Partner *with us.*",
-    "partner": "Universities, student unions, community groups and organisations that support newcomers: let's work together.",
+    "partner": "Universities, student unions and groups that help newcomers: let's talk.",
     "partnerCta": "Get in touch"
   },
 
   "contact": {
     "title": "Contact *us.*",
-    "lead": "Send us a question, report a concern or ask about partnerships. We read every message.",
+    "lead": "Questions, problems or partnerships. We read every message.",
     "name": "Name",
     "email": "Email",
     "topic": "Topic",
@@ -766,17 +766,17 @@
     "doneTitle": "Thanks, your message is on its way.",
     "done": "We'll reply by email.",
     "emailUs": "Prefer email?",
-    "app": "Already using the app? You can also contact support from your profile in the app.",
-    "urgent": "If someone is in immediate danger, call 112."
+    "app": "Already using the app? You can contact support from your profile.",
+    "urgent": "If someone is in danger right now, call 112."
   },
 
   "request": {
     "serviceTab": "Request a service",
     "cityTab": "LifeKit in your city",
     "serviceTitle": "Request *a service.*",
-    "serviceLead": "Can't find what you need? Tell us. Requests help us decide which Helpers to bring on first. We can't promise every request will be met.",
+    "serviceLead": "Can't find what you need? Tell us and we'll look for Helpers. We can't promise every request.",
     "cityTitle": "Want LifeKit *in your city?*",
-    "cityLead": "Tell us where you are and what you'd use LifeKit for. We group requests by city to decide where to grow next. A request doesn't mean a launch is confirmed.",
+    "cityLead": "Tell us where you are and what you'd use LifeKit for. The cities with the most requests get LifeKit next. No promises on dates yet.",
     "category": "Category",
     "other": "Something else",
     "city": "City",
@@ -787,7 +787,7 @@
     "email": "Email",
     "consent": "LifeKit may email me about this request. [Privacy Policy](/privacy)",
     "submit": "Send request",
-    "done": "Thanks, we've got your request. We'll let you know if a matching service becomes available.",
+    "done": "Got it, thanks. We'll let you know if we find a match.",
     "doneCity": "Thanks! We've noted your city. We'll let you know if LifeKit comes your way."
   },
 
@@ -798,7 +798,7 @@
     "explore": "Explore LifeKit"
   },
   "consent": {
-    "text": "We use cookies to see which pages help people, so we can improve LifeKit. Without them we still count visits anonymously, without storing anything on your device.",
+    "text": "We use cookies to see which pages are useful. If you say no, we still count visits, without storing anything on your device.",
     "accept": "Accept",
     "decline": "Decline",
     "more": "Privacy policy",
