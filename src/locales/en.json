@@ -431,7 +431,10 @@
     "planUnlimited": "{{used}} services — unlimited on your plan",
     "planAtLimit": "Your plan includes {{limit}} services. Delete one to add another, or upgrade your plan in the LifeKit app.",
     "earnedDirect": "Earned from completed bookings",
-    "earnedDirectHint": "Clients pay you directly. This adds up the prices of your completed bookings."
+    "earnedDirectHint": "Clients pay you directly. This adds up the prices of your completed bookings.",
+    "savedPendingReview": "Saved. Your listing goes live once LifeKit approves it.",
+    "savedNeedsVerification": "Saved. It goes live once your provider verification is complete.",
+    "fromPrice": "from {{price}}"
   },
   "wizard": {
     "stepCategory": "Select Category",
@@ -496,7 +499,25 @@
     "selectionLimit": "Your plan lets you add {{count}} more service(s).",
     "slotsLeft": "Your plan includes {{limit}} services. You can add {{count}} more.",
     "planLimitDetail": "Your plan includes {{limit}} services. Delete one to add another, or upgrade your plan in the LifeKit app.",
-    "serviceOfTotal": "Service {{current}} of {{total}}"
+    "serviceOfTotal": "Service {{current}} of {{total}}",
+    "pickCategoryHint": "Pick the main category for this listing. You add your services and prices next.",
+    "servicesLabel": "Your services & prices",
+    "servicesHint": "Add only what you offer. Each service has its own price in GEL.",
+    "suggestedLabel": "Suggested — tap to add",
+    "noServicesYet": "No services yet. Tap a suggestion or add your own.",
+    "addCustomService": "Add custom service",
+    "customNamePlaceholder": "Service name, e.g. French nail art",
+    "priceLabel": "Price",
+    "removeService": "Remove service",
+    "unit_service": "per service",
+    "unit_hour": "per hour",
+    "unit_session": "per session",
+    "addNote": "Add a note",
+    "notePlaceholder": "What's included (optional), e.g. removal included",
+    "serviceNeedsName": "Every service needs a name.",
+    "serviceNeedsPrice": "Add a price for \"{{name}}\".",
+    "duplicateService": "\"{{name}}\" is listed twice.",
+    "addOneService": "Add at least one service with a price."
   },
   "language": {
     "label": "Language",

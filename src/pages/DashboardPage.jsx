@@ -201,6 +201,171 @@ function StatusBadge({ status, map }) {
   )
 }
 
+// ── Listing services (brief, Dec 2026) ───────────────────────────────────────
+// One listing per main category. The provider picks suggested services (the
+// category's sub-categories) or adds custom ones; each has its own price in
+// GEL, a pricing unit and an optional short note.
+const OPTION_UNITS = ['service', 'hour', 'session']
+let optionSeq = 0
+const newOption = (o = {}) => ({
+  key: `o${++optionSeq}`,
+  id: o.id || null,
+  base: o.id ? (o.name || '') : null, // suggestion name, to drop the id on rename
+  name: o.name || '',
+  price: o.price != null && Number(o.price) > 0 ? String(o.price) : '',
+  unit: OPTION_UNITS.includes(o.unit) ? o.unit : 'service',
+  note: o.note || '',
+  showNote: !!o.note,
+})
+
+/** Checks the rows and builds what PUT /services/:id expects. */
+function buildOptions(options, t) {
+  const out = []
+  const seen = new Set()
+  for (const o of options) {
+    const name = o.name.trim()
+    if (!name) return { error: t('wizard.serviceNeedsName') }
+    if (seen.has(name.toLowerCase())) return { error: t('wizard.duplicateService', { name }) }
+    seen.add(name.toLowerCase())
+    const price = Math.round((parseFloat(o.price) || 0) * 100) / 100
+    if (!(price > 0)) return { error: t('wizard.serviceNeedsPrice', { name }) }
+    const opt = { name, price, unit: o.unit }
+    const note = o.note.trim()
+    if (note) opt.note = note
+    if (o.id) opt.id = o.id
+    out.push(opt)
+  }
+  if (!out.length) return { error: t('wizard.addOneService') }
+  return {
+    options: out,
+    price: Math.min(...out.map(o => o.price)),
+    pricingType: out.every(o => o.unit === 'hour') ? 'hourly' : 'fixed',
+  }
+}
+
+/** Toast text for a saved listing: approval or verification still pending. */
+const savedMessage = (data, t, fallback) =>
+  data?.publish_blocked ? t('dashboard.savedNeedsVerification')
+    : data?.pending_review ? t('dashboard.savedPendingReview')
+      : fallback
+
+function ServiceOptionsEditor({ options, setOptions, suggestions, locked, onChange }) {
+  const { t } = useTranslation()
+  const used = new Set(options.flatMap(o => [o.id, o.name.trim().toLowerCase()]).filter(Boolean))
+  const unused = suggestions.filter(s => !used.has(s.id) && !used.has((s.name || '').trim().toLowerCase()))
+  const room = options.length < 20
+
+  const update = (key, patch) => {
+    onChange?.()
+    setOptions(p => p.map(o => {
+      if (o.key !== key) return o
+      const next = { ...o, ...patch }
+      if ('name' in patch && o.id && patch.name.trim() !== o.base) { next.id = null; next.base = null }
+      return next
+    }))
+  }
+  const add = (s) => { onChange?.(); setOptions(p => [...p, newOption(s ? { id: s.id, name: s.name } : {})]) }
+  const remove = (key) => { onChange?.(); setOptions(p => p.filter(o => o.key !== key)) }
+
+  return (
+    <div className="flex flex-col gap-3">
+      <div>
+        <label className="block text-sm font-semibold text-gray-700">{t('wizard.servicesLabel')}</label>
+        <p className="text-xs text-gray-500 mt-0.5">{t('wizard.servicesHint')}</p>
+      </div>
+
+      {!locked && room && unused.length > 0 && (
+        <div className="rounded-2xl p-3" style={{ backgroundColor: `${PRIMARY}08` }}>
+          <p className="text-[11px] font-bold uppercase tracking-wider mb-2" style={{ color: PRIMARY }}>
+            {t('wizard.suggestedLabel')}
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {unused.map(s => (
+              <button key={s.id} type="button" onClick={() => add(s)}
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white border text-xs font-semibold text-gray-700 hover:shadow-sm active:scale-95 transition-all"
+                style={{ borderColor: `${PRIMARY}30` }}>
+                <Plus size={12} style={{ color: PRIMARY }} /> {s.name}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {options.length === 0 && (
+        <p className="text-xs text-gray-400 text-center py-3 rounded-2xl border border-dashed border-gray-200">
+          {t('wizard.noServicesYet')}
+        </p>
+      )}
+
+      {options.map(o => (
+        <div key={o.key} className="rounded-2xl border border-gray-200 bg-white p-3 flex flex-col gap-2.5 shadow-sm">
+          <div className="flex items-center gap-2">
+            <input type="text" value={o.name} disabled={locked} maxLength={80}
+              placeholder={t('wizard.customNamePlaceholder')}
+              onChange={e => update(o.key, { name: e.target.value })}
+              className="flex-1 min-w-0 border border-gray-200 rounded-xl px-3 py-2.5 text-sm bg-gray-50 outline-none focus:border-gray-400 transition disabled:opacity-60" />
+            <div className="relative w-28 flex-shrink-0">
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">{CURRENCY}</span>
+              <input type="number" min="0" step="0.01" inputMode="decimal" placeholder="0" value={o.price}
+                aria-label={t('wizard.priceLabel')}
+                onChange={e => update(o.key, { price: e.target.value })}
+                className="w-full border border-gray-200 rounded-xl pl-7 pr-2 py-2.5 text-sm bg-gray-50 outline-none focus:border-gray-400 transition" />
+            </div>
+            {!locked && (
+              <button type="button" onClick={() => remove(o.key)} aria-label={t('wizard.removeService')}
+                className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-all flex-shrink-0">
+                <Trash2 size={15} />
+              </button>
+            )}
+          </div>
+          <div className="flex items-center gap-2 flex-wrap">
+            <div className="flex bg-gray-100 rounded-lg p-0.5 gap-0.5">
+              {OPTION_UNITS.map(u => (
+                <button key={u} type="button" disabled={locked} onClick={() => update(o.key, { unit: u })}
+                  className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all ${o.unit === u ? 'bg-white shadow-sm' : 'text-gray-500 hover:text-gray-700'} disabled:cursor-not-allowed`}
+                  style={o.unit === u ? { color: PRIMARY } : {}}>
+                  {t(`wizard.unit_${u}`)}
+                </button>
+              ))}
+            </div>
+            {!o.showNote && !locked && (
+              <button type="button" onClick={() => update(o.key, { showNote: true })}
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-gray-500 hover:text-gray-800 transition-colors">
+                <FileText size={12} /> {t('wizard.addNote')}
+              </button>
+            )}
+          </div>
+          {o.showNote && (
+            <input type="text" value={o.note} disabled={locked} maxLength={160}
+              placeholder={t('wizard.notePlaceholder')}
+              onChange={e => update(o.key, { note: e.target.value })}
+              className="w-full border border-gray-200 rounded-xl px-3 py-2 text-xs bg-gray-50 outline-none focus:border-gray-400 transition disabled:opacity-60" />
+          )}
+        </div>
+      ))}
+
+      {!locked && room && (
+        <button type="button" onClick={() => add(null)}
+          className="w-full py-2.5 rounded-2xl border-2 border-dashed text-sm font-semibold flex items-center justify-center gap-1.5 hover:bg-gray-50 transition-all"
+          style={{ borderColor: `${PRIMARY}40`, color: PRIMARY }}>
+          <Plus size={15} /> {t('wizard.addCustomService')}
+        </button>
+      )}
+    </div>
+  )
+}
+
+/** A category's sub-categories, used as suggested services. */
+async function loadSuggestions(categoryId) {
+  if (!categoryId) return []
+  try {
+    const { data } = await api.get(`/home/categories/children/${categoryId}`)
+    return (data.categories || []).sort((a, b) => (a.name || '').localeCompare(b.name || ''))
+  } catch {
+    return []
+  }
+}
+
 function CreateServiceWizard({ onClose, onSuccess, addToast, limits }) {
   const { t } = useTranslation()
   const [step, setStep]               = useState(1)
@@ -212,30 +377,22 @@ function CreateServiceWizard({ onClose, onSuccess, addToast, limits }) {
   const [requestMode, setRequestMode]   = useState(false)
   const [reqForm, setReqForm]           = useState({ category_name: '', description: '' })
   const [reqLoading, setReqLoading]     = useState(false)
+  const [startingId, setStartingId]     = useState(null)
 
-  const [subCats, setSubCats]             = useState([])
-  const [loadingSubcats, setLoadingSubcats] = useState(false)
-  const [selectedSubIds, setSelectedSubIds] = useState(new Set())
-  const [creatingDrafts, setCreatingDrafts] = useState(false)
-
-  const [draftService, setDraftService]   = useState(null)
-  const [draftQueue, setDraftQueue]       = useState([])
-  const [draftTotal, setDraftTotal]       = useState(0)
-  const [isStandalone, setIsStandalone]   = useState(false)
-  const [title, setTitle]                 = useState('')
-  const [description, setDescription]     = useState('')
-  const [pricingType, setPricingType]     = useState('fixed')
-  const [serviceType, setServiceType]     = useState('Home Service (HS)')
-  const [basePrice, setBasePrice]         = useState('')
-  const [serviceOptions, setServiceOptions] = useState([{ name: '', price: '' }])
-  const [imageFiles, setImageFiles]       = useState([])
-  const [saveLabel, setSaveLabel]         = useState('')
+  const [draftService, setDraftService] = useState(null)
+  const [suggestions, setSuggestions]   = useState([])
+  const [title, setTitle]               = useState('')
+  const [description, setDescription]  = useState('')
+  const [serviceType, setServiceType]   = useState('Home Service (HS)')
+  const [options, setOptions]           = useState([])
+  const [imageFiles, setImageFiles]     = useState([])
+  const [saveLabel, setSaveLabel]       = useState('')
   const fileRef = useRef()
 
   const MAX_IMAGES = 5
   const SERVICE_TYPES = ['Home Service (HS)', 'Outdoor', 'Both']
-  const STEP_LABELS   = [t('wizard.stepCategory'), t('wizard.stepSubCategory'), t('wizard.stepDetails')]
-  const stepNum = typeof step === 'number' ? step : 3
+  const STEP_LABELS   = [t('wizard.stepCategory'), t('wizard.stepDetails')]
+  const stepNum = typeof step === 'number' ? step : 2
 
   const fieldFocus = (e) => { e.target.style.boxShadow = `0 0 0 3px ${PRIMARY}25`; e.target.style.borderColor = PRIMARY }
   const fieldBlur  = (e) => { e.target.style.boxShadow = ''; e.target.style.borderColor = '' }
@@ -247,20 +404,50 @@ function CreateServiceWizard({ onClose, onSuccess, addToast, limits }) {
       .finally(() => setLoadingMain(false))
   }, [addToast, t])
 
+  // How many more listings the plan allows.
+  const remainingSlots = limits && limits.limit !== null ? Math.max(0, limits.limit - limits.used) : Infinity
+
+  // Picking a main category starts its listing (a hidden draft) and loads
+  // the category's suggested services.
   const selectMainCat = async (cat) => {
+    if (startingId) return
     setError('')
-    setSelectedMain(cat)
-    setSelectedSubIds(new Set())
-    setStep(2)
-    setLoadingSubcats(true)
+    setStartingId(cat.id)
     try {
-      const { data } = await api.get(`/home/categories/children/${cat.id}`)
-      setSubCats((data.categories || []).sort((a, b) => a.name.localeCompare(b.name)))
-    } catch {
-      setError(t('wizard.failedLoadSubcats'))
+      const [{ data }, subs] = await Promise.all([
+        api.post('/services', { category_ids: [cat.id] }),
+        loadSuggestions(cat.id),
+      ])
+      const svc = (data.services || [])[0]
+      if (!svc) throw new Error(t('wizard.failedCreateService'))
+      setSelectedMain(cat)
+      setDraftService(svc)
+      setSuggestions(subs)
+      setTitle(svc.title || cat.name || '')
+      setDescription('')
+      setServiceType(svc.service_type && svc.service_type !== 'Default' ? svc.service_type : 'Home Service (HS)')
+      setOptions((svc.service_options || []).map(newOption))
+      setStep(2)
+    } catch (err) {
+      if (err.response?.status === 403) {
+        const limit = err.response?.data?.limit
+        setError(limit != null ? t('wizard.planLimitDetail', { limit }) : t('wizard.planLimitReached'))
+      } else {
+        setError(err.response?.data?.error || err.message || t('wizard.failedCreateService'))
+      }
     } finally {
-      setLoadingSubcats(false)
+      setStartingId(null)
     }
+  }
+
+  // Back to the categories: the unfinished draft is thrown away.
+  const backToCategories = () => {
+    if (draftService) api.delete(`/services/${draftService.id}`).catch(() => {})
+    setDraftService(null)
+    setOptions([])
+    setImageFiles([])
+    setError('')
+    setStep(1)
   }
 
   const submitCategoryRequest = async () => {
@@ -279,73 +466,11 @@ function CreateServiceWizard({ onClose, onSuccess, addToast, limits }) {
     }
   }
 
-  // How many more services the plan allows (standalone categories make one).
-  const remainingSlots = limits && limits.limit !== null ? Math.max(0, limits.limit - limits.used) : Infinity
-
-  const toggleSub = (id) => {
-    if (!selectedSubIds.has(id) && !selectedMain?.is_standalone && selectedSubIds.size >= remainingSlots) {
-      setError(t('wizard.selectionLimit', { count: remainingSlots }))
-      return
-    }
-    setError('')
-    setSelectedSubIds(prev => {
-      const next = new Set(prev)
-      next.has(id) ? next.delete(id) : next.add(id)
-      return next
-    })
-  }
-
-  const loadDraft = (svc) => {
-    setDraftService(svc)
-    setTitle(svc.title || '')
-    setDescription(svc.description || '')
-    setPricingType(svc.pricing_type || 'fixed')
-    setServiceType(svc.service_type && svc.service_type !== 'Default' ? svc.service_type : 'Home Service (HS)')
-    setBasePrice(svc.price ? String(svc.price) : '')
-    setImageFiles([])
-    const standalone = !!(selectedMain?.is_standalone || (svc.service_options?.length > 0))
-    setIsStandalone(standalone)
-    if (standalone && svc.service_options?.length) {
-      setServiceOptions(svc.service_options.map(o => ({ name: o.name || '', price: String(o.price ?? 0) })))
-    } else if (standalone) {
-      setServiceOptions([{ name: '', price: '' }])
-    }
-  }
-
-  const createDrafts = async () => {
-    if (!selectedSubIds.size) return setError(t('wizard.selectAtLeastOne'))
-    setError('')
-    setCreatingDrafts(true)
-    try {
-      const { data } = await api.post('/services', { category_ids: [...selectedSubIds] })
-      const svcList = data.services || []
-      if (!svcList.length) throw new Error('No services returned from server.')
-      loadDraft(svcList[0])
-      setDraftQueue(svcList.slice(1))
-      setDraftTotal(svcList.length)
-      setStep(3)
-    } catch (err) {
-      if (err.response?.status === 403) {
-        const limit = err.response?.data?.limit
-        setError(limit != null ? t('wizard.planLimitDetail', { limit }) : t('wizard.planLimitReached'))
-      } else {
-        setError(err.response?.data?.error || err.message || t('wizard.failedCreateService'))
-      }
-    } finally {
-      setCreatingDrafts(false)
-    }
-  }
-
   const handleFiles = (e) => {
     const files = Array.from(e.target.files || [])
-    const remaining = MAX_IMAGES - imageFiles.length
-    const toAdd = files.slice(0, remaining)
-    const oversized = toAdd.find(f => f.size > 5 * 1024 * 1024)
-    if (oversized) { setError(t('wizard.imageTooLarge')); return }
-    setImageFiles(prev => [
-      ...prev,
-      ...toAdd.map(f => ({ file: f, preview: URL.createObjectURL(f) })),
-    ])
+    const toAdd = files.slice(0, MAX_IMAGES - imageFiles.length)
+    if (toAdd.some(f => f.size > 5 * 1024 * 1024)) { setError(t('wizard.imageTooLarge')); return }
+    setImageFiles(prev => [...prev, ...toAdd.map(f => ({ file: f, preview: URL.createObjectURL(f) }))])
     if (fileRef.current) fileRef.current.value = ''
   }
 
@@ -358,25 +483,19 @@ function CreateServiceWizard({ onClose, onSuccess, addToast, limits }) {
     })
   }
 
-  const addOption    = () => setServiceOptions(p => [...p, { name: '', price: '' }])
-  const removeOption = (i) => setServiceOptions(p => p.filter((_, idx) => idx !== i))
-  const updateOption = (i, field, val) =>
-    setServiceOptions(p => p.map((o, idx) => idx === i ? { ...o, [field]: val } : o))
-
   const handleSave = async () => {
     if (!title.trim()) return setError(t('wizard.serviceTitleRequired'))
-    if (!isStandalone && basePrice !== '' && isNaN(Number(basePrice))) return setError(t('wizard.invalidPrice'))
-    if (!isStandalone && !(parseFloat(basePrice) > 0)) return setError(t('dashboard.priceRequired'))
-    if (isStandalone && !serviceOptions.some(o => parseFloat(o.price) > 0)) return setError(t('dashboard.priceRequired'))
+    const built = buildOptions(options, t)
+    if (built.error) return setError(built.error)
     setError('')
     setStep('saving')
     try {
-      let imageUrls = []
+      const imageUrls = []
       if (imageFiles.length > 0) {
         setSaveLabel(t('wizard.uploadingImage'))
-        for (let i = 0; i < imageFiles.length; i++) {
+        for (const img of imageFiles) {
           const fd = new FormData()
-          fd.append('file', imageFiles[i].file)
+          fd.append('file', img.file)
           const { data: up } = await api.post('/storage/upload/services', fd, {
             headers: { 'Content-Type': 'multipart/form-data' },
           })
@@ -384,37 +503,21 @@ function CreateServiceWizard({ onClose, onSuccess, addToast, limits }) {
         }
       }
       setSaveLabel(t('wizard.publishingService'))
-      let finalPrice = 0
-      if (isStandalone) {
-        const prices = serviceOptions.map(o => parseFloat(o.price) || 0).filter(p => p > 0)
-        finalPrice = prices.length ? Math.min(...prices) : 0
-      } else {
-        finalPrice = parseFloat(basePrice) || 0
-      }
-      await api.put(`/services/${draftService.id}`, {
+      const { data } = await api.put(`/services/${draftService.id}`, {
         title:           title.trim(),
         description:     description.trim(),
-        price:           finalPrice,
-        pricing_type:    pricingType,
+        price:           built.price,
+        pricing_type:    built.pricingType,
         service_type:    serviceType,
         status:          'active',
-        service_options: isStandalone
-          ? serviceOptions.map(o => ({ name: o.name, price: parseFloat(o.price) || 0 }))
-          : [],
+        service_options: built.options,
         ...(imageUrls.length ? { image_urls: imageUrls } : {}),
       })
-      // Several sub-categories selected: fill in the next one.
-      if (draftQueue.length > 0) {
-        loadDraft(draftQueue[0])
-        setDraftQueue(q => q.slice(1))
-        setStep(3)
-        return
-      }
       setStep('done')
-      setTimeout(() => { onSuccess(); onClose() }, 900)
+      setTimeout(() => { onSuccess(savedMessage(data, t, null)); onClose() }, 900)
     } catch (err) {
       setError(err.response?.data?.error || err.message || t('wizard.failedSaveService'))
-      setStep(3)
+      setStep(2)
     }
   }
 
@@ -423,8 +526,7 @@ function CreateServiceWizard({ onClose, onSuccess, addToast, limits }) {
   const wizardHeader = () => {
     if (step === 1 && !requestMode) return t('wizard.headerSelectCategory')
     if (step === 1 && requestMode)  return t('wizard.headerRequestCategory')
-    if (step === 2) return t('wizard.headerSubCategories', { name: selectedMain?.name })
-    if (step === 3) return t('wizard.headerDetails')
+    if (step === 2) return selectedMain?.name || t('wizard.headerDetails')
     if (step === 'saving') return t('wizard.headerSaving')
     return t('wizard.headerDone')
   }
@@ -438,7 +540,7 @@ function CreateServiceWizard({ onClose, onSuccess, addToast, limits }) {
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-bold text-gray-900">{wizardHeader()}</h2>
             {canClose && (
-              <button onClick={onClose} className="p-2 rounded-xl text-gray-400 hover:bg-gray-100 transition-colors">
+              <button onClick={onClose} aria-label={t('dashboard.cancel')} className="p-2 rounded-xl text-gray-400 hover:bg-gray-100 transition-colors">
                 <X size={18} />
               </button>
             )}
@@ -459,11 +561,11 @@ function CreateServiceWizard({ onClose, onSuccess, addToast, limits }) {
                     >
                       {done ? '✓' : n}
                     </div>
-                    <span className={`text-xs font-medium whitespace-nowrap hidden sm:inline ${active ? 'text-gray-800' : 'text-gray-400'}`}>
+                    <span className={`text-xs font-medium whitespace-nowrap ${active ? 'text-gray-800' : 'text-gray-400'}`}>
                       {label}
                     </span>
                   </div>
-                  {i < 2 && <div className="flex-1 h-px bg-gray-100 min-w-[8px]" />}
+                  {i < STEP_LABELS.length - 1 && <div className="flex-1 h-px bg-gray-100 min-w-[8px]" />}
                 </Fragment>
               )
             })}
@@ -487,15 +589,24 @@ function CreateServiceWizard({ onClose, onSuccess, addToast, limits }) {
                 </div>
               ) : (
                 <>
+                  <p className="text-xs text-gray-500">{t('wizard.pickCategoryHint')}</p>
+                  {limits && limits.limit !== null && (
+                    <p className="text-xs font-semibold" style={{ color: PRIMARY }}>
+                      {t('wizard.slotsLeft', { limit: limits.limit, count: remainingSlots })}
+                    </p>
+                  )}
                   <div className="grid grid-cols-2 gap-2.5">
                     {mainCats.map((cat) => (
                       <button
                         key={cat.id}
                         onClick={() => selectMainCat(cat)}
-                        className="flex items-center gap-3 p-3.5 rounded-2xl border border-gray-100 hover:shadow-md hover:border-transparent text-left transition-all group"
+                        disabled={!!startingId}
+                        className="flex items-center gap-3 p-3.5 rounded-2xl border border-gray-100 hover:shadow-md hover:border-transparent text-left transition-all group disabled:opacity-60"
                       >
                         <div className="w-9 h-9 rounded-xl flex-shrink-0 flex items-center justify-center" style={{ backgroundColor: `${PRIMARY}12` }}>
-                          <Tag size={15} style={{ color: PRIMARY }} />
+                          {startingId === cat.id
+                            ? <Loader2 size={15} className="animate-spin" style={{ color: PRIMARY }} />
+                            : <Tag size={15} style={{ color: PRIMARY }} />}
                         </div>
                         <span className="text-sm font-semibold text-gray-800 leading-snug flex-1">{cat.name}</span>
                         <ChevronRight size={13} className="text-gray-300 flex-shrink-0 group-hover:text-gray-500 transition-colors" />
@@ -558,68 +669,17 @@ function CreateServiceWizard({ onClose, onSuccess, addToast, limits }) {
           )}
 
           {step === 2 && (
-            <div className="p-5 flex flex-col gap-4">
+            <div className="p-5 flex flex-col gap-5">
               <button
-                onClick={() => { setStep(1); setError('') }}
+                onClick={backToCategories}
                 className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-700 transition-colors self-start"
               >
-                {t('wizard.back')}
+                {t('wizard.backToCategories')}
               </button>
-              {loadingSubcats ? (
-                <div className="flex justify-center py-10"><Loader2 size={26} className="animate-spin text-gray-400" /></div>
-              ) : subCats.length === 0 ? (
-                <p className="text-center text-gray-400 text-sm py-8">{t('wizard.noSubCategories')}</p>
-              ) : (
-                <div className="flex flex-col gap-2">
-                  <p className="text-xs text-gray-500 font-medium mb-1">{t('wizard.selectAllApply')}</p>
-                  {limits && limits.limit !== null && !selectedMain?.is_standalone && (
-                    <p className="text-xs font-semibold mb-1" style={{ color: PRIMARY }}>
-                      {t('wizard.slotsLeft', { limit: limits.limit, count: remainingSlots })}
-                    </p>
-                  )}
-                  {subCats.map((c) => {
-                    const checked = selectedSubIds.has(c.id)
-                    return (
-                      <button
-                        key={c.id}
-                        onClick={() => toggleSub(c.id)}
-                        className={`flex items-center gap-3 px-4 py-3 rounded-2xl border-2 text-left transition-all
-                          ${checked ? 'shadow-sm' : 'border-gray-100 hover:border-gray-200 bg-white'}`}
-                        style={checked ? { backgroundColor: `${PRIMARY}10`, borderColor: `${PRIMARY}35` } : {}}
-                      >
-                        <div
-                          className={`w-5 h-5 rounded-md border-2 flex items-center justify-center flex-shrink-0 transition-all ${checked ? 'border-transparent' : 'border-gray-300'}`}
-                          style={checked ? { backgroundColor: PRIMARY } : {}}
-                        >
-                          {checked && <span className="text-white text-[10px] font-bold leading-none">✓</span>}
-                        </div>
-                        <span className="text-sm font-medium text-gray-800">{c.name}</span>
-                      </button>
-                    )
-                  })}
-                </div>
-              )}
-              {error && <ErrorBanner msg={error} />}
-              <button
-                onClick={createDrafts}
-                disabled={creatingDrafts || selectedSubIds.size === 0}
-                className="w-full py-3.5 rounded-xl text-white text-sm font-bold flex items-center justify-center gap-2 hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-md"
-                style={{ backgroundColor: PRIMARY }}
-              >
-                {creatingDrafts
-                  ? <><Loader2 size={16} className="animate-spin" /> {t('wizard.creating')}</>
-                  : t('wizard.nextSelected', { count: selectedSubIds.size })}
-              </button>
-            </div>
-          )}
 
-          {step === 3 && (
-            <div className="p-5 flex flex-col gap-4">
-              {draftTotal > 1 && (
-                <p className="text-xs font-bold uppercase tracking-wider" style={{ color: PRIMARY }}>
-                  {t('wizard.serviceOfTotal', { current: draftTotal - draftQueue.length, total: draftTotal })}
-                </p>
-              )}
+              <ServiceOptionsEditor options={options} setOptions={setOptions} suggestions={suggestions}
+                onChange={() => setError('')} />
+
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-1.5">{t('wizard.serviceTitleLabel')}</label>
                 <input
@@ -631,84 +691,6 @@ function CreateServiceWizard({ onClose, onSuccess, addToast, limits }) {
                   className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm bg-gray-50 outline-none transition"
                 />
               </div>
-
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">{t('wizard.pricingTypeLabel')}</label>
-                <div className="flex bg-gray-100 rounded-xl p-1 gap-1">
-                  {['fixed', 'hourly'].map(pt => (
-                    <button
-                      key={pt}
-                      type="button"
-                      onClick={() => setPricingType(pt)}
-                      className={`flex-1 py-2 rounded-lg text-sm font-semibold transition-all ${pricingType === pt ? 'bg-white shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
-                      style={pricingType === pt ? { color: PRIMARY } : {}}
-                    >
-                      {pt === 'fixed' ? t('wizard.fixedPrice') : t('wizard.hourlyRate')}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {isStandalone && (
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <label className="text-sm font-semibold text-gray-700">{t('wizard.serviceOptionsLabel')}</label>
-                    <button type="button" onClick={addOption} className="text-xs font-bold flex items-center gap-1 hover:opacity-80 transition-opacity" style={{ color: PRIMARY }}>
-                      <Plus size={13} /> {t('wizard.addOption')}
-                    </button>
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    {serviceOptions.map((opt, i) => (
-                      <div key={i} className="flex items-center gap-2">
-                        <input
-                          type="text"
-                          placeholder={t('wizard.optionNamePlaceholder')}
-                          value={opt.name}
-                          onChange={e => updateOption(i, 'name', e.target.value)}
-                          onFocus={fieldFocus} onBlur={fieldBlur}
-                          className="flex-1 border border-gray-200 rounded-xl px-3 py-2.5 text-sm bg-gray-50 outline-none transition"
-                        />
-                        <div className="relative w-28 flex-shrink-0">
-                          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">{CURRENCY}</span>
-                          <input
-                            type="number" min="0" placeholder="0.00"
-                            value={opt.price}
-                            onChange={e => updateOption(i, 'price', e.target.value)}
-                            onFocus={fieldFocus} onBlur={fieldBlur}
-                            className={`w-full border border-gray-200 rounded-xl pl-7 text-sm bg-gray-50 outline-none transition py-2.5 ${pricingType === 'hourly' ? 'pr-9' : 'pr-3'}`}
-                          />
-                          {pricingType === 'hourly' && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs">/hr</span>}
-                        </div>
-                        {serviceOptions.length > 1 && (
-                          <button type="button" onClick={() => removeOption(i)} className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-all flex-shrink-0">
-                            <Trash2 size={15} />
-                          </button>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {!isStandalone && (
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-1.5">
-                    {t('wizard.basePriceLabel')} {pricingType === 'hourly' && <span className="text-gray-400 font-normal text-xs">{t('wizard.basePricePerHour')}</span>}
-                  </label>
-                  <div className="relative">
-                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm font-medium">{CURRENCY}</span>
-                    <input
-                      type="number" min="0" step="0.01"
-                      placeholder={pricingType === 'fixed' ? t('wizard.flatFeePlaceholder') : t('wizard.ratePlaceholder')}
-                      value={basePrice}
-                      onChange={e => { setBasePrice(e.target.value); setError('') }}
-                      onFocus={fieldFocus} onBlur={fieldBlur}
-                      className={`w-full border border-gray-200 rounded-xl pl-8 py-3 text-sm bg-gray-50 outline-none transition ${pricingType === 'hourly' ? 'pr-12' : 'pr-4'}`}
-                    />
-                    {pricingType === 'hourly' && <span className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm">/hr</span>}
-                  </div>
-                </div>
-              )}
 
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-1.5">{t('wizard.descriptionFieldLabel')}</label>
@@ -746,37 +728,37 @@ function CreateServiceWizard({ onClose, onSuccess, addToast, limits }) {
                 </label>
                 <input ref={fileRef} type="file" accept="image/*" multiple className="hidden" onChange={handleFiles} />
 
-                <div className="flex flex-wrap gap-2.5">
-                  {imageFiles.map((img, idx) => (
-                    <div key={idx} className="relative w-20 h-20 rounded-xl overflow-hidden border border-gray-200 bg-gray-50 flex-shrink-0">
-                      <img src={img.preview} alt={`Preview ${idx + 1}`} className="w-full h-full object-cover" />
+                {imageFiles.length > 0 ? (
+                  <div className="flex flex-wrap gap-2.5">
+                    {imageFiles.map((img, idx) => (
+                      <div key={img.preview} className="relative w-20 h-20 rounded-xl overflow-hidden border border-gray-200 bg-gray-50 flex-shrink-0">
+                        <img src={img.preview} alt={`Preview ${idx + 1}`} className="w-full h-full object-cover" />
+                        <button
+                          type="button"
+                          onClick={() => removeImage(idx)}
+                          aria-label={t('dashboard.removePhoto')}
+                          className="absolute top-1 right-1 w-5 h-5 bg-black/60 rounded-full flex items-center justify-center text-white hover:bg-black/80 transition"
+                        >
+                          <X size={10} />
+                        </button>
+                      </div>
+                    ))}
+                    {imageFiles.length < MAX_IMAGES && (
                       <button
                         type="button"
-                        onClick={() => removeImage(idx)}
-                        className="absolute top-1 right-1 w-5 h-5 bg-black/60 rounded-full flex items-center justify-center text-white hover:bg-black/80 transition"
+                        onClick={() => fileRef.current?.click()}
+                        className="w-20 h-20 border-2 border-dashed border-gray-200 rounded-xl flex flex-col items-center justify-center gap-1 text-gray-400 hover:border-gray-300 hover:bg-gray-50 transition-all flex-shrink-0"
                       >
-                        <X size={10} />
+                        <Plus size={18} />
+                        <span className="text-[10px] font-medium">{t('wizard.addPhoto')}</span>
                       </button>
-                    </div>
-                  ))}
-
-                  {imageFiles.length < MAX_IMAGES && (
-                    <button
-                      type="button"
-                      onClick={() => fileRef.current?.click()}
-                      className="w-20 h-20 border-2 border-dashed border-gray-200 rounded-xl flex flex-col items-center justify-center gap-1 text-gray-400 hover:border-gray-300 hover:bg-gray-50 transition-all flex-shrink-0"
-                    >
-                      <Plus size={18} />
-                      <span className="text-[10px] font-medium">{t('wizard.addPhoto')}</span>
-                    </button>
-                  )}
-                </div>
-
-                {imageFiles.length === 0 && (
+                    )}
+                  </div>
+                ) : (
                   <button
                     type="button"
                     onClick={() => fileRef.current?.click()}
-                    className="mt-2 w-full border-2 border-dashed border-gray-200 rounded-2xl py-6 flex flex-col items-center gap-2 text-gray-400 hover:border-gray-300 hover:bg-gray-50 transition-all"
+                    className="w-full border-2 border-dashed border-gray-200 rounded-2xl py-6 flex flex-col items-center gap-2 text-gray-400 hover:border-gray-300 hover:bg-gray-50 transition-all"
                   >
                     <Upload size={20} />
                     <span className="text-sm font-medium">{t('wizard.clickToUpload')}</span>
@@ -787,16 +769,14 @@ function CreateServiceWizard({ onClose, onSuccess, addToast, limits }) {
 
               {error && <ErrorBanner msg={error} />}
 
-              <div className="flex gap-3 pb-1">
-                <button
-                  type="button"
-                  onClick={handleSave}
-                  className="flex-1 py-3 rounded-xl text-white text-sm font-bold shadow-md hover:opacity-90 active:scale-[0.98] transition-all"
-                  style={{ backgroundColor: PRIMARY }}
-                >
-                  {t('wizard.publishService')}
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={handleSave}
+                className="w-full py-3 rounded-xl text-white text-sm font-bold shadow-md hover:opacity-90 active:scale-[0.98] transition-all"
+                style={{ backgroundColor: PRIMARY }}
+              >
+                {t('wizard.publishService')}
+              </button>
             </div>
           )}
         </div>
@@ -850,7 +830,9 @@ function ServiceCard({ service, onEdit }) {
         <h3 className="font-bold text-gray-900 text-sm leading-snug line-clamp-2">{service.title || 'Untitled Service'}</h3>
         <div className="mt-3 flex items-center justify-between">
           <span className="text-base font-extrabold" style={{ color: PRIMARY }}>
-            {Number(service.price) > 0 ? `${CURRENCY}${Number(service.price).toFixed(2)}` : t('dashboard.freeTbd')}
+            {Number(service.price) > 0
+              ? ((service.service_options || []).length > 1 ? t('dashboard.fromPrice', { price: `${CURRENCY}${Number(service.price).toFixed(2)}` }) : `${CURRENCY}${Number(service.price).toFixed(2)}`)
+              : t('dashboard.freeTbd')}
           </span>
           <div className="flex items-center gap-1.5 text-gray-400">
             <Clock size={12} />
@@ -862,27 +844,42 @@ function ServiceCard({ service, onEdit }) {
   )
 }
 
-/** Edit an existing service: details, price, photos, visibility, delete. */
+/** Edit an existing listing: services & prices, details, photos, visibility, delete. */
 function EditServiceModal({ service, onClose, onSaved, onDelete }) {
   const { t } = useTranslation()
-  const isStandalone = (service.service_options || []).length > 0
   const isDraft = (service.status || '').toLowerCase() === 'draft'
   const isSetup = isDraft || !(Number(service.price) > 0)
   // Edits allowed on a live listing (admin setting service_edit_limit; 0 =
   // no limit). Price changes never count, so prices stay editable.
   const [editLimit, setEditLimit] = useState(0)
+  const [suggestions, setSuggestions] = useState([])
   useEffect(() => {
     api.get('/settings').then(({ data }) => setEditLimit(Number(data?.settings?.service_edit_limit) || 0)).catch(() => {})
-  }, [])
+    loadSuggestions(service.category_id).then(setSuggestions)
+  }, [service.category_id])
   const editsLeft = Math.max(0, editLimit - (service.edit_count || 0))
   const locked = !isSetup && editLimit > 0 && editsLeft === 0
 
+  // An older single-price listing becomes its first service.
+  const initialOptions = useMemo(() => {
+    const saved = service.service_options || []
+    if (saved.length) return saved
+    return Number(service.price) > 0
+      ? [{ name: service.title || '', price: service.price, unit: service.pricing_type === 'hourly' ? 'hour' : 'service' }]
+      : []
+  }, [service])
+  // What the listing holds now, in the shape buildOptions returns.
+  const originalOptions = useMemo(() => JSON.stringify(initialOptions.map(o => {
+    const opt = { name: (o.name || '').trim(), price: Math.round((Number(o.price) || 0) * 100) / 100, unit: OPTION_UNITS.includes(o.unit) ? o.unit : 'service' }
+    if ((o.note || '').trim()) opt.note = o.note.trim()
+    if (o.id) opt.id = o.id
+    return opt
+  })), [initialOptions])
+
   const [title, setTitle] = useState(service.title || '')
   const [description, setDescription] = useState(service.description || '')
-  const [pricingType, setPricingType] = useState(service.pricing_type || 'fixed')
-  const [serviceType, setServiceType] = useState(service.service_type || '')
-  const [basePrice, setBasePrice] = useState(Number(service.price) > 0 ? String(service.price) : '')
-  const [options, setOptions] = useState((service.service_options || []).map(o => ({ name: o.name || '', price: String(o.price ?? '') })))
+  const [serviceType, setServiceType] = useState(service.service_type && service.service_type !== 'Default' ? service.service_type : '')
+  const [options, setOptions] = useState(() => initialOptions.map(newOption))
   const [existingImages, setExistingImages] = useState(service.image_urls || [])
   const [newImages, setNewImages] = useState([])
   const [visible, setVisible] = useState(isSetup || (service.status || '').toLowerCase() === 'active')
@@ -906,60 +903,59 @@ function EditServiceModal({ service, onClose, onSaved, onDelete }) {
   const save = async () => {
     const nextStatus = visible ? 'active' : 'draft'
     const statusChanged = nextStatus !== (service.status || '').toLowerCase()
-    const price = isStandalone
-      ? Math.min(...options.map(o => parseFloat(o.price) || 0).filter(p => p > 0), Infinity)
-      : parseFloat(basePrice) || 0
-    const finalPrice = Number.isFinite(price) ? price : 0
-    const nextOptions = options.map(o => ({ name: o.name, price: parseFloat(o.price) || 0 }))
+    if (!title.trim()) return setError(t('wizard.serviceTitleRequired'))
 
+    // A hidden listing may be saved with no services yet.
+    const built = !visible && options.length === 0
+      ? { options: [], price: 0, pricingType: service.pricing_type || 'fixed' }
+      : buildOptions(options, t)
+    if (built.error) return setError(built.error)
+
+    const optionsChanged = JSON.stringify(built.options) !== originalOptions
     const detailsChanged =
       title.trim() !== (service.title || '') ||
       description.trim() !== (service.description || '') ||
-      pricingType !== (service.pricing_type || 'fixed') ||
-      serviceType !== (service.service_type || '') ||
-      finalPrice !== Number(service.price || 0) ||
+      (serviceType || '') !== (service.service_type && service.service_type !== 'Default' ? service.service_type : '') ||
       newImages.length > 0 ||
       existingImages.length !== (service.image_urls || []).length ||
-      JSON.stringify(nextOptions) !== JSON.stringify((service.service_options || []).map(o => ({ name: o.name, price: Number(o.price) || 0 })))
-
-    if (!title.trim()) return setError(t('wizard.serviceTitleRequired'))
-    if (visible && !(finalPrice > 0)) return setError(t('dashboard.priceRequired'))
+      optionsChanged
     if (!detailsChanged && !statusChanged) return onClose()
 
     setError('')
     setSaving(true)
     try {
-      // A visibility-only change doesn't use up an edit.
+      let data
       if (!detailsChanged) {
-        await api.put(`/services/${service.id}`, { status: nextStatus })
+        // A visibility-only change doesn't use up an edit.
+        ({ data } = await api.put(`/services/${service.id}`, { status: nextStatus }))
       } else if (locked) {
         // Out of edits: only prices can change (they never count as an edit).
-        await api.put(`/services/${service.id}`, {
-          price: finalPrice,
-          pricing_type: pricingType,
+        ({ data } = await api.put(`/services/${service.id}`, {
+          price: built.price,
+          pricing_type: built.pricingType,
           status: nextStatus,
-          ...(isStandalone ? { service_options: nextOptions } : {}),
-        })
+          service_options: built.options,
+        }))
       } else {
         const uploaded = []
         for (const img of newImages) {
           const fd = new FormData()
           fd.append('file', img.file)
-          const { data } = await api.post('/storage/upload/services', fd, { headers: { 'Content-Type': 'multipart/form-data' } })
-          uploaded.push(data.url)
+          const { data: up } = await api.post('/storage/upload/services', fd, { headers: { 'Content-Type': 'multipart/form-data' } })
+          uploaded.push(up.url)
         }
-        await api.put(`/services/${service.id}`, {
+        ({ data } = await api.put(`/services/${service.id}`, {
           title: title.trim(),
           description: description.trim(),
-          price: finalPrice,
-          pricing_type: pricingType,
+          price: built.price,
+          pricing_type: built.pricingType,
           ...(serviceType ? { service_type: serviceType } : {}),
           status: nextStatus,
           image_urls: [...existingImages, ...uploaded],
-          ...(isStandalone ? { service_options: nextOptions } : {}),
-        })
+          service_options: built.options,
+        }))
       }
-      onSaved()
+      onSaved(savedMessage(data, t, null))
     } catch (err) {
       setError(err.response?.data?.error || t('dashboard.actionFailed'))
       setSaving(false)
@@ -992,58 +988,16 @@ function EditServiceModal({ service, onClose, onSaved, onDelete }) {
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-5 flex flex-col gap-4">
+        <div className="flex-1 overflow-y-auto p-5 flex flex-col gap-5">
           {locked && <ErrorBanner msg={t('dashboard.editsUsedUp')} />}
+
+          <ServiceOptionsEditor options={options} setOptions={setOptions} suggestions={suggestions}
+            locked={locked} onChange={() => setError('')} />
 
           <div>
             <label className="block text-sm font-semibold text-gray-700 mb-1.5">{t('wizard.serviceTitleLabel')}</label>
             <input type="text" value={title} disabled={locked} onChange={e => setTitle(e.target.value)} className={inputCls} />
           </div>
-
-          <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">{t('wizard.pricingTypeLabel')}</label>
-            <div className="flex bg-gray-100 rounded-xl p-1 gap-1">
-              {['fixed', 'hourly'].map(pt => (
-                <button key={pt} type="button" onClick={() => setPricingType(pt)}
-                  className={`flex-1 py-2 rounded-lg text-sm font-semibold transition-all ${pricingType === pt ? 'bg-white shadow-sm' : 'text-gray-500'}`}
-                  style={pricingType === pt ? { color: PRIMARY } : {}}>
-                  {pt === 'fixed' ? t('wizard.fixedPrice') : t('wizard.hourlyRate')}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {isStandalone ? (
-            <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">{t('wizard.serviceOptionsLabel')}</label>
-              <div className="flex flex-col gap-2">
-                {options.map((o, i) => (
-                  <div key={i} className="flex items-center gap-2">
-                    <input type="text" value={o.name} disabled={locked}
-                      onChange={e => setOptions(p => p.map((x, j) => j === i ? { ...x, name: e.target.value } : x))}
-                      className="flex-1 min-w-0 border border-gray-200 rounded-xl px-3 py-2.5 text-sm bg-gray-50 outline-none" />
-                    <div className="relative w-28 flex-shrink-0">
-                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">{CURRENCY}</span>
-                      <input type="number" min="0" inputMode="decimal" value={o.price}
-                        onChange={e => setOptions(p => p.map((x, j) => j === i ? { ...x, price: e.target.value } : x))}
-                        className="w-full border border-gray-200 rounded-xl pl-7 pr-2 py-2.5 text-sm bg-gray-50 outline-none" />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ) : (
-            <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-1.5">
-                {t('wizard.basePriceLabel')} {pricingType === 'hourly' && <span className="text-gray-400 font-normal text-xs">{t('wizard.basePricePerHour')}</span>}
-              </label>
-              <div className="relative">
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm font-medium">{CURRENCY}</span>
-                <input type="number" min="0" step="0.01" inputMode="decimal" value={basePrice}
-                  onChange={e => setBasePrice(e.target.value)} className={`${inputCls} pl-8`} />
-              </div>
-            </div>
-          )}
 
           <div>
             <label className="block text-sm font-semibold text-gray-700 mb-1.5">{t('wizard.descriptionFieldLabel')}</label>
@@ -2013,9 +1967,9 @@ export default function DashboardPage() {
         <CreateServiceWizard
           limits={limits}
           onClose={() => { setShowModal(false); fetchServices() }}
-          onSuccess={() => {
+          onSuccess={(msg) => {
             fetchServices()
-            addToast(t('dashboard.servicePublished'))
+            addToast(msg || t('dashboard.servicePublished'))
           }}
           addToast={addToast}
         />
@@ -2027,10 +1981,10 @@ export default function DashboardPage() {
           service={editing}
           onClose={() => setEditing(null)}
           onDelete={handleDeleteService}
-          onSaved={() => {
+          onSaved={(msg) => {
             setEditing(null)
             fetchServices()
-            addToast(t('dashboard.serviceSaved'))
+            addToast(msg || t('dashboard.serviceSaved'))
           }}
         />
       )}
