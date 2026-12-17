@@ -93,6 +93,12 @@ export default function LoginPage() {
   }
   const { t, i18n } = useTranslation()
 
+  // Already signed in: never show the sign-in form (e.g. after Back).
+  useEffect(() => {
+    if (localStorage.getItem('provider_token')) navigate(nextPath(), { replace: true })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
   const [step, setStep] = useState('credentials')
   const [form, setForm] = useState({ email: '', password: '' })
   const [otp, setOtp] = useState('')
@@ -200,7 +206,7 @@ export default function LoginPage() {
         localStorage.setItem('provider_user', JSON.stringify(data.user))
       }
 
-      navigate(nextPath())
+      navigate(nextPath(), { replace: true })
     } catch (err) {
       if (isUnverifiedError(err)) {
         setLoading(false)
@@ -264,7 +270,7 @@ export default function LoginPage() {
         localStorage.setItem('provider_user', JSON.stringify(data.user))
       }
 
-      navigate(nextPath())
+      navigate(nextPath(), { replace: true })
     } catch (err) {
       const msg = err.response?.data?.error || ''
       setError(

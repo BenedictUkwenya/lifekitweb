@@ -1,11 +1,11 @@
 import { useState, useEffect, useCallback, useRef, Fragment, useMemo } from 'react'
-import { useNavigate, Link } from 'react-router-dom'
+import { useNavigate, Link, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import axios from 'axios'
 import {
   Sparkles, LogOut, PlusCircle, Briefcase, Settings,
   ChevronRight, X, Upload, Loader2, CheckCircle2,
-  AlertCircle, ImageIcon, Tag, DollarSign, FileText,
+  AlertCircle, ImageIcon, Tag, Banknote, FileText,
   LayoutGrid, Clock, Eye, Pencil, MoreVertical,
   Plus, Trash2, LayoutDashboard, Calendar, ArrowLeftRight,
   TrendingUp, Users, Bell, ChevronDown, Menu,
@@ -1200,12 +1200,16 @@ function useStatusMaps() {
   const { t } = useTranslation()
   return useMemo(() => ({
     booking: {
-      pending:   { label: t('dashboard.statusPending'),   bg: 'bg-yellow-100', text: 'text-yellow-700' },
-      confirmed: { label: t('dashboard.statusConfirmed'), bg: 'bg-blue-100',   text: 'text-blue-700' },
-      completed: { label: t('dashboard.statusCompleted'), bg: 'bg-green-100',  text: 'text-green-700' },
-      cancelled: { label: t('dashboard.statusCancelled'), bg: 'bg-red-100',    text: 'text-red-600' },
-      disputed:  { label: t('dashboard.statusDisputed'),  bg: 'bg-orange-100', text: 'text-orange-700' },
-      overdue:   { label: t('dashboard.statusOverdue'),   bg: 'bg-red-100',    text: 'text-red-700' },
+      requested:             { label: t('dashboard.statusRequested'),             bg: 'bg-yellow-100', text: 'text-yellow-700' },
+      booked:                { label: t('dashboard.statusBooked'),                bg: 'bg-blue-100',   text: 'text-blue-700' },
+      awaiting_confirmation: { label: t('dashboard.statusAwaitingConfirmation'),  bg: 'bg-amber-100',  text: 'text-amber-700' },
+      completed:             { label: t('dashboard.statusCompleted'),             bg: 'bg-green-100',  text: 'text-green-700' },
+      cancelled:             { label: t('dashboard.statusCancelled'),             bg: 'bg-red-100',    text: 'text-red-600' },
+      late_cancelled:        { label: t('dashboard.statusLateCancelled'),         bg: 'bg-red-100',    text: 'text-red-600' },
+      disputed:              { label: t('dashboard.statusDisputed'),              bg: 'bg-orange-100', text: 'text-orange-700' },
+      refunded:              { label: t('dashboard.statusRefunded'),              bg: 'bg-gray-100',   text: 'text-gray-600' },
+      paid_out:              { label: t('dashboard.statusPaidOut'),               bg: 'bg-gray-100',   text: 'text-gray-600' },
+      overdue:               { label: t('dashboard.statusOverdue'),               bg: 'bg-red-100',    text: 'text-red-700' },
     },
     swap: {
       pending:   { label: t('dashboard.statusPending'),   bg: 'bg-yellow-100', text: 'text-yellow-700' },
@@ -1217,8 +1221,18 @@ function useStatusMaps() {
   }), [t])
 }
 
-const bookingStatus = (b) => (b.is_overdue ? 'overdue' : (b.status || '').toLowerCase())
-const money = (n) => `$${Number(n || 0).toFixed(2)}`
+// Mirrors my-mobile-app-backend/src/config/bookingStatus.js. Old rows and cached
+// responses may still carry the pre-rename values.
+const normalizeBookingStatus = (status) => {
+  const s = (status || '').toLowerCase()
+  if (s === 'pending') return 'requested'
+  if (s === 'confirmed' || s === 'accepted') return 'booked'
+  if (s === 'rejected' || s === 'declined') return 'cancelled'
+  return s
+}
+const bookingStatus = (b) => (b.is_overdue ? 'overdue' : normalizeBookingStatus(b.status))
+// Lari, like every other price here (this used to show a dollar sign).
+const money = (n) => `${CURRENCY}${Number(n || 0).toFixed(2)}`
 const priceText = (n) => `${CURRENCY}${Number(n || 0).toFixed(2)}`
 
 function Avatar({ name, src, size = 40 }) {
@@ -1257,7 +1271,7 @@ function OverviewTab({ profile, wallet, services, bookings, incomingSwaps, outgo
 
   const activeCount = services.filter(s => (s.status || '').toLowerCase() === 'active').length
   const completedJobs = bookings.filter(b => (b.status || '').toLowerCase() === 'completed').length
-  const pendingBookings = bookings.filter(b => (b.status || '').toLowerCase() === 'pending').length
+  const pendingBookings = bookings.filter(b => normalizeBookingStatus(b.status) === 'requested').length
   const pendingIncoming = incomingSwaps.filter(s => (s.status || '').toLowerCase() === 'pending').length
   const needsAction = pendingBookings + pendingIncoming
 
@@ -1341,7 +1355,7 @@ function OverviewTab({ profile, wallet, services, bookings, incomingSwaps, outgo
             {/* LifeKit doesn't take payments yet: clients pay providers directly,
                 so show what completed bookings earned instead of a wallet. */}
             <p className="text-xs font-bold uppercase tracking-wider text-white/70 flex items-center gap-2">
-              <DollarSign size={14} /> {t(wallet?.in_app_payments ? 'dashboard.walletBalance' : 'dashboard.earnedDirect')}
+              <Banknote size={14} /> {t(wallet?.in_app_payments ? 'dashboard.walletBalance' : 'dashboard.earnedDirect')}
             </p>
             <p className="text-3xl font-extrabold mt-2">
               {wallet?.in_app_payments
@@ -1423,9 +1437,9 @@ function BookingsTab({ bookings, loading, onAction }) {
 
   const filtered = bookings.filter((b) => {
     const s = bookingStatus(b)
-    if (filter === 'action') return s === 'pending'
-    if (filter === 'upcoming') return s === 'confirmed'
-    if (filter === 'past') return ['completed', 'cancelled', 'disputed', 'overdue'].includes(s)
+    if (filter === 'action') return s === 'requested'
+    if (filter === 'upcoming') return s === 'booked'
+    if (filter === 'past') return ['completed', 'cancelled', 'late_cancelled', 'refunded', 'paid_out', 'disputed', 'overdue'].includes(s)
     return true
   })
 
@@ -1500,9 +1514,9 @@ function BookingsTab({ bookings, loading, onAction }) {
                         {Number(b.total_price) > 0 ? priceText(b.total_price) : t('dashboard.skillSwap')}
                       </span>
                     </div>
-                    {s === 'pending' && (
+                    {s === 'requested' && (
                       <div className="flex gap-2 mt-4">
-                        <ActionButton busy={busyId === b.id} onClick={() => act(b, 'confirmed')}>
+                        <ActionButton busy={busyId === b.id} onClick={() => act(b, 'booked')}>
                           <CheckCircle2 size={13} /> {t('dashboard.accept')}
                         </ActionButton>
                         <ActionButton variant="danger" busy={busyId === b.id} onClick={() => act(b, 'cancelled')}>
@@ -1714,7 +1728,16 @@ export default function DashboardPage() {
   const navigate = useNavigate()
   const { t } = useTranslation()
 
-  const [activeTab, setActiveTab]             = useState('overview')
+  // The open section lives in the URL (?tab=swaps), so the browser's Back
+  // button steps back through sections instead of leaving the dashboard.
+  const [searchParams, setSearchParams] = useSearchParams()
+  const TABS = ['overview', 'services', 'bookings', 'swaps', 'settings']
+  const activeTab = TABS.includes(searchParams.get('tab')) ? searchParams.get('tab') : 'overview'
+  const setActiveTab = useCallback((tab) => {
+    if (tab === activeTab) return
+    setSearchParams(tab === 'overview' ? {} : { tab })
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }, [activeTab, setSearchParams])
   const [mobileOpen, setMobileOpen]           = useState(false)
   const [profile, setProfile]                 = useState(null)
   const [wallet, setWallet]                   = useState(null)
@@ -1734,11 +1757,11 @@ export default function DashboardPage() {
 
   useEffect(() => {
     const token = localStorage.getItem('provider_token')
-    if (!token) { navigate('/login'); return }
+    if (!token) { navigate('/login', { replace: true }); return }
     // Header + settings use the live profile (name, plan, preferences).
     api.get('/users/profile')
       .then(({ data }) => setProfile(data.profile || null))
-      .catch((err) => { if (err.response?.status === 401) navigate('/login') })
+      .catch((err) => { if (err.response?.status === 401) navigate('/login', { replace: true }) })
     api.get('/wallet').then(({ data }) => setWallet(data)).catch(() => {})
   }, [navigate])
 
@@ -1818,7 +1841,7 @@ export default function DashboardPage() {
   const handleBookingAction = useCallback(async (booking, status) => {
     try {
       await api.put(`/bookings/${booking.id}/status`, { status })
-      addToast(t(status === 'confirmed' ? 'dashboard.bookingAccepted' : 'dashboard.bookingDeclined'))
+      addToast(t(status === 'booked' ? 'dashboard.bookingAccepted' : 'dashboard.bookingDeclined'))
       await fetchBookings()
     } catch (err) {
       addToast(err.response?.data?.error || t('dashboard.actionFailed'), 'error')
@@ -1854,7 +1877,7 @@ export default function DashboardPage() {
     localStorage.removeItem('provider_token')
     localStorage.removeItem('provider_refresh_token')
     localStorage.removeItem('provider_user')
-    navigate('/login')
+    navigate('/login', { replace: true })
   }
 
   const displayName = profile?.full_name || t('dashboard.provider')

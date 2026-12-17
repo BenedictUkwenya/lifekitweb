@@ -109,6 +109,11 @@ export default function RegisterPage() {
   const [cooldown, setCooldown] = useState(0)
   const sendingRef = useRef(false)
 
+  // Already signed in: go straight to the dashboard (e.g. after Back).
+  useEffect(() => {
+    if (localStorage.getItem('provider_token')) navigate('/dashboard', { replace: true })
+  }, [navigate])
+
   useEffect(() => {
     if (cooldown <= 0) return undefined
     const id = setTimeout(() => setCooldown((c) => Math.max(0, c - 1)), 1000)
@@ -212,7 +217,7 @@ export default function RegisterPage() {
         localStorage.setItem('provider_user', JSON.stringify(data.user))
       }
 
-      navigate('/dashboard')
+      navigate('/dashboard', { replace: true })
     } catch (err) {
       const msg = err.response?.data?.error || ''
       setError(
