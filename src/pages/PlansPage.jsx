@@ -21,7 +21,6 @@ const FALLBACK_PLANS = {
   service_fee_percent: 5,
   bank_fee_percent: 3,
   commission_percent: 3,
-  commission_launch_days: 90,
   newcomer: [
     { id: 'free', monthly: 0, yearly: 0, groups_created: 2, features: ['join_groups', 'create_groups', 'book_helpers', 'skill_swap', 'explore_places'] },
     { id: 'plus', monthly: 12, yearly: 120, features: ['gracy_unlimited', 'settling_plan', 'unlimited_groups', 'early_events'] },
@@ -374,7 +373,7 @@ export default function PlansPage() {
               {t('plans.bankNote', { percent: plans.bank_fee_percent ?? 3 })}
             </p>
             <p className="mt-3 text-sm font-semibold text-gray-700 max-w-2xl mx-auto">
-              {t('plans.commissionNote', { percent: plans.commission_percent ?? 3, days: plans.commission_launch_days ?? 90 })}
+              {t('plans.commissionNote', { percent: plans.commission_percent ?? 3 })}
             </p>
           </section>
         </div>

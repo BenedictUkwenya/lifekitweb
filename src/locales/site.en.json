@@ -7,7 +7,7 @@
     "/skill-swap": ["Skill Swap on LifeKit — Share what you know", "Teach something you know, learn something you don't. No money involved."],
     "/georgia": ["LifeKit in Georgia — Launching first in Tbilisi", "LifeKit starts in Tbilisi. Tell us where you'd like it next."],
     "/trust": ["Trust & Safety at LifeKit · Verification, reports and protected payments", "How we check providers, how to report a problem and how protected payments work."],
-    "/providers": ["Become a Founding Provider · LifeKit", "Get found by people in Tbilisi who need what you offer. 3% commission for your first 90 days."],
+    "/providers": ["Become a Founding Provider · LifeKit", "Get found by people in Tbilisi who need what you offer. 3% commission on each successful booking."],
     "/providers/apply": ["Register as a Founding Provider · LifeKit", "Tell us about your service. We'll invite you to set up your profile and verify your identity."],
     "/guides": ["LifeKit Guides — Practical help for settling in Georgia", "Practical guides for moving to and living in Georgia."],
     "/guides/georgia-arrival-checklist": ["Georgia arrival checklist — before arrival, first week, first month · LifeKit", "What to sort out before you arrive, in your first week and in your first month."],
@@ -59,7 +59,7 @@
     "label": "Early access",
     "kicker": "Launching first in Tbilisi",
     "title": "Try *LifeKit* first.",
-    "pKicker": "3% commission · first 90 days",
+    "pKicker": "3% commission · every booking",
     "pTitle": "Offer a service? *Grow with us.*",
     "join": "Join the waitlist",
     "provider": "Become a provider",
@@ -88,7 +88,7 @@
     "eaTitle": "Get early access",
     "eaSub": "Takes a minute",
     "fpTitle": "Become a Founding Provider",
-    "fpSub": "3% commission for your first 90 days",
+    "fpSub": "3% commission on each successful booking",
     "cols": ["Explore", "LifeKit", "Company", "For providers"],
     "how": "How it works",
     "gracy": "Meet Gracy",
@@ -215,7 +215,7 @@
         "Sign up as a person or a business",
         "Quick identity check before you go live",
         "Your own hours and prices, in GEL",
-        "3% commission for your first 90 days. We'll tell you the rate after that before it applies."
+        "3% commission on each successful booking. No intro period, no automatic increase."
       ],
       "more": "Learn more",
       "eyebrow": "For Helpers and businesses",
@@ -232,7 +232,7 @@
       "hello": "Good morning",
       "now": "Now",
       "upcoming": "Upcoming",
-      "tile": { "day": "Fri", "time": "10:00", "hours": "Your hours", "rateTop": "Commission", "rate": "3%", "rateSub": "first 90 days" },
+      "tile": { "day": "Fri", "time": "10:00", "hours": "Your hours", "rateTop": "Commission", "rate": "3%", "rateSub": "per booking" },
       "verified": ["Identity verified", "Your listing is live"],
       "cal": ["Your hours", "Tue 10:00–14:00 · Thu all day"],
       "paid": "Paid through the app, in GEL",
@@ -242,7 +242,7 @@
         "r1": ["Interpreting", "bank appointment", "Fri 10:00"],
         "r2": ["Airport pickup", "2 bags", "Sat 08:30"],
         "r3": ["Document translation", "residency papers", "Mon 12:00"],
-        "comm": "Commission: 3% for your first 90 days"
+        "comm": "Commission: 3% per successful booking"
       }
     },
     "final": {
@@ -598,7 +598,7 @@
     "whyTitle": "Why join *now.*",
     "why": [
       ["Be there from day one", "Founding Providers are listed from launch, when people start searching."],
-      ["3% for your first 90 days", "3% commission for your first 90 days. We'll tell you the rate after that before it applies."],
+      ["3% per successful booking", "3% commission on each successful booking. No intro period, no automatic increase."],
       ["Your prices, in GEL", "You set your services, hours and prices."],
       ["Requests in one place", "Chat, agree details and get paid through the app."]
     ],
@@ -618,8 +618,8 @@
     "feesTitle": "Fees, *upfront.*",
     "fees": [
       "Signing up and creating a profile are free.",
-      "Founding Providers pay 3% commission for their first 90 days from approval.",
-      "We'll tell you the rate after that before it applies.",
+      "Providers pay a standard 3% commission on each successful booking.",
+      "No intro period and no automatic increase. We'll tell you before any change.",
       "Optional Helper plans will add extra tools. [See plans](/plans)."
     ],
     "faqTitle": "Provider *questions.*",
@@ -649,7 +649,7 @@
     "create": "Create provider account",
     "side": [
       ["Free to register", "Signing up and setting up your profile are free."],
-      ["3% for 90 days", "Founding Provider commission for your first 90 days."],
+      ["3% per booking", "Standard commission on each successful booking."],
       ["Verified later", "ID checks happen in the app, not in this form."]
     ]
   },

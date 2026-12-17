@@ -66,7 +66,7 @@
   "oneAccount": "One account, two sides: if you're a newcomer and a Helper, you hold one plan on each side. Helper Pro includes LifeKit Plus at no extra cost.",
   "feeNote": "Customers pay a {{percent}}% service fee at checkout. It's separate from these plans and applies on every plan.",
   "bankNote": "When paying by card in the app, the bank's {{percent}}% fee is added at checkout too.",
-  "commissionNote": "Helpers pay {{percent}}% commission on bookings for their first {{days}} days, on every plan.",
+  "commissionNote": "Helpers pay a standard {{percent}}% commission on each successful booking, on every plan.",
   "payByCard": "Pay by card",
   "checkoutSignIn": "Sign in to buy",
   "checkoutOpening": "Opening payment…",
