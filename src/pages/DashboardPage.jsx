@@ -205,7 +205,8 @@ function StatusBadge({ status, map }) {
 // One listing per main category. The provider picks suggested services (the
 // category's sub-categories) or adds custom ones; each has its own price in
 // GEL, a pricing unit and an optional short note.
-const OPTION_UNITS = ['service', 'hour', 'session']
+// Fixed price or per hour (an older "per session" shows as fixed).
+const OPTION_UNITS = ['service', 'hour']
 let optionSeq = 0
 const newOption = (o = {}) => ({
   key: `o${++optionSeq}`,
@@ -355,6 +356,80 @@ function ServiceOptionsEditor({ options, setOptions, suggestions, locked, onChan
   )
 }
 
+// ── Weekly availability (same schedule the app edits) ────────────────────────
+const WEEK_DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+const defaultWeek = () => WEEK_DAYS.map((day, i) => ({
+  day, active: false, start: i < 5 ? '09:00' : '10:00', end: i < 5 ? '17:00' : '15:00',
+}))
+
+/** The provider's saved week, or the default one. */
+async function loadSchedule(providerId) {
+  const week = defaultWeek()
+  if (!providerId) return week
+  try {
+    const { data } = await api.get(`/users/schedule/${providerId}`)
+    for (const row of data?.schedule || []) {
+      const d = week.find(w => w.day === row.day_of_week)
+      if (!d) continue
+      d.active = !!row.is_active
+      if (row.start_time) d.start = String(row.start_time).slice(0, 5)
+      if (row.end_time) d.end = String(row.end_time).slice(0, 5)
+    }
+  } catch { /* keep the default week */ }
+  return week
+}
+
+/** First active day whose hours don't make sense, or null. */
+const badHours = (week) => week.find(d => d.active && !(d.start < d.end)) || null
+
+function AvailabilityEditor({ week, setWeek, onChange }) {
+  const { t, i18n } = useTranslation()
+  // 1 Jan 2024 was a Monday: day names in the visitor's language.
+  const dayName = (i) => new Date(2024, 0, 1 + i).toLocaleDateString(i18n.language, { weekday: 'short' })
+  const update = (i, patch) => { onChange?.(); setWeek(w => w.map((d, j) => j === i ? { ...d, ...patch } : d)) }
+  const weekdays = () => { onChange?.(); setWeek(w => w.map((d, i) => ({ ...d, active: i < 5, start: '09:00', end: '17:00' }))) }
+  const timeCls = 'border border-gray-200 rounded-lg px-2 py-1.5 text-sm bg-gray-50 outline-none focus:border-gray-400 transition w-[6.5rem]'
+
+  return (
+    <div className="flex flex-col gap-2.5">
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <label className="block text-sm font-semibold text-gray-700">{t('wizard.availabilityLabel')}</label>
+          <p className="text-xs text-gray-500 mt-0.5">{t('wizard.availabilityHint')}</p>
+        </div>
+        <button type="button" onClick={weekdays}
+          className="flex-shrink-0 text-[11px] font-bold px-2.5 py-1.5 rounded-lg hover:opacity-80 transition"
+          style={{ color: PRIMARY, backgroundColor: `${PRIMARY}10` }}>
+          {t('wizard.weekdaysPreset')}
+        </button>
+      </div>
+      <div className="rounded-2xl border border-gray-200 divide-y divide-gray-100 overflow-hidden">
+        {week.map((d, i) => (
+          <div key={d.day} className={`flex items-center gap-3 px-3 py-2.5 transition-colors ${d.active ? 'bg-white' : 'bg-gray-50/70'}`}>
+            <button type="button" role="switch" aria-checked={d.active} aria-label={dayName(i)}
+              onClick={() => update(i, { active: !d.active })}
+              className={`relative w-9 h-5 rounded-full transition-colors duration-200 flex-shrink-0 ${d.active ? '' : 'bg-gray-300'}`}
+              style={d.active ? { backgroundColor: PRIMARY } : {}}>
+              <span className="absolute top-0.5 left-0 w-4 h-4 bg-white rounded-full shadow-sm transition-transform duration-200"
+                style={{ transform: d.active ? 'translateX(18px)' : 'translateX(2px)' }} />
+            </button>
+            <span className={`w-12 text-sm font-semibold capitalize ${d.active ? 'text-gray-900' : 'text-gray-400'}`}>{dayName(i)}</span>
+            {d.active ? (
+              <div className="flex items-center gap-1.5 ml-auto">
+                <input type="time" value={d.start} aria-label={t('wizard.startTime')} onChange={e => update(i, { start: e.target.value })} className={timeCls} />
+                <span className="text-gray-400 text-xs">–</span>
+                <input type="time" value={d.end} aria-label={t('wizard.endTime')} onChange={e => update(i, { end: e.target.value })} className={timeCls} />
+              </div>
+            ) : (
+              <span className="ml-auto text-xs text-gray-400">{t('wizard.closed')}</span>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 /** A category's sub-categories, used as suggested services. */
 async function loadSuggestions(categoryId) {
   if (!categoryId) return []
@@ -385,6 +460,7 @@ function CreateServiceWizard({ onClose, onSuccess, addToast, limits }) {
   const [description, setDescription]  = useState('')
   const [serviceType, setServiceType]   = useState('Home Service (HS)')
   const [options, setOptions]           = useState([])
+  const [week, setWeek]                 = useState(defaultWeek)
   const [imageFiles, setImageFiles]     = useState([])
   const [saveLabel, setSaveLabel]       = useState('')
   const fileRef = useRef()
@@ -420,6 +496,7 @@ function CreateServiceWizard({ onClose, onSuccess, addToast, limits }) {
       ])
       const svc = (data.services || [])[0]
       if (!svc) throw new Error(t('wizard.failedCreateService'))
+      setWeek(await loadSchedule(svc.provider_id))
       setSelectedMain(cat)
       setDraftService(svc)
       setSuggestions(subs)
@@ -487,6 +564,8 @@ function CreateServiceWizard({ onClose, onSuccess, addToast, limits }) {
     if (!title.trim()) return setError(t('wizard.serviceTitleRequired'))
     const built = buildOptions(options, t)
     if (built.error) return setError(built.error)
+    const bad = badHours(week)
+    if (bad) return setError(t('wizard.invalidHours'))
     setError('')
     setStep('saving')
     try {
@@ -511,6 +590,7 @@ function CreateServiceWizard({ onClose, onSuccess, addToast, limits }) {
         service_type:    serviceType,
         status:          'active',
         service_options: built.options,
+        availability:    week,
         ...(imageUrls.length ? { image_urls: imageUrls } : {}),
       })
       setStep('done')
@@ -721,6 +801,8 @@ function CreateServiceWizard({ onClose, onSuccess, addToast, limits }) {
                 </div>
               </div>
 
+              <AvailabilityEditor week={week} setWeek={setWeek} onChange={() => setError('')} />
+
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-1.5">
                   {t('wizard.serviceImageLabel')}
@@ -853,10 +935,13 @@ function EditServiceModal({ service, onClose, onSaved, onDelete }) {
   // no limit). Price changes never count, so prices stay editable.
   const [editLimit, setEditLimit] = useState(0)
   const [suggestions, setSuggestions] = useState([])
+  const [week, setWeek] = useState(defaultWeek)
+  const [savedWeek, setSavedWeek] = useState(null) // as loaded, to spot changes
   useEffect(() => {
     api.get('/settings').then(({ data }) => setEditLimit(Number(data?.settings?.service_edit_limit) || 0)).catch(() => {})
     loadSuggestions(service.category_id).then(setSuggestions)
-  }, [service.category_id])
+    loadSchedule(service.provider_id).then(w => { setWeek(w); setSavedWeek(JSON.stringify(w)) })
+  }, [service.category_id, service.provider_id])
   const editsLeft = Math.max(0, editLimit - (service.edit_count || 0))
   const locked = !isSetup && editLimit > 0 && editsLeft === 0
 
@@ -911,6 +996,10 @@ function EditServiceModal({ service, onClose, onSaved, onDelete }) {
       : buildOptions(options, t)
     if (built.error) return setError(built.error)
 
+    const weekChanged = savedWeek !== null && JSON.stringify(week) !== savedWeek
+    if (weekChanged && badHours(week)) return setError(t('wizard.invalidHours'))
+    // The schedule never uses up an edit, so it rides along with any save.
+    const schedule = weekChanged ? { availability: week } : {}
     const optionsChanged = JSON.stringify(built.options) !== originalOptions
     const detailsChanged =
       title.trim() !== (service.title || '') ||
@@ -919,7 +1008,7 @@ function EditServiceModal({ service, onClose, onSaved, onDelete }) {
       newImages.length > 0 ||
       existingImages.length !== (service.image_urls || []).length ||
       optionsChanged
-    if (!detailsChanged && !statusChanged) return onClose()
+    if (!detailsChanged && !statusChanged && !weekChanged) return onClose()
 
     setError('')
     setSaving(true)
@@ -927,7 +1016,7 @@ function EditServiceModal({ service, onClose, onSaved, onDelete }) {
       let data
       if (!detailsChanged) {
         // A visibility-only change doesn't use up an edit.
-        ({ data } = await api.put(`/services/${service.id}`, { status: nextStatus }))
+        ({ data } = await api.put(`/services/${service.id}`, { status: nextStatus, ...schedule }))
       } else if (locked) {
         // Out of edits: only prices can change (they never count as an edit).
         ({ data } = await api.put(`/services/${service.id}`, {
@@ -935,6 +1024,7 @@ function EditServiceModal({ service, onClose, onSaved, onDelete }) {
           pricing_type: built.pricingType,
           status: nextStatus,
           service_options: built.options,
+          ...schedule,
         }))
       } else {
         const uploaded = []
@@ -953,6 +1043,7 @@ function EditServiceModal({ service, onClose, onSaved, onDelete }) {
           status: nextStatus,
           image_urls: [...existingImages, ...uploaded],
           service_options: built.options,
+          ...schedule,
         }))
       }
       onSaved(savedMessage(data, t, null))
@@ -1016,6 +1107,8 @@ function EditServiceModal({ service, onClose, onSaved, onDelete }) {
               ))}
             </div>
           </div>
+
+          <AvailabilityEditor week={week} setWeek={setWeek} onChange={() => setError('')} />
 
           <div>
             <label className="block text-sm font-semibold text-gray-700 mb-2">
