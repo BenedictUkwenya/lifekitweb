@@ -2,7 +2,7 @@
  * "Have a service to offer?" in real 3D (three.js), loaded lazily by
  * sections/Helper3D.jsx. A phone runs the LifeKit Helper app; glossy objects
  * around it stand for what Helpers get: a verified shield, their own hours,
- * GEL paid directly, the 3% Founding rate. A request card (HTML, so its text
+ * GEL paid directly, the 0% launch commission. A request card (HTML, so its text
  * stays crisp) pops out of the phone, is accepted and drops back in, and the
  * screen updates. Scroll assembles the scene; the pointer tilts it; hovering a
  * point on the left brings its object forward.
