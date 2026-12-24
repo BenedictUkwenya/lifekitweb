@@ -39,6 +39,10 @@ html[data-theme=dark] body.lk-body {
   .fmail { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; color: var(--mute); text-decoration: none; font-size: 14px; }
   .fmail .ms { font-size: 18px; color: var(--gold); }
   .fmail:hover { color: var(--ink); }
+  .fphone { margin-top: 8px; }
+  .fco { margin-top: 14px; font-style: normal; font-size: 12.5px; line-height: 1.6; color: var(--mute); max-width: 34ch; }
+  .fco b { color: var(--ink); font-weight: 600; }
+  .cobox { line-height: 1.65; }
   .flinks2 { margin-top: 18px; font-size: 14.5px; color: var(--dim); }
   .flinks2 a, .lead a, .box p a, .tnote a, .checks a, .cli p a, .qa p a, .gnote a, .perk a, .story a, .sres p a, .pnote a { color: var(--gold); font-weight: 600; text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
   .lnk { background: none; border: 0; padding: 0; cursor: pointer; color: var(--gold); font: 600 15px Inter, sans-serif; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }

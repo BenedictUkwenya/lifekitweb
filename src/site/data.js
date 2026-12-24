@@ -92,3 +92,11 @@ export const SWAP_IDEAS = [
 ]
 
 export const CONTACT_EMAIL = 'hello@lifekithub.com'
+
+/** The legal entity behind LifeKit (registry wording; Flitt and Apple compare it). */
+export const COMPANY = {
+  name: 'Rosclan LLC',
+  idCode: '400486755',
+  phone: '+995 574 007 342',
+  phoneHref: 'tel:+995574007342',
+}

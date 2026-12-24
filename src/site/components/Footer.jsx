@@ -4,7 +4,7 @@ import { Rich, useCopy } from '../lib/copy'
 import { track } from '../lib/api'
 import { getLenis } from '../lib/lenis'
 import { reduce } from '../lib/env'
-import { CATS, CONTACT_EMAIL } from '../data'
+import { CATS, COMPANY, CONTACT_EMAIL } from '../data'
 import { Logo, Mark } from './Logo'
 import { Ic } from './ui'
 import { openConsent } from '../lib/analytics'
@@ -73,6 +73,11 @@ export default function Footer() {
             <Link className="logo" to="/" aria-label={n.homeLabel}><Logo /></Link>
             <p>{c.tagline}</p>
             <a className="fmail" href={`mailto:${CONTACT_EMAIL}`}><Ic n="mail" />{CONTACT_EMAIL}</a>
+            <a className="fmail fphone" href={COMPANY.phoneHref}><Ic n="call" />{COMPANY.phone}</a>
+            <address className="fco">
+              <b>{COMPANY.name}</b> · {c.idCode} {COMPANY.idCode}<br />
+              {c.address}
+            </address>
           </div>
           <nav className="fcols" aria-label="Footer">
             {cols.map((links, i) => (

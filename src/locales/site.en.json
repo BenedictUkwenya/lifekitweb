@@ -81,6 +81,8 @@
     "cityCta": "Tell us where",
     "emailUs": "Email us",
     "company": "© 2026 LifeKit · Rosclan LLC · Tbilisi, Georgia",
+    "idCode": "ID code",
+    "address": "Georgia, Tbilisi, Gldani district, Niko Ketskhoveli str, N16, entrance N1, floor 10, apt. N58",
     "credits": "Drone footage from Pexels. Photos from Unsplash. App screens are samples.",
     "kicker": "Launching first in Tbilisi",
     "ctaTitle": "Settling in Georgia? *We've got you.*",
@@ -766,6 +768,8 @@
     "doneTitle": "Thanks, your message is on its way.",
     "done": "We'll reply by email.",
     "emailUs": "Prefer email?",
+    "callUs": "Call us",
+    "companyTitle": "Company details",
     "app": "Already using the app? You can contact support from your profile.",
     "urgent": "If someone is in danger right now, call 112."
   },

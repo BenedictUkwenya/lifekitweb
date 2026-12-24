@@ -1,6 +1,6 @@
 import { Link, useSearchParams } from 'react-router-dom'
 import { Rich, useCopy, useMeta } from '../lib/copy'
-import { CONTACT_EMAIL } from '../data'
+import { COMPANY, CONTACT_EMAIL } from '../data'
 import WaitlistForm from '../components/WaitlistForm'
 import { CityRequestForm, ContactForm, ServiceRequestForm } from '../components/Forms'
 import { Ic, Page, PageHead } from '../components/ui'
@@ -43,6 +43,10 @@ export function ContactPage() {
           <div className="rv"><ContactForm /></div>
           <div className="stack">
             <div className="box rv"><Ic n="mail" /><h3>{c.emailUs}</h3><p><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p></div>
+            <div className="box rv"><Ic n="call" /><h3>{c.callUs}</h3><p><a href={COMPANY.phoneHref}>{COMPANY.phone}</a></p></div>
+            <div className="box rv"><Ic n="apartment" /><h3>{c.companyTitle}</h3>
+              <p className="cobox"><b>{COMPANY.name}</b><br />{all.footer.idCode} {COMPANY.idCode}<br />{all.footer.address}</p>
+            </div>
             <div className="box rv"><Ic n="smartphone" /><p>{c.app}</p></div>
             <div className="box tint rv"><Ic n="emergency" /><p>{c.urgent}</p></div>
           </div>
