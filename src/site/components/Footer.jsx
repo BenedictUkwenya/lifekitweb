@@ -39,7 +39,7 @@ export default function Footer() {
 
   const cols = [
     CATS.map((x) => [`/explore/${x.slug}`, all.cats[x.slug].name]),
-    [['/how-it-works', c.how], ['/gracy', c.gracy], ['/skill-swap', c.swap], ['/georgia', c.georgia], ['/guides', c.guides], ['/faq', c.faq]],
+    [['/how-it-works', c.how], ['/gracy', c.gracy], ['/skill-swap', c.swap], ['/georgia', c.georgia], ['/guides', c.guides], ['/prices', c.prices], ['/faq', c.faq]],
     [['/about', c.about], ['/trust', c.trust], ['/contact', c.contact], ['/plans', c.plans]],
     [['/providers', c.providers], ['/providers/apply', c.apply], ['/login', c.login]],
   ]

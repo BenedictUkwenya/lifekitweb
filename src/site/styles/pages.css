@@ -270,3 +270,34 @@ html[data-theme=dark] body.lk-body {
 
 /* Each page fades in (opacity only: a transform here would break the pinned scenes). */
 @keyframes lk-pagein { from { opacity: 0; } }
+
+/* /prices: worked example, cancellation list and the live price cards. */
+:where(body.lk-body) {
+  .pex { margin: 18px 0 0; display: grid; gap: 2px; }
+  .pex > div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .pex dt { color: var(--mute); }
+  .pex dd { margin: 0; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .pex .tot { border-bottom: 0; }
+  .pex .tot dt, .pex .tot dd { color: var(--ink); font-weight: 700; font-size: 18px; }
+  .pricespage .gnote.ico { display: flex; gap: 8px; align-items: flex-start; }
+  .pricespage .gnote.ico .ms { font-size: 18px; color: var(--acc); margin-top: 2px; }
+  .pcancel { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 14px; }
+  .pcancel li { display: flex; gap: 12px; align-items: flex-start; }
+  .pcancel .ms { flex: none; width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; font-size: 20px; background: var(--tint); color: var(--acc); }
+  .pcancel b { display: block; color: var(--ink); font-weight: 600; }
+  .pcancel span { color: var(--mute); font-size: 15px; }
+  .pcats { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 22px; }
+  .plist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .pcard { display: flex; flex-direction: column; border-radius: 22px; padding: 20px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line), var(--sh1); min-width: 0; }
+  .pcat { align-self: flex-start; font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--tint); color: var(--acc); }
+  .pcard h3 { margin: 12px 0 4px; font-size: 16.5px; line-height: 1.35; color: var(--ink); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .pby { margin: 0; color: var(--dim); font-size: 14px; }
+  .pprice { margin-top: auto; padding-top: 16px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+  .pprice b { font: 700 22px Unbounded, sans-serif; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .pprice b small { font: 500 13px Inter, sans-serif; color: var(--mute); }
+  .pprice span { font-size: 13.5px; color: var(--mute); }
+  .pprice .swap { display: inline-flex; align-items: center; gap: 6px; font: 600 15px Inter, sans-serif; color: var(--acc); }
+  .pmore { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 24px; }
+  @media (max-width: 960px) { .plist { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .plist { grid-template-columns: 1fr; } }
+}

@@ -87,7 +87,7 @@ const faqItems = (idx) => idx.map((i) => s.faq.items[i])
 const nav = `<nav>${link('/', 'LifeKit')} · ${link('/explore', s.nav.explore)} · ${link('/how-it-works', s.nav.how)} · ${link('/guides', s.nav.guides)} · ${link('/providers', s.nav.providers)} · ${link('/early-access', s.nav.cta)}</nav>`
 const f = s.footer
 const footer = `<footer><p>${esc(f.tagline)}</p>
-<p>${[['/about', f.about], ['/contact', f.contact], ['/providers', f.providers], ['/guides', f.guides], ['/faq', f.faq], ['/trust', f.trust], ['/plans', f.plans], ['/privacy', f.privacy], ['/terms', f.terms]].map(([h, t]) => link(h, t)).join(' · ')}</p>
+<p>${[['/about', f.about], ['/contact', f.contact], ['/providers', f.providers], ['/guides', f.guides], ['/faq', f.faq], ['/prices', f.prices], ['/trust', f.trust], ['/plans', f.plans], ['/privacy', f.privacy], ['/terms', f.terms]].map(([h, t]) => link(h, t)).join(' · ')}</p>
 <p>${esc(f.cityQ)} ${link('/request?type=city', f.cityCta)}</p>
 <p>${esc(f.company)}. Contact: <a href="mailto:${EMAIL}">${EMAIL}</a></p></footer>`
 const page = (body) => `${nav}<main>${body}</main>${footer}`
@@ -126,6 +126,9 @@ ${sec(C.other, catLinks(CATS.filter((x) => x !== slug)) + p(C.request))}`),
   }
 }
 
+// Prices page: the fee % is a live setting; the prerendered copy shows the default 5%.
+const pr = s.prices
+const fill = (v) => String(v).replace(/\{\{fee\}\}/g, '5')
 const hp = s.howPage
 const gp = s.gracyPage
 const sp = s.swapPage
@@ -200,6 +203,11 @@ const website_pages = [
     trail: [['/faq', f.faq]],
     faq: s.faq.items,
     body: page(`${head(s.faq.title, s.faq.lead)}${pairs(s.faq.items)}${sec(s.faq.more, p(s.faq.moreLead) + `<p>${link('/contact', s.common.contactUs)}</p>`)}`),
+  },
+  {
+    path: '/prices',
+    trail: [['/prices', f.prices]],
+    body: page(`${head(plain(pr.title), fill(pr.lead))}${sec(pr.howTitle, pr.how.map(([t, d]) => `<h3>${esc(fill(t))}</h3>${p(fill(d))}`).join(''))}${sec(pr.exTitle, list([`${pr.exService}: 100 ₾`, `${fill(pr.exFee)}: 5 ₾`, `${pr.exTotal}: 105 ₾`]) + p(pr.exNote))}${sec(pr.cancelTitle, pairs(pr.cancel) + p(plain(pr.cancelMore)) + `<p>${link('/terms', f.terms)}</p>`)}${sec(pr.listTitle, p(pr.listLead) + `<p>${link('/services', pr.fullList)}</p>`)}`),
   },
   {
     path: '/about',

@@ -25,7 +25,8 @@ i18n
     fallbackLng: 'en',
     supportedLngs: ['en', 'ka', 'ru'],
     detection: {
-      order: ['localStorage', 'navigator'],
+      order: ['querystring', 'localStorage', 'navigator'],
+      lookupQuerystring: 'lng',
       caches: ['localStorage'],
       lookupLocalStorage: 'lifekit_lang',
     },

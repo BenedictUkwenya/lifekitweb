@@ -12,6 +12,7 @@
     "/guides": ["LifeKit Guides — Practical help for settling in Georgia", "Practical guides for moving to and living in Georgia."],
     "/guides/georgia-arrival-checklist": ["Georgia arrival checklist — before arrival, first week, first month · LifeKit", "What to sort out before you arrive, in your first week and in your first month."],
     "/faq": ["LifeKit FAQ", "Where LifeKit works, how providers are checked, how payments work and how to offer a service."],
+    "/prices": ["Services and prices · LifeKit", "Live prices for services on LifeKit in Georgia, in GEL. You pay the provider directly; LifeKit charges a 5% booking fee by card."],
     "/about": ["About LifeKit", "Why we're building LifeKit, and who's behind it."],
     "/contact": ["Contact LifeKit", "Questions, problems or partnerships: send us a message."],
     "/early-access": ["Get early access to LifeKit · Join the waitlist", "Join the LifeKit waitlist and hear first when we open in Tbilisi. It's free."],
@@ -75,6 +76,7 @@
     "faq": "FAQs",
     "trust": "Trust & Safety",
     "plans": "Plans",
+    "prices": "Services & prices",
     "privacy": "Privacy",
     "terms": "Terms",
     "cityQ": "Want LifeKit in your city?",
@@ -807,5 +809,66 @@
     "decline": "Decline",
     "more": "Privacy policy",
     "label": "Cookie choice"
+  },
+  "prices": {
+    "title": "Services and *prices*",
+    "lead": "Every service on LifeKit shows its price up front, in Georgian lari (GEL). You pay the provider directly, plus a {{fee}}% LifeKit booking fee by card.",
+    "jump": "See live prices",
+    "howTitle": "How pricing works",
+    "how": [
+      [
+        "The provider sets the price",
+        "Each listing shows what is included, how long it takes and the price, per service or per hour. You pay it to the provider directly, in cash or by bank transfer, as you choose when you book."
+      ],
+      [
+        "A {{fee}}% LifeKit booking fee",
+        "LifeKit’s booking fee is {{fee}}% of the service price, shown before you pay. It is paid by card, Apple Pay or Google Pay through Flitt (Tpay LLC, TBC Bank group)."
+      ],
+      [
+        "Reserved first, taken after",
+        "The fee is only reserved on your card when you book. It is taken once the service is done: when you confirm it, or 48 hours after the booking time if you haven’t opened a dispute."
+      ]
+    ],
+    "exTitle": "Example: a 100 ₾ service",
+    "exService": "Service price, paid to the provider",
+    "exFee": "LifeKit booking fee ({{fee}}%), by card",
+    "exTotal": "Total",
+    "exNote": "No other fees. LifeKit never holds the service price.",
+    "cancelTitle": "If plans change",
+    "cancel": [
+      [
+        "You cancel 24+ hours before",
+        "The reservation is released. You are not charged."
+      ],
+      [
+        "You cancel less than 24 hours before",
+        "The booking fee is charged and not refunded."
+      ],
+      [
+        "The provider cancels or doesn’t come",
+        "The reservation is released, or the fee is refunded in full."
+      ],
+      [
+        "Something went wrong",
+        "Open a dispute in the app within 48 hours."
+      ]
+    ],
+    "cancelMore": "Full details are in our [Terms of Service](/terms).",
+    "listTitle": "Services you can book now",
+    "listLead": "Live listings from providers in Georgia, with the price and the booking fee for each.",
+    "filter": "Filter by category",
+    "all": "All",
+    "perHour": "hour",
+    "by": "by {{name}}",
+    "feeLine": "+ {{amount}} booking fee",
+    "feeHourly": "+ {{fee}}% booking fee",
+    "swap": "Skill swap, no price",
+    "loading": "Loading services…",
+    "error": "We couldn’t load the services right now.",
+    "showMore": "Show all {{n}}",
+    "fullList": "Full service directory",
+    "ctaTitle": "Book in the LifeKit *app*",
+    "ctaLead": "Bookings, payments of the booking fee and chat with providers all happen in the app.",
+    "offer": "Offer a service"
   }
 }
