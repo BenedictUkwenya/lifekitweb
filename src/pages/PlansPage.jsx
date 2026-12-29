@@ -77,7 +77,7 @@ async function startCheckout({ side, tier, yearly, lang }) {
   })
   if (r.status === 401) return { login: true }
   const data = await r.json().catch(() => ({}))
-  if (!r.ok || !data.checkout_url) return { error: data.error || true }
+  if (!r.ok || !data.checkout_url) return { error: data.code || true }
   return { url: data.checkout_url }
 }
 
@@ -85,17 +85,17 @@ function PlanCard({ side, plan, previous, yearly, paidOn, buyOn, index }) {
   const { t, i18n } = useTranslation()
   const navigate = useNavigate()
   const [busy, setBusy] = useState(false)
-  const [failed, setFailed] = useState(false)
+  const [failed, setFailed] = useState(null) // message key
   const buy = async () => {
     setBusy(true)
-    setFailed(false)
+    setFailed(null)
     try {
       const res = await startCheckout({ side, tier: plan.id, yearly, lang: i18n.language?.slice(0, 2) })
       if (res.login) return navigate(`/login?next=${encodeURIComponent('/plans#' + (side === 'helper' ? 'helpers' : 'newcomers'))}`)
       if (res.url) { window.location.href = res.url; return }
-      setFailed(true)
+      setFailed(res.error === 'verification_required' ? 'checkoutVerify' : 'checkoutError')
     } catch {
-      setFailed(true)
+      setFailed('checkoutError')
     } finally {
       setBusy(false)
     }
@@ -191,7 +191,7 @@ function PlanCard({ side, plan, previous, yearly, paidOn, buyOn, index }) {
           >
             {busy ? t('plans.checkoutOpening') : `${t('plans.payByCard')} · ${money(price)}`}
           </button>
-          {failed && <p className="mt-2 text-xs font-semibold text-red-600 text-center">{t('plans.checkoutError')}</p>}
+          {failed && <p className="mt-2 text-xs font-semibold text-red-600 text-center">{t(`plans.${failed}`)}</p>}
         </>
       ) : (
         <span

@@ -74,5 +74,6 @@
   "checkoutPaid": "Payment received. Your {{name}} plan is active until {{date}}. Open the LifeKit app to use it.",
   "checkoutDeclined": "The payment did not go through. No money was taken.",
   "checkoutError": "Something went wrong. Please try again.",
+  "checkoutVerify": "Please verify your account in the LifeKit app first, then come back here to pay.",
   "checkoutNote": "Secure card payment by Flitt (TBC). You pay for one period at a time. Nothing renews automatically; we email you before it ends."
 }
