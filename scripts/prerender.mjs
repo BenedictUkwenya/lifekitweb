@@ -233,8 +233,8 @@ const website_pages = [
 
 // ── Plans and legal pages (their own React pages, outside the website layout) ──
 const PLAN_LIST = {
-  newcomer: [['lifekitFree', 0, null, ['join_groups', 'create_groups', 'book_helpers', 'skill_swap', 'explore_places']], ['lifekitPlus', 12, null, ['gracy_unlimited', 'settling_plan', 'unlimited_groups', 'early_events']]],
-  helper: [['helperFree', 0, 1, ['community', 'helper_profile', 'reviews']], ['helperPlus', 15, 3, ['booking_insights', 'gracy_listings']], ['helperPro', 39, 'Unlimited', ['featured_spot', 'early_tools', 'lifekit_plus_included']]],
+  newcomer: [['lifekitFree', 0, null, ['join_groups', 'create_groups', 'book_helpers', 'skill_swap', 'explore_places']], ['lifekitPlus', 12, null, ['gracy_unlimited', 'unlimited_groups']]],
+  helper: [['helperFree', 0, 1, ['community', 'helper_profile', 'reviews']], ['helperPlus', 15, 3, ['gracy_listings']], ['helperPro', 39, 'Unlimited', ['featured_spot', 'lifekit_plus_included']]],
 }
 const planHtml = (side) => PLAN_LIST[side].map(([k, price, listings, feats]) => `<h3>${esc(pl.names[k])}: ${price ? `${price} GEL / month (${price * 10} GEL / year)` : 'Free'}</h3><p>${esc(pl.tags[k])}</p>${listings ? `<p>Listings: ${listings}</p>` : ''}<ul>${feats.map((x) => `<li>${esc(pl.features[x].replace('{{count}}', '2'))}</li>`).join('')}</ul>`).join('')
 const plansBody = page(`<header><h1>${esc(pl.title)}</h1><p>${esc(pl.subtitle)}</p><p>${esc(pl.comingSoon)}</p></header>

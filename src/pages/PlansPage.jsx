@@ -23,12 +23,12 @@ const FALLBACK_PLANS = {
   commission_percent: 3,
   newcomer: [
     { id: 'free', monthly: 0, yearly: 0, groups_created: 2, features: ['join_groups', 'create_groups', 'book_helpers', 'skill_swap', 'explore_places'] },
-    { id: 'plus', monthly: 12, yearly: 120, features: ['gracy_unlimited', 'settling_plan', 'unlimited_groups', 'early_events'] },
+    { id: 'plus', monthly: 12, yearly: 120, features: ['gracy_unlimited', 'unlimited_groups'] },
   ],
   helper: [
     { id: 'free', monthly: 0, yearly: 0, listings: 1, features: ['community', 'helper_profile', 'reviews'] },
-    { id: 'plus', monthly: 15, yearly: 150, listings: 3, popular: true, features: ['booking_insights', 'gracy_listings'] },
-    { id: 'pro', monthly: 39, yearly: 390, listings: null, includes_lifekit_plus: true, features: ['featured_spot', 'early_tools', 'lifekit_plus_included'] },
+    { id: 'plus', monthly: 15, yearly: 150, listings: 3, popular: true, features: ['gracy_listings'] },
+    { id: 'pro', monthly: 39, yearly: 390, listings: null, includes_lifekit_plus: true, features: ['featured_spot', 'lifekit_plus_included'] },
   ],
   always_free: ['verification', 'reviews', 'fair_price_checks'],
 }
