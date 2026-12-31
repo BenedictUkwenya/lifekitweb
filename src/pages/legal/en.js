@@ -170,7 +170,7 @@ export const terms = {
     },
     {
       h: '3. Our role',
-      p: 'LifeKit is a marketplace. Services listed on LifeKit are provided by independent service providers (“Providers”), not by Rosclan. When you book a service, the contract for that service is between you and the Provider. Rosclan is not a party to that contract and does not employ Providers.',
+      p: 'LifeKit is an online platform that connects customers with independent service providers. Services listed on LifeKit are provided by independent service providers (“Providers”), not by Rosclan. When you book a service, the contract for that service is between you and the Provider. Rosclan is not a party to that contract and does not employ Providers.',
       after: 'We verify Providers (section 6), review listings and act on reports, but we cannot guarantee the quality or result of any service. Rosclan is not responsible for how a service is performed, except as stated in these Terms or as required by Georgian law.',
     },
     {
