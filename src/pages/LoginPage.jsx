@@ -78,6 +78,21 @@ function OtpInput({ value, onChange, disabled }) {
   )
 }
 
+/** Where a sign-in without ?next= leads: customers book, providers manage. */
+async function homePath() {
+  const headers = { Authorization: `Bearer ${localStorage.getItem('provider_token')}` }
+  const get = (path) => axios.get(`${API}${path}`, { headers, timeout: 8000 }).then((r) => r.data)
+  try {
+    const { profile } = await get('/users/profile')
+    if (!profile || profile.is_service_provider) return '/dashboard'
+    // Someone with listings is a provider even when the flag was never set.
+    const { services } = await get('/services/my-services')
+    return services?.length ? '/dashboard' : '/book'
+  } catch {
+    return '/dashboard' // it renews or ends an old session itself
+  }
+}
+
 function isUnverifiedError(err) {
   const data = err.response?.data
   if (data?.isUnverified || data?.code === 'EMAIL_NOT_CONFIRMED') return true
@@ -87,16 +102,17 @@ function isUnverifiedError(err) {
 
 export default function LoginPage() {
   const navigate = useNavigate()
-  // Back to where sign-in was asked for (e.g. /plans to buy), else the dashboard.
+  // Back to where sign-in was asked for (e.g. /plans to buy), else homePath().
   const nextPath = () => {
     const next = new URLSearchParams(window.location.search).get('next') || ''
-    return next.startsWith('/') && !next.startsWith('//') ? next : '/dashboard'
+    return next.startsWith('/') && !next.startsWith('//') ? next : ''
   }
+  const goOn = async () => navigate(nextPath() || await homePath(), { replace: true })
   const { t, i18n } = useTranslation()
 
   // Already signed in: never show the sign-in form (e.g. after Back).
   useEffect(() => {
-    if (localStorage.getItem('provider_token')) navigate(nextPath(), { replace: true })
+    if (localStorage.getItem('provider_token')) goOn()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -104,7 +120,7 @@ export default function LoginPage() {
   const [form, setForm] = useState({ email: '', password: '' })
   const [otp, setOtp] = useState('')
   const [showPw, setShowPw] = useState(false)
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(() => !!localStorage.getItem('provider_token'))
   const [error, setError] = useState('')
   const [info, setInfo] = useState('')
   const [cooldown, setCooldown] = useState(0)
@@ -207,7 +223,7 @@ export default function LoginPage() {
         localStorage.setItem('provider_user', JSON.stringify(data.user))
       }
 
-      navigate(nextPath(), { replace: true })
+      await goOn()
     } catch (err) {
       if (isUnverifiedError(err)) {
         setLoading(false)
@@ -271,7 +287,7 @@ export default function LoginPage() {
         localStorage.setItem('provider_user', JSON.stringify(data.user))
       }
 
-      navigate(nextPath(), { replace: true })
+      await goOn()
     } catch (err) {
       const msg = err.response?.data?.error || ''
       setError(

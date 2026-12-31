@@ -44,7 +44,7 @@ export function ProvidersPage() {
       </section>
       <CtaBand title={c.ctaTitle} lead={c.ctaLead}>
         <Link className="btn main" to="/providers/apply" onClick={apply('providers_band')}>{all.common.founding}</Link>
-        <Link className="btn ghost" to="/login">{c.loginCta}</Link>
+        <Link className="btn ghost" to="/login?next=/dashboard">{c.loginCta}</Link>
       </CtaBand>
     </Page>
   )
