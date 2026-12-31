@@ -3,6 +3,8 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, animate, motion } from 'framer-motion'
 import { Rich, fmt, useCopy, useLang, useMeta } from '../lib/copy'
 import { Ic, Page, PageHead } from '../components/ui'
+import Popup from '../components/Popup'
+import { scrollToTarget } from '../lib/lenis'
 import { api, bookableDays, dateText, freeTimes, gel, quote, toIso, token } from '../lib/booking'
 
 const M = motion
@@ -94,6 +96,9 @@ export function BookPage() {
   return <BookService key={id} id={id} />
 }
 
+// Icons for the popups that say what is still missing.
+const POP = { day: { icon: 'event' }, time: { icon: 'schedule' }, agree: { icon: 'verified_user' } }
+
 function BookService({ id }) {
   const all = useCopy()
   const c = all.book
@@ -111,7 +116,8 @@ function BookService({ id }) {
   const [method, setMethod] = useState(draft.method || null)
   const [agree, setAgree] = useState(false)
   const [busy, setBusy] = useState(false)
-  const [error, setError] = useState('')
+  const [pop, setPop] = useState(null) // the message on screen
+  const [hint, setHint] = useState(null) // what is lit up: 'day', 'time' or 'agree'
   const [pic, setPic] = useState(0)
 
   const loadSchedule = useCallback((providerId) =>
@@ -165,17 +171,23 @@ function BookService({ id }) {
   const vars = { fee: svc.fee_percent, hours: svc.free_cancellation_hours, amount: gel(q.now) }
 
   const toLogin = () => navigate(`/login?next=${encodeURIComponent(`/book/${id}`)}`)
+  const tell = (goal) => setPop({ goal, ...POP[goal], ...c.pop[goal] })
+  // Popup closed: go to the thing that is missing and light it up until it is chosen.
+  const guide = ({ goal }) => {
+    const el = goal && (document.getElementById(`bk-${goal}`) || document.getElementById('bk-day'))
+    if (!el) return
+    setHint(el.id.slice(3))
+    const box = el.getBoundingClientRect()
+    scrollToTarget(Math.max(0, window.scrollY + box.top - (window.innerHeight - box.height) / 2), { duration: 0.9 })
+    ;(el.querySelector('button:not(:disabled), input') || el).focus({ preventScroll: true })
+  }
   const submit = async (e) => {
     e.preventDefault()
     if (busy) return
-    if (!okDay || !okTime) {
-      setError(c.needTime)
-      document.getElementById('bk-when')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-      return
-    }
+    if (!okTime) return tell(times.length ? 'time' : 'day')
     if (!signedIn) return toLogin()
-    if (!agree) return setError(c.needAgree)
-    setError('')
+    if (!agree) return tell('agree')
+    setHint(null)
     setBusy(true)
     try {
       const r = await api('/bookings', {
@@ -198,13 +210,18 @@ function BookService({ id }) {
     } catch (err) {
       setBusy(false)
       if (err.status === 401) return toLogin()
-      if (err.code === 'slot_taken') { setTime(null); loadSchedule(svc.provider_id) }
-      setError({ slot_taken: c.errTaken, own_service: c.errOwn }[err.code] || c.errGeneric)
+      if (err.code === 'slot_taken') {
+        await loadSchedule(svc.provider_id)
+        setTime(null)
+        return setPop({ goal: 'time', icon: 'event_busy', ...c.pop.taken })
+      }
+      setPop({ icon: 'error', ...c.pop.oops, text: err.code === 'own_service' ? c.errOwn : c.errGeneric })
     }
   }
 
   return (
     <Page className="bkpage">
+      <Popup pop={pop} onDone={guide} />
       <section className="sec bktop">
         <form className="wrap bkcols" onSubmit={submit} aria-label="booking">
           <div className="bkmain">
@@ -257,14 +274,14 @@ function BookService({ id }) {
               </M.fieldset>
             )}
 
-            <M.fieldset className="bkstep" id="bk-when" {...rise(2)}>
+            <M.fieldset className={`bkstep${hint === 'day' || hint === 'time' ? ' lit' : ''}`} {...rise(2)}>
               <legend>{c.dayTitle}</legend>
-              <div className="bkdays" data-lenis-prevent-touch>
+              <div id="bk-day" className={`bkdays${hint === 'day' ? ' hint' : ''}`} data-lenis-prevent-touch>
                 {days.map((d) => {
                   const full = free(d).length === 0
                   const at = `${d}T12:00:00+04:00`
                   return (
-                    <button key={d} type="button" disabled={full} aria-pressed={d === okDay} aria-label={dateText(at, lang, { weekday: 'long', day: 'numeric', month: 'long' })} onClick={() => { setDay(d); setError('') }}>
+                    <button key={d} type="button" disabled={full} aria-pressed={d === okDay} aria-label={dateText(at, lang, { weekday: 'long', day: 'numeric', month: 'long' })} onClick={() => { setDay(d); setHint((h) => h && 'time') }}>
                       {d === okDay && <M.i layoutId="bk-day" className="bkpill" transition={{ type: 'spring', stiffness: 420, damping: 32 }} />}
                       <small>{dateText(at, lang, { weekday: 'short' })}</small><b>{Number(d.slice(8))}</b><small>{dateText(at, lang, { month: 'short' })}</small>
                     </button>
@@ -276,9 +293,9 @@ function BookService({ id }) {
                   <M.div key="times" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.4, ease: EASE }} style={{ overflow: 'hidden' }}>
                     <p className="bksub">{c.timeTitle} <small>{c.tz}</small></p>
                     {times.length === 0 ? <p className="gnote">{c.busy}</p> : (
-                      <div className="bktimes">
+                      <div id="bk-time" className={`bktimes${hint === 'time' ? ' hint' : ''}`}>
                         {times.map((h, i) => (
-                          <M.button key={`${okDay}-${h}`} type="button" aria-pressed={h === okTime} onClick={() => { setTime(h); setError('') }} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.02 }} whileTap={{ scale: 0.94 }}>{h}</M.button>
+                          <M.button key={`${okDay}-${h}`} type="button" aria-pressed={h === okTime} onClick={() => { setTime(h); setHint(null) }} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.02 }} whileTap={{ scale: 0.94 }}>{h}</M.button>
                         ))}
                       </div>
                     )}
@@ -320,11 +337,8 @@ function BookService({ id }) {
             </div>
             <p className="bkheld">{fmt(c.held, vars)}</p>
             {signedIn && (
-              <label className="consent"><input type="checkbox" checked={agree} onChange={(e) => { setAgree(e.target.checked); setError('') }} /><span><Rich s={c.agree} /></span></label>
+              <label id="bk-agree" className={`consent${hint === 'agree' ? ' hint' : ''}`}><input type="checkbox" checked={agree} onChange={(e) => { setAgree(e.target.checked); setHint(null) }} /><span><Rich s={c.agree} /></span></label>
             )}
-            <AnimatePresence>
-              {error && <M.p key={error} role="alert" className="bkerr" initial={{ opacity: 0, x: 0 }} animate={{ opacity: 1, x: [0, -6, 6, -3, 0] }} exit={{ opacity: 0 }}>{error}</M.p>}
-            </AnimatePresence>
             <button className="btn main bkbtn" disabled={busy}>
               {busy ? <><i className="bkspin" />{c.opening}</> : signedIn ? <><Ic n="lock" />{fmt(c.pay, vars)}</> : <>{c.login}<Ic n="arrow_forward" /></>}
             </button>
@@ -351,7 +365,7 @@ export function BookDonePage() {
   const [booking, setBooking] = useState(null)
   const [ask, setAsk] = useState(null) // cancellation preview
   const [busy, setBusy] = useState(false)
-  const [error, setError] = useState('')
+  const [pop, setPop] = useState(null)
 
   useEffect(() => {
     if (!id) return
@@ -381,22 +395,23 @@ export function BookDonePage() {
     return () => { live = false; clearTimeout(timer) }
   }, [id, navigate])
 
+  const oops = (text) => setPop({ icon: 'error', ...c.pop.oops, text: text || c.errGeneric })
   const askCancel = async () => {
-    setBusy(true); setError('')
+    setBusy(true)
     try {
       const r = await api(`/bookings/${booking.id}/cancellation`)
       if (r.allowed) setAsk(r)
-      else setError(r.reason || c.errGeneric)
-    } catch { setError(c.errGeneric) }
+      else oops(r.reason)
+    } catch { oops() }
     setBusy(false)
   }
   const cancel = async () => {
-    setBusy(true); setError('')
+    setBusy(true)
     try {
       const r = await api(`/bookings/${booking.id}/cancel`, { method: 'PUT', body: { accept_late: ask.late } })
       setBooking((b) => ({ ...b, status: r.status }))
       setAsk(null)
-    } catch { setError(c.errGeneric) }
+    } catch { oops() }
     setBusy(false)
   }
 
@@ -432,6 +447,7 @@ export function BookDonePage() {
 
   return (
     <Page className="bkpage">
+      <Popup pop={pop} />
       <section className="sec bktop"><div className="wrap bkdone">
         <Progress at={3} />
         <M.div className="bkcardbig" {...rise(0)}>
@@ -447,7 +463,6 @@ export function BookDonePage() {
             <h2><Ic n="receipt_long" />{booking.services?.title || c.receipt}</h2>
             <dl>{rows.map(([k, v], i) => <M.div key={i} {...rise(i + 3)}><dt>{k}</dt><dd>{v}</dd></M.div>)}</dl>
           </div>
-          {error && <p role="alert" className="bkerr">{error}</p>}
           <AnimatePresence mode="wait" initial={false}>
             {ask ? (
               <M.div key="ask" className="bkask" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
