@@ -5,6 +5,7 @@ import axios from 'axios'
 import {
   Sparkles, Eye, EyeOff, ArrowRight, ArrowLeft, Loader2, Star, Users, TrendingUp, Percent, Clock, Globe,
 } from 'lucide-react'
+import { useCopy } from '../site/lib/copy'
 import LanguageSwitcher from '../components/LanguageSwitcher'
 
 const PRIMARY = '#89273B'
@@ -285,6 +286,9 @@ export default function LoginPage() {
   }
 
   const isVerifyStep = step === 'verify'
+  // Customers who came to book: no provider sales talk, and no provider sign-up link.
+  const book = useCopy().book
+  const customer = nextPath().startsWith('/book')
 
   return (
     <div className="min-h-screen flex">
@@ -308,13 +312,13 @@ export default function LoginPage() {
 
         <div className="relative z-10">
           <h1 className="text-4xl xl:text-5xl font-extrabold text-white leading-tight">
-            {t('login.sideHeading')}
+            {customer ? book.loginSide : t('login.sideHeading')}
           </h1>
           <p className="mt-4 text-white/75 text-lg leading-relaxed max-w-sm">
-            {t('login.sideSubtitle')}
+            {customer ? book.loginSideSub : t('login.sideSubtitle')}
           </p>
 
-          <div className="mt-10 grid grid-cols-3 gap-4">
+          {!customer && <><div className="mt-10 grid grid-cols-3 gap-4">
             {[
               { icon: <Percent size={18} />, value: '0%', label: t('login.statProviders') },
               { icon: <Clock size={18} />, value: '< 5 min', label: t('login.statRating') },
@@ -346,7 +350,7 @@ export default function LoginPage() {
                 </div>
               </div>
             ))}
-          </div>
+          </div></>}
         </div>
 
         <p className="text-white/40 text-xs relative z-10">
@@ -430,13 +434,13 @@ export default function LoginPage() {
             </>
           ) : (
             <>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900">{t('login.pageTitle')}</h2>
-              <p className="mt-2 text-gray-500 text-sm">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900">{customer ? book.loginTitle : t('login.pageTitle')}</h2>
+              {!customer && <p className="mt-2 text-gray-500 text-sm">
                 {t('login.noAccount')}{' '}
                 <Link to="/register" className="font-semibold hover:underline" style={{ color: PRIMARY }}>
                   {t('login.createAccount')}
                 </Link>
-              </p>
+              </p>}
 
               <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-5" noValidate>
                 <div>
@@ -519,7 +523,7 @@ export default function LoginPage() {
                   )}
                 </button>
 
-                <div className="relative flex items-center gap-3">
+                {!customer && <><div className="relative flex items-center gap-3">
                   <div className="flex-1 h-px bg-gray-100" />
                   <span className="text-xs text-gray-400">{t('login.orDivider')}</span>
                   <div className="flex-1 h-px bg-gray-100" />
@@ -531,7 +535,7 @@ export default function LoginPage() {
                   style={{ color: PRIMARY, borderColor: PRIMARY }}
                 >
                   {t('login.createProviderAccount')}
-                </Link>
+                </Link></>}
               </form>
             </>
           )}

@@ -10,6 +10,7 @@ import { setLenis } from './site/lib/lenis'
 import SiteLayout from './site/SiteLayout'
 import HomePage from './site/pages/HomePage'
 import { CategoryPage, ExplorePage } from './site/pages/ExplorePages'
+import { BookDonePage, BookIndexPage, BookPage } from './site/pages/BookPages'
 import PricesPage from './site/pages/PricesPage'
 import { AboutPage, FaqPage, GeorgiaPage, GracyPage, HowItWorksPage, SkillSwapPage, TrustPage } from './site/pages/InfoPages'
 import { ProviderApplyPage, ProvidersPage } from './site/pages/ProviderPages'
@@ -97,6 +98,9 @@ function AnimatedRoutes() {
               <Route path="/guides/georgia-arrival-checklist" element={<ChecklistPage />} />
               <Route path="/faq" element={<FaqPage />} />
               <Route path="/prices" element={<PricesPage />} />
+              <Route path="/book" element={<BookIndexPage />} />
+              <Route path="/book/done" element={<BookDonePage />} />
+              <Route path="/book/:id" element={<BookPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/early-access" element={<EarlyAccessPage />} />

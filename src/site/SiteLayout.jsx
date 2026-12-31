@@ -14,6 +14,7 @@ import { SiteCtx } from './lib/site'
 import './styles/proto.css'
 import './styles/pages.css'
 import './styles/sections.css'
+import './styles/book.css'
 
 
 /** Runs before the new page's own effects (it renders first), so scroll scenes measure from the top. */
